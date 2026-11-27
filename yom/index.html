@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>יום בשבט הנשיא</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c8141e;--ink:#111;--paper:#f4efe6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:Rubik,Arial,sans-serif;color:#fff;touch-action:none}
+canvas#c{display:block;width:100vw;height:100vh}
+.hud{position:fixed;z-index:5;pointer-events:none}
+#missions{top:12px;right:12px;width:min(270px,46vw);background:rgba(17,17,17,.82);border-right:5px solid var(--red);padding:10px 12px;font-size:14px;line-height:1.45}
+#missions h3{margin:0 0 6px;font-size:15px;font-weight:900}
+#missions li{list-style:none;display:flex;gap:7px;align-items:baseline}
+#missions li::before{content:"";flex:none;width:11px;height:11px;border:2px solid #fff;transform:translateY(1px)}
+#missions li.done{color:#9a9a9a;text-decoration:line-through}
+#missions li.done::before{background:var(--red);border-color:var(--red)}
+#missions ul{margin:0;padding:0}
+#mapbox{top:12px;left:12px;width:min(170px,30vw);aspect-ratio:1;background:#000;border:3px solid #111;outline:2px solid var(--red)}
+#map{width:100%;height:100%;display:block}
+#prompt{bottom:22%;left:50%;transform:translateX(-50%);background:var(--paper);color:var(--ink);font-weight:700;padding:8px 14px;font-size:16px;display:none;white-space:nowrap;border-bottom:4px solid var(--red)}
+#prompt kbd{background:var(--ink);color:#fff;padding:1px 7px;margin-inline-start:6px;font-family:inherit}
+#power{bottom:30%;left:50%;transform:translateX(-50%);width:220px;height:16px;background:#111;border:2px solid #fff;display:none}
+#power i{display:block;height:100%;width:0;background:#fff}
+#power b{position:absolute;top:-2px;height:16px;width:22%;border:2px solid var(--red);left:56%}
+#toast{top:26%;left:50%;transform:translateX(-50%);font-size:clamp(26px,5vw,44px);font-weight:900;text-shadow:3px 3px 0 #000;display:none;white-space:nowrap}
+#dialog{position:fixed;z-index:8;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(560px,94vw);background:var(--paper);color:var(--ink);padding:14px 16px 12px;border-right:7px solid var(--red);display:none;pointer-events:auto}
+#dialog .who{font-weight:900;font-size:17px;color:var(--red);margin-bottom:4px}
+#dialog .txt{font-size:17px;line-height:1.45;min-height:48px}
+#dialog button{margin-top:8px;font:inherit;font-weight:700;background:var(--ink);color:#fff;border:0;padding:8px 16px;cursor:pointer}
+#start{position:fixed;inset:0;z-index:20;background:#000 url(bg.jpg) center/cover no-repeat;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px}
+#start::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.92),rgba(0,0,0,.35))}
+#start > *{position:relative}
+#start h1{font-size:clamp(40px,9vw,84px);margin:0;font-weight:900;line-height:1}
+#start h1 span{display:block;font-size:.42em;font-weight:700;margin-bottom:6px}
+#start p{max-width:560px;font-size:17px;line-height:1.55;color:#ddd}
+#start button{font:inherit;font-size:22px;font-weight:900;background:var(--red);color:#fff;border:0;padding:14px 40px;margin-top:10px;cursor:pointer}
+#start .keys{font-size:14px;color:#aaa;margin-top:14px}
+#load{font-size:15px;color:#aaa;margin-top:10px}
+#tools{bottom:14px;right:14px;display:flex;gap:8px;pointer-events:auto}
+#tools button{font:inherit;font-weight:700;font-size:14px;background:rgba(17,17,17,.82);color:#fff;border:2px solid #fff;padding:6px 10px;cursor:pointer}
+/* touch controls */
+#joy{position:fixed;left:22px;bottom:max(26px,env(safe-area-inset-bottom));width:130px;height:130px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(0,0,0,.25);z-index:6;display:none;touch-action:none}
+#joy i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(255,255,255,.75)}
+.tbtn{position:fixed;z-index:6;width:74px;height:74px;border-radius:50%;border:3px solid #fff;background:rgba(200,20,30,.85);color:#fff;font:700 15px Rubik,Arial;display:none;touch-action:none}
+#bAct{right:22px;bottom:max(34px,env(safe-area-inset-bottom))}
+#bJump{right:108px;bottom:max(22px,env(safe-area-inset-bottom));width:60px;height:60px;background:rgba(17,17,17,.8)}
+body.touch #joy,body.touch .tbtn{display:block}
+body.touch #dialog{width:calc(100vw - 360px);min-width:300px;left:auto;right:180px;transform:none}
+body.touch #tools{bottom:auto;top:calc(min(170px,30vw) + 34px);right:auto;left:12px}
+#done{position:fixed;inset:0;z-index:15;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+#done h2{font-size:clamp(32px,7vw,60px);margin:0;font-weight:900}
+#done p{font-size:18px;color:#ddd}
+#done button{font:inherit;font-size:19px;font-weight:700;background:var(--red);color:#fff;border:0;padding:12px 28px;cursor:pointer}
+</style>
+<script type="importmap">{"imports":{
+  "three":"https://unpkg.com/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/",
+  "three-mesh-bvh":"https://unpkg.com/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="start">
+  <h1><span>שבט הנשיא</span>יום בשבט</h1>
+  <p>מסתובבים בשבט, קולעים סלים, מבקיעים גולים, מחפשים את סמלי השבט שהתפזרו, ועוזרים לרוני לבנות מתקן מהענפים.</p>
+  <button id="go" disabled>טוען…</button>
+  <div class="keys" id="keys">חצים או W A S D ללכת · שיפט לרוץ · רווח לקפוץ · E לפעולה · גוררים עם העכבר כדי להסתובב</div>
+  <div id="load"></div>
+</div>
+<div class="hud" id="missions"><h3>המשימות שלי</h3><ul id="mlist"></ul></div>
+<div class="hud" id="mapbox"><canvas id="map" width="300" height="300"></canvas></div>
+<div class="hud" id="prompt"></div>
+<div class="hud" id="power"><i></i><b></b></div>
+<div class="hud" id="toast"></div>
+<div class="hud" id="tools"><button id="bTime">ערב</button><button id="bView">מצלמה</button></div>
+<div id="dialog"><div class="who"></div><div class="txt"></div><button>המשך</button></div>
+<div id="joy"><i></i></div>
+<button class="tbtn" id="bAct">פעולה</button>
+<button class="tbtn" id="bJump">קפיצה</button>
+<div id="done"><h2>יום שלם בשבט</h2><p id="donetxt"></p><button id="again">להמשיך להסתובב</button></div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
