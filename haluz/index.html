@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="הלו״ז">
+<title>הלו״ז</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="bar-row">
+    <button class="title" id="title-btn"><span id="title"></span></button>
+    <div class="bar-actions">
+      <button class="pill" id="btn-today">היום</button>
+      <button class="ic" id="btn-settings" aria-label="הגדרות"><svg viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg></button>
+    </div>
+  </div>
+  <div class="seg" role="tablist">
+    <button data-view="list">רשימה</button><button data-view="day" class="on">יום</button><button data-view="week">שבוע</button><button data-view="month">חודש</button>
+  </div>
+  <div class="strip" id="strip"></div>
+</header>
+
+<main id="main"></main>
+
+<button class="fab" id="btn-add" aria-label="אירוע חדש"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<form class="sheet" id="sheet" hidden autocomplete="off">
+  <div class="sheet-head">
+    <button type="button" class="tx" id="sh-cancel">ביטול</button>
+    <b id="sh-title">אירוע חדש</b>
+    <button type="submit" class="tx strong">הוספה</button>
+  </div>
+  <div class="card">
+    <input id="f-title" placeholder="כותרת" required maxlength="60">
+    <input id="f-place" placeholder="מיקום" maxlength="60">
+  </div>
+  <div class="card">
+    <label class="line"><span>יום</span><input type="date" id="f-date" required></label>
+    <label class="line"><span>מתחיל</span><input type="time" id="f-start" required></label>
+    <label class="line"><span>נגמר</span><input type="time" id="f-end"></label>
+    <label class="line"><span>חוזר כל שבוע</span><input type="checkbox" id="f-weekly" class="tog"></label>
+  </div>
+  <div class="card">
+    <label class="line"><span>לוח</span><select id="f-cat"></select></label>
+    <label class="line"><span>התראה</span>
+      <select id="f-remind"><option value="60">שעה לפני</option><option value="30">30 דקות לפני</option><option value="15">15 דקות לפני</option><option value="120">שעתיים לפני</option><option value="1440">יום לפני</option></select>
+    </label>
+  </div>
+  <div class="card"><textarea id="f-notes" placeholder="הערות" rows="3" maxlength="400"></textarea></div>
+  <button type="button" class="del" id="sh-delete" hidden>מחיקת אירוע</button>
+</form>
+
+<div class="sheet" id="detail" hidden></div>
+
+<div class="sheet" id="settings" hidden>
+  <div class="sheet-head"><span></span><b>הגדרות</b><button class="tx strong" id="st-close">סיום</button></div>
+  <div class="card">
+    <button class="line act" id="st-cal-all"><span>העברת כל הלו״ז ליומן של האייפון</span></button>
+    <button class="line act" id="st-notif"><span>התראות כשהאפליקציה פתוחה</span><em id="st-notif-state"></em></button>
+  </div>
+  <p class="foot">ההתראה שעה לפני מגיעה מהיומן של האייפון, גם כשהאפליקציה סגורה. אחרי שמוסיפים אירוע, לוחצים עליו ובוחרים "הוספה ליומן של האייפון".</p>
+  <div class="card">
+    <button class="line act" id="st-export"><span>גיבוי לקובץ</span></button>
+    <label class="line act"><span>שחזור מגיבוי</span><input type="file" id="st-import" accept=".json" hidden></label>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
