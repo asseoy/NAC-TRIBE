@@ -75,16 +75,39 @@ $('#dialog button').onclick = nextLine;
 const dialogOpen = () => $('#dialog').style.display === 'block';
 
 /* ---------------- characters: mannequin with real animations ---------------- */
-let charSrc = null;
-const charReady = new Promise(res => new GLTFLoader().load('chars/Xbot.glb', g => { charSrc = g; res(g); }, undefined, () => res(null)));
+let charSrc = null, realSrc = null;
+const charReady = Promise.all([
+  new Promise(res => new GLTFLoader().load('chars/Xbot.glb?v=4', g => { charSrc = g; res(); }, undefined, () => res())),
+  new Promise(res => new GLTFLoader().load('chars/Michelle.glb?v=4', g => { realSrc = g; res(); }, undefined, () => res())),
+]);
+let realClips = null;
+function clipsNoPos() {   // adapt the mannequin's animations to the realistic body: correct each bone for its different rest pose
+  if (realClips) return realClips;
+  const rest = (scene_) => { const m = {}; scene_.traverse(o => { if (o.isBone) m[o.name] = o.quaternion.clone(); }); return m; };
+  const rs = rest(charSrc.scene), rt = rest(realSrc.scene), q = new THREE.Quaternion(), c = new THREE.Quaternion();
+  realClips = charSrc.animations.filter(k => ['idle', 'walk', 'run', 'agree'].includes(k.name)).map(k => {
+    const clip = k.clone();
+    clip.tracks = clip.tracks.filter(t => t.name.endsWith('.quaternion')).map(t => {
+      const bone = t.name.split('.')[0]; if (!rs[bone] || !rt[bone]) return t;
+      c.copy(rt[bone]).multiply(rs[bone].clone().invert());
+      const v = t.values.slice();
+      for (let i = 0; i < v.length; i += 4) { q.fromArray(v, i); q.premultiply(c); q.toArray(v, i); }
+      return new THREE.QuaternionKeyframeTrack(t.name, t.times, v);
+    });
+    return clip;
+  });
+  return realClips;
+}
 function makeChar(c) {
   if (!charSrc) return makePerson(c);
-  const root = SkeletonUtils.clone(charSrc.scene), g = new THREE.Group(); g.add(root);
+  const real = c.real && realSrc;
+  const root = SkeletonUtils.clone(real ? realSrc.scene : charSrc.scene), g = new THREE.Group(); g.add(root);
   root.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(root), h = box.max.y - box.min.y, s = (c.height || 1.74) / h;
   root.scale.setScalar(s); root.position.y = -box.min.y * s;
   root.traverse(o => {
     if (!o.isMesh) return; o.castShadow = true; o.frustumCulled = false;
+    if (real) { o.material = o.material.clone(); o.material.roughness = .8; if (c.tint) o.material.color.set(c.tint); return; }
     const joints = /Joints/i.test(o.material.name);
     o.material = new THREE.MeshStandardMaterial({ color: joints ? (c.joints || '#1d1d22') : (c.shirt || '#24407a'), roughness: joints ? .5 : .75, metalness: joints ? .2 : 0 });
   });
@@ -94,7 +117,7 @@ function makeChar(c) {
     sc.scale.setScalar(1 / s); sc.rotation.x = Math.PI; sc.position.set(0, -.03 / s, .085 / s); neck.add(sc);
   }
   const mixer = new THREE.AnimationMixer(root), acts = {};
-  for (const clip of charSrc.animations) acts[clip.name] = mixer.clipAction(clip);
+  for (const clip of (real ? clipsNoPos() : charSrc.animations)) acts[clip.name] = mixer.clipAction(clip);
   ['idle', 'walk', 'run'].forEach(n => { const a = acts[n]; if (a) { a.play(); a.setEffectiveWeight(n === 'idle' ? 1 : 0); } });
   g.userData = { mixer, acts, hand, w: { idle: 1, walk: 0, run: 0 }, rig: true };
   return g;
@@ -150,7 +173,7 @@ function label(text) {
 /* ---------------- world loading ---------------- */
 let collider = null, bvh = null;
 const loadEl = $('#load');
-new GLTFLoader().load('tribe.glb', g => {
+new GLTFLoader().load('tribe.glb?v=4', g => {
   loadEl.textContent = 'מכין את השבט…';
   setTimeout(() => buildWorld(g.scene), 30);
 }, e => { if (e.total) loadEl.textContent = `טוען את השבט ${Math.round(e.loaded / e.total * 100)}%`; }, err => { loadEl.textContent = 'השבט לא נטען. בודקים את החיבור לאינטרנט ומרעננים.'; console.error(err); });
@@ -182,7 +205,7 @@ function buildWorld(root) {
   }
   addGameObjects().then(() => { buildMinimap(); renderMissions(); });
   const go = $('#go'); go.disabled = false; go.textContent = 'יוצאים לשבט'; loadEl.textContent = '';
-  go.onclick = () => { $('#start').style.display = 'none'; AC = AC || new (window.AudioContext || window.webkitAudioContext)(); started = true; setTimeout(() => say('נועה', ['ברוך הבא לשבט! היום יש לנו מלא מה לעשות.', 'תסתכל על רשימת המשימות למעלה. רוני מחכה ליד ערימת הענפים, ועידו במגרש.']), 600); };
+  go.onclick = () => { $('#start').style.display = 'none'; AC = AC || new (window.AudioContext || window.webkitAudioContext)(); started = true; setTimeout(() => say('נועה', ['ברוך הבא לשבט! היום יש לנו מלא מה לעשות.', 'תסתכל על רשימת המשימות למעלה. רוני מחכה ליד ערימת הענפים, ושירה במגרש.']), 600); };
   if (!touch) $('#keys').style.display = 'block'; else $('#keys').textContent = 'ג׳ויסטיק משמאל ללכת · גוררים בצד ימין כדי להסתובב';
 }
 
@@ -256,12 +279,12 @@ function growStructure(step) {
 async function addGameObjects() {
   scene.add(collider);
   await charReady;
-  player.remove(body); body = makeChar({ shirt: '#24407a', height: 1.74 }); body.position.y = -1.45; player.add(body);
+  player.remove(body); body = makeChar({ real: true, height: 1.72 }); body.position.y = -1.45; player.add(body);
   makeBall('basket', B(-5.2, 3.2, .5)); makeBall('basket', B(-9, 8.5, .5)); makeBall('soccer', B(-5.2, 22.9, .5));
   [[-25, 13.2], [-32.3, -12], [5, -22], [28, -25], [29.6, 31.2], [-10, 33.2], [0, -8], [22.6, -11]].forEach(([x, y]) => makeBadge(B(x, y, 1.1)));
-  addNPC('נועה', B(-15.2, -21.5), Math.PI * .85, null, { shirt: '#24407a', hair: '#5a3418', skin: '#d9a77c' });
-  addNPC('עידו', B(10.6, -2.8), -Math.PI / 2, null, { shirt: '#24407a', hair: '#151010', skin: '#c8956b', scarf: '#1e8a3c' });
-  addNPC('רוני', B(21.2, 25.6), Math.PI * .2, null, { shirt: '#24407a', hair: '#8a5a2a', skin: '#e8c09a' });
+  addNPC('נועה', B(-15.2, -21.5), Math.PI * .85, null, { real: true, height: 1.66, tint: '#f0e4dc' });
+  addNPC('שירה', B(10.6, -2.8), -Math.PI / 2, null, { real: true, height: 1.64, tint: '#fff0e0' });
+  addNPC('רוני', B(21.2, 25.6), Math.PI * .2, null, { real: true, height: 1.68, tint: '#e6eef8' });
   npcs.forEach(n => n.p.position.y = 0);
 }
 
@@ -369,7 +392,7 @@ function actionUp() {
 function talk(n) {
   const first = !n.talked; gesture(n.p, 'agree');
   if (n.name === 'נועה') say('נועה', first ? ['היי! אני נועה, מדריכה בשכבה.', 'מישהו פיזר את סמלי השבט בכל המקום. יש 8 כאלה, אדומים עם עלה ירוק. המפה למעלה מראה איפה הם.'] : [M.badges.n >= 8 ? 'מצאת את כולם! אלוף.' : `מצאת כבר ${M.badges.n} מתוך 8. תמשיך לחפש, הם מסומנים בצהוב במפה.`]);
-  else if (n.name === 'עידו') say('עידו', first ? ['מה קורה? בוא נראה אותך קולע.', 'תרים כדור במגרש הכדורסל, תעמוד מול הסל ותחזיק את הכפתור. משחררים כשהפס נכנס למסגרת האדומה.', 'ובמגרש הכדורגל יש כדור. אפשר פשוט ללכת לתוכו כדי לכדרר, או לבעוט חזק עם כפתור הפעולה.'] : [M.hoops.n >= 3 ? 'שלושה סלים! מקום בנבחרת השבט מובטח.' : `קלעת ${M.hoops.n}. עוד ${3 - M.hoops.n} וסיימת.`]);
+  else if (n.name === 'שירה') say('שירה', first ? ['מה קורה? בוא נראה אותך קולע.', 'תרים כדור במגרש הכדורסל, תעמוד מול הסל ותחזיק את הכפתור. משחררים כשהפס נכנס למסגרת האדומה.', 'ובמגרש הכדורגל יש כדור. אפשר פשוט ללכת לתוכו כדי לכדרר, או לבעוט חזק עם כפתור הפעולה.'] : [M.hoops.n >= 3 ? 'שלושה סלים! מקום בנבחרת השבט מובטח.' : `קלעת ${M.hoops.n}. עוד ${3 - M.hoops.n} וסיימת.`]);
   else if (n.name === 'רוני') {
     if (first) say('רוני', ['אני בונה מתקן לפעולה של מחר, ואין לי ידיים לכל הענפים.', 'תביא לי 5 ענפים מהערימה כאן, אחד אחד, ותניח אותם בעיגול האדום.'], () => { questOn = true; ringMark.material.opacity = .85; M.build.locked = false; renderMissions(); });
     else say('רוני', [M.build.n >= 5 ? 'המתקן מדהים. נראה אותך מטפס עליו.' : `עוד ${5 - M.build.n} ענפים ואנחנו מסיימים.`]);
