@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { MeshBVH, StaticGeometryGenerator } from 'three-mesh-bvh';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
 const B = (x, y, z = 0) => new THREE.Vector3(x, z, -y);          // Blender coords (x, y, up) -> three
 const $ = s => document.querySelector(s);
@@ -11,21 +12,21 @@ const touch = matchMedia('(pointer:coarse)').matches; if (touch) document.body.c
 /* ---------------- renderer / scene ---------------- */
 const canvas = $('#c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: !touch, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.5 : 1.75)); renderer.setSize(innerWidth, innerHeight);
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+let PR = Math.min(devicePixelRatio, 1.25); renderer.setPixelRatio(PR); renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 1500);
+const camera = new THREE.PerspectiveCamera(52, innerWidth / innerHeight, 0.1, 420);
 const hemi = new THREE.HemisphereLight('#dcecff', '#8a6a4a', 1.0); scene.add(hemi);
 const sun = new THREE.DirectionalLight('#fff1dc', 2.6); sun.castShadow = true;
-sun.shadow.mapSize.set(touch ? 1024 : 2048, touch ? 1024 : 2048);
-Object.assign(sun.shadow.camera, { left: -32, right: 32, top: 32, bottom: -32, near: 1, far: 160 }); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.05;
+sun.shadow.mapSize.set(touch ? 1024 : 1536, touch ? 1024 : 1536);
+Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 1, far: 140 }); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.05;
 scene.add(sun, sun.target);
 const skyMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { top: { value: new THREE.Color('#5d9be0') }, bot: { value: new THREE.Color('#dbe9f5') } },
   vertexShader: 'varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
   fragmentShader: 'uniform vec3 top; uniform vec3 bot; varying vec3 p; void main(){ gl_FragColor = vec4(mix(bot, top, pow(max(p.y,0.),.55)),1.); }' });
-scene.add(new THREE.Mesh(new THREE.SphereGeometry(900, 32, 16), skyMat));
-scene.fog = new THREE.Fog('#cfe0ee', 90, 420);
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(380, 32, 16), skyMat));
+scene.fog = new THREE.Fog('#cfe0ee', 70, 360);
 
 /* ---------------- audio (synthesized) ---------------- */
 let AC = null;
@@ -73,7 +74,45 @@ function nextLine() {
 $('#dialog button').onclick = nextLine;
 const dialogOpen = () => $('#dialog').style.display === 'block';
 
-/* ---------------- people (original blocky tribe kids) ---------------- */
+/* ---------------- characters: mannequin with real animations ---------------- */
+let charSrc = null;
+const charReady = new Promise(res => new GLTFLoader().load('chars/Xbot.glb', g => { charSrc = g; res(g); }, undefined, () => res(null)));
+function makeChar(c) {
+  if (!charSrc) return makePerson(c);
+  const root = SkeletonUtils.clone(charSrc.scene), g = new THREE.Group(); g.add(root);
+  root.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(root), h = box.max.y - box.min.y, s = (c.height || 1.74) / h;
+  root.scale.setScalar(s); root.position.y = -box.min.y * s;
+  root.traverse(o => {
+    if (!o.isMesh) return; o.castShadow = true; o.frustumCulled = false;
+    const joints = /Joints/i.test(o.material.name);
+    o.material = new THREE.MeshStandardMaterial({ color: joints ? (c.joints || '#1d1d22') : (c.shirt || '#24407a'), roughness: joints ? .5 : .75, metalness: joints ? .2 : 0 });
+  });
+  let neck = null, hand = null; root.traverse(o => { if (/Neck$/.test(o.name)) neck = o; if (/RightHand$/.test(o.name)) hand = o; });
+  if (neck) {
+    const sc = new THREE.Mesh(new THREE.ConeGeometry(.09, .18, 3), new THREE.MeshStandardMaterial({ color: c.scarf || '#c8141e', roughness: .8 }));
+    sc.scale.setScalar(1 / s); sc.rotation.x = Math.PI; sc.position.set(0, -.03 / s, .085 / s); neck.add(sc);
+  }
+  const mixer = new THREE.AnimationMixer(root), acts = {};
+  for (const clip of charSrc.animations) acts[clip.name] = mixer.clipAction(clip);
+  ['idle', 'walk', 'run'].forEach(n => { const a = acts[n]; if (a) { a.play(); a.setEffectiveWeight(n === 'idle' ? 1 : 0); } });
+  g.userData = { mixer, acts, hand, w: { idle: 1, walk: 0, run: 0 }, rig: true };
+  return g;
+}
+function animateChar(p, speed, dt) {
+  const u = p.userData; if (!u.rig) return animatePerson(p, speed, dt);
+  const want = speed < .2 ? 'idle' : speed < 4.6 ? 'walk' : 'run';
+  for (const n of ['idle', 'walk', 'run']) { u.w[n] += ((n === want ? 1 : 0) - u.w[n]) * Math.min(1, dt * 8); u.acts[n]?.setEffectiveWeight(u.w[n]); }
+  if (u.acts.walk) u.acts.walk.timeScale = THREE.MathUtils.clamp(speed / 1.6, .7, 1.6);
+  if (u.acts.run) u.acts.run.timeScale = THREE.MathUtils.clamp(speed / 5.5, .8, 1.3);
+  u.mixer.update(dt);
+}
+function gesture(p, name) {
+  const u = p.userData; if (!u.rig || !u.acts[name]) return; const a = u.acts[name];
+  a.reset(); a.setLoop(THREE.LoopOnce, 1); a.setEffectiveWeight(1); a.fadeIn(.2); a.play(); setTimeout(() => a.fadeOut(.3), 1400);
+}
+
+/* ---------------- fallback blocky people ---------------- */
 function makePerson(c) {
   const g = new THREE.Group(), m = col => new THREE.MeshStandardMaterial({ color: col, roughness: .8 });
   const skin = m(c.skin || '#e0b48a'), shirt = m(c.shirt || '#24407a'), pants = m(c.pants || '#3a3a40'), hair = m(c.hair || '#2a1a10');
@@ -105,7 +144,7 @@ function label(text) {
   const c = document.createElement('canvas'); c.width = 256; c.height = 64; const x = c.getContext('2d');
   x.fillStyle = 'rgba(17,17,17,.82)'; x.fillRect(0, 8, 256, 48); x.fillStyle = '#c8141e'; x.fillRect(250, 8, 6, 48);
   x.font = '700 30px Rubik, Arial'; x.fillStyle = '#fff'; x.textAlign = 'center'; x.direction = 'rtl'; x.fillText(text, 128, 43);
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false })); s.scale.set(1.6, .4, 1); s.renderOrder = 9; return s;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false })); s.scale.set(1.1, .28, 1); s.renderOrder = 9; return s;
 }
 
 /* ---------------- world loading ---------------- */
@@ -141,22 +180,22 @@ function buildWorld(root) {
     mat.side = THREE.DoubleSide; if (mat.map) mat.map.anisotropy = 4;
     const mesh = new THREE.Mesh(merged, mat); mesh.castShadow = true; mesh.receiveShadow = true; scene.add(mesh);
   }
-  addGameObjects(); buildMinimap(); renderMissions();
+  addGameObjects().then(() => { buildMinimap(); renderMissions(); });
   const go = $('#go'); go.disabled = false; go.textContent = 'יוצאים לשבט'; loadEl.textContent = '';
   go.onclick = () => { $('#start').style.display = 'none'; AC = AC || new (window.AudioContext || window.webkitAudioContext)(); started = true; setTimeout(() => say('נועה', ['ברוך הבא לשבט! היום יש לנו מלא מה לעשות.', 'תסתכל על רשימת המשימות למעלה. רוני מחכה ליד ערימת הענפים, ועידו במגרש.']), 600); };
   if (!touch) $('#keys').style.display = 'block'; else $('#keys').textContent = 'ג׳ויסטיק משמאל ללכת · גוררים בצד ימין כדי להסתובב';
 }
 
 /* ---------------- game objects ---------------- */
-const player = new THREE.Group(); const body = makePerson({}); player.add(body); body.position.y = -1.45; scene.add(player);
-player.position.copy(B(-17.5, -30.5, 1.5)); let yaw = 0, pitch = .28, camDist = 6.2;   // facing north (into the tribe)
+const player = new THREE.Group(); let body = new THREE.Group(); player.add(body); body.position.y = -1.45; scene.add(player);
+player.position.copy(B(-17.5, -30.5, 1.5)); let yaw = 0, pitch = .2, camDist = 4.3;   // facing north (into the tribe)
 const cap = { r: .35, seg: new THREE.Line3(new THREE.Vector3(), new THREE.Vector3(0, -1.1, 0)) };
 const vel = new THREE.Vector3(); let onGround = false, started = false;
 
 const npcs = [];
 function addNPC(name, pos, look, lines, c) {
-  const p = makePerson(c); p.position.copy(pos); p.rotation.y = look; scene.add(p);
-  const l = label(name); l.position.y = 2.25; p.add(l); npcs.push({ name, p, lines, talked: false }); return npcs[npcs.length - 1];
+  const p = makeChar(c); p.position.copy(pos); p.rotation.y = look; scene.add(p);
+  const l = label(name); l.position.y = 2.1; p.add(l); npcs.push({ name, p, lines, talked: false }); return npcs[npcs.length - 1];
 }
 const balls = [];
 function makeBall(kind, pos) {
@@ -214,8 +253,10 @@ function growStructure(step) {
   }
 }
 
-function addGameObjects() {
+async function addGameObjects() {
   scene.add(collider);
+  await charReady;
+  player.remove(body); body = makeChar({ shirt: '#24407a', height: 1.74 }); body.position.y = -1.45; player.add(body);
   makeBall('basket', B(-5.2, 3.2, .5)); makeBall('basket', B(-9, 8.5, .5)); makeBall('soccer', B(-5.2, 22.9, .5));
   [[-25, 13.2], [-32.3, -12], [5, -22], [28, -25], [29.6, 31.2], [-10, 33.2], [0, -8], [22.6, -11]].forEach(([x, y]) => makeBadge(B(x, y, 1.1)));
   addNPC('נועה', B(-15.2, -21.5), Math.PI * .85, null, { shirt: '#24407a', hair: '#5a3418', skin: '#d9a77c' });
@@ -274,7 +315,7 @@ $('#bAct').addEventListener('touchend', e => { e.preventDefault(); actionUp(); }
 $('#bJump').addEventListener('touchstart', e => { e.preventDefault(); jump(); }, { passive: false });
 let evening = false;
 $('#bTime').onclick = () => { evening = !evening; $('#bTime').textContent = evening ? 'יום' : 'ערב'; setTime(); };
-$('#bView').onclick = () => { camDist = camDist > 4 ? 3 : 6.2; };
+$('#bView').onclick = () => { camDist = camDist > 3.5 ? 2.6 : camDist > 2.2 ? 7 : 4.3; };
 function setTime() {
   if (evening) { sun.color.set('#ffb070'); sun.intensity = 2.1; hemi.intensity = .85; hemi.color.set('#9fb4e8'); skyMat.uniforms.top.value.set('#2a3b78'); skyMat.uniforms.bot.value.set('#f0a070'); scene.fog.color.set('#c99a80'); renderer.toneMappingExposure = 1.3; }
   else { sun.color.set('#fff1dc'); sun.intensity = 2.6; hemi.intensity = 1.0; hemi.color.set('#dcecff'); skyMat.uniforms.top.value.set('#5d9be0'); skyMat.uniforms.bot.value.set('#dbe9f5'); scene.fog.color.set('#cfe0ee'); renderer.toneMappingExposure = 1; }
@@ -326,7 +367,7 @@ function actionUp() {
   sfx.kick();
 }
 function talk(n) {
-  const first = !n.talked;
+  const first = !n.talked; gesture(n.p, 'agree');
   if (n.name === 'נועה') say('נועה', first ? ['היי! אני נועה, מדריכה בשכבה.', 'מישהו פיזר את סמלי השבט בכל המקום. יש 8 כאלה, אדומים עם עלה ירוק. המפה למעלה מראה איפה הם.'] : [M.badges.n >= 8 ? 'מצאת את כולם! אלוף.' : `מצאת כבר ${M.badges.n} מתוך 8. תמשיך לחפש, הם מסומנים בצהוב במפה.`]);
   else if (n.name === 'עידו') say('עידו', first ? ['מה קורה? בוא נראה אותך קולע.', 'תרים כדור במגרש הכדורסל, תעמוד מול הסל ותחזיק את הכפתור. משחררים כשהפס נכנס למסגרת האדומה.', 'ובמגרש הכדורגל יש כדור. אפשר פשוט ללכת לתוכו כדי לכדרר, או לבעוט חזק עם כפתור הפעולה.'] : [M.hoops.n >= 3 ? 'שלושה סלים! מקום בנבחרת השבט מובטח.' : `קלעת ${M.hoops.n}. עוד ${3 - M.hoops.n} וסיימת.`]);
   else if (n.name === 'רוני') {
@@ -363,14 +404,14 @@ function movePlayer(dt) {
   const off = Math.max(0, delta.length() - 1e-5); delta.normalize().multiplyScalar(off); player.position.add(delta);
   if (!onGround) { delta.normalize(); vel.addScaledVector(delta, -delta.dot(vel)); } else vel.set(0, 0, 0);
   if (player.position.y < -10) { player.position.copy(B(-17.5, -30.5, 1.5)); vel.set(0, 0, 0); }
-  animatePerson(body, onGround ? speed : 0, dt);
+  animateChar(body, onGround ? speed : 0, dt);
   if (speed > .5 && onGround) { stepT -= dt * speed; if (stepT < 0) { stepT = 1.3; sfx.step(); } }
   return speed;
 }
 let stepT = 0;
 const cp = { point: new THREE.Vector3(), distance: 0 };
 function stepBall(b, dt) {
-  if (b.held) { b.m.position.copy(player.position).add(new THREE.Vector3(0, -.15, 0)).add(fwd().multiplyScalar(.42)); b.v.set(0, 0, 0); return; }
+  if (b.held) { const hd = body.userData.hand; if (hd) { hd.getWorldPosition(b.m.position); b.m.position.add(fwd().multiplyScalar(.1)); } else b.m.position.copy(player.position).add(new THREE.Vector3(0, -.15, 0)).add(fwd().multiplyScalar(.42)); b.v.set(0, 0, 0); return; }
   const n = 3; dt /= n;
   for (let k = 0; k < n; k++) {
     b.prevY = b.m.position.y;
@@ -391,7 +432,7 @@ function stepBall(b, dt) {
       if (Math.abs(b.m.position.x - r.boardX) < b.r + .03 && Math.abs(b.m.position.z - c.z) < .9 && b.m.position.y > c.y - .05 && b.m.position.y < c.y + 1.05) { b.m.position.x = r.boardX + r.dir * (b.r + .03); b.v.x = Math.abs(b.v.x) * r.dir * .6; sfx.bounce(3); }
       // score: falling through the ring
       if (b.kind === 'basket' && b.prevY >= c.y && b.m.position.y < c.y && Math.hypot(b.m.position.x - c.x, b.m.position.z - c.z) < .2 && performance.now() - b.lastScore > 1500) {
-        b.lastScore = performance.now(); sfx.score(); toast('סל!'); progress('hoops'); r.net.scale.set(1.15, .8, 1.15); setTimeout(() => r.net.scale.set(1, 1, 1), 250);
+        b.lastScore = performance.now(); sfx.score(); toast('סל!'); progress('hoops'); gesture(body, 'agree'); r.net.scale.set(1.15, .8, 1.15); setTimeout(() => r.net.scale.set(1, 1, 1), 250);
       }
     }
   }
@@ -411,7 +452,7 @@ function stepBall(b, dt) {
 /* ---------------- camera ---------------- */
 const ray = new THREE.Raycaster();
 function updateCamera(dt) {
-  const target = player.position.clone().add(new THREE.Vector3(0, .25, 0));
+  const target = player.position.clone().add(new THREE.Vector3(0, -.05, 0));
   const off = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
   let dist = camDist; ray.set(target, off); ray.far = camDist;
   const hit = collider ? bvh.raycastFirst(ray.ray, THREE.DoubleSide) : null;
@@ -422,8 +463,15 @@ function updateCamera(dt) {
 
 /* ---------------- loop ---------------- */
 const clock = new THREE.Clock(); let t0 = 0;
+let fpsAcc = 0, fpsN = 0;
+function adapt(dt) {
+  fpsAcc += dt; fpsN++;
+  if (fpsAcc > 1.5) { const fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0;
+    const np = fps < 40 ? Math.max(.6, PR - .15) : fps > 57 ? Math.min(Math.min(devicePixelRatio, 1.25), PR + .1) : PR;
+    if (np !== PR) { PR = np; renderer.setPixelRatio(PR); renderer.setSize(innerWidth, innerHeight); } }
+}
 function loop() {
-  const dt = Math.min(clock.getDelta(), .05); t0 += dt;
+  const dt = Math.min(clock.getDelta(), .05); t0 += dt; adapt(dt);
   if (bvh) {
     if (started) movePlayer(dt);
     for (const b of balls) stepBall(b, dt);
@@ -434,7 +482,7 @@ function loop() {
     for (const n of npcs) {   // turn toward the player when close, idle bob
       const d = n.p.position.distanceTo(player.position.clone().setY(0));
       if (d < 4) { const a = Math.atan2(player.position.x - n.p.position.x, player.position.z - n.p.position.z); let dy = a - n.p.rotation.y; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); n.p.rotation.y += dy * Math.min(1, dt * 5); }
-      animatePerson(n.p, 0, dt);
+      animateChar(n.p, 0, dt);
     }
     if (charging) { charge += dt * 1.25 * chargeDir; if (charge > 1) { charge = 1; chargeDir = -1; } if (charge < 0) { charge = 0; chargeDir = 1; } $('#power i').style.width = (charge * 100) + '%'; }
     if (structure?.userData.flag) structure.userData.flag.rotation.y = Math.sin(t0 * 3) * .25;
