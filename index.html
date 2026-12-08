@@ -12188,6 +12188,274 @@ html.hk .hk-strip{display:grid;grid-template-columns:auto 1fr;gap:.6rem 1.2rem;a
   window.hkGame={open,close,_s:()=>S,_g:()=>G};
 })();
 </script>
+<style>
+/* ===== audience vote + entry ticket ===== */
+#hkVote,#hkTicket{display:none}
+html.hk #hkVote,html.hk #hkTicket{display:block}
+#hkVote{background:#F1EFEB;color:#111;padding:4rem 3.5rem 4.2rem 1.5rem;scroll-margin-top:52px;position:relative;overflow:hidden}
+#hkVote::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:repeating-linear-gradient(90deg,#A8121B 0 60px,#000 60px 72px,#E9E4DA 72px 84px,#000 84px 96px)}
+.hv-tag,.tk-tag{display:inline-block;font-family:var(--display);font-size:1.2rem;background:#000;color:#F2B33D;padding:.05rem .7rem .15rem}
+#hkVote h2{color:#000!important;margin-top:.6rem}
+#hkVote .lede{color:#3c3833;max-width:48ch}
+.hv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;margin:2rem 0 1.6rem}
+.hv-opt{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;border:3px solid #000;box-shadow:7px 7px 0 #000;transition:transform .15s,box-shadow .15s,opacity .3s,filter .3s;-webkit-tap-highlight-color:transparent;overflow:hidden}
+.hv-opt:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 #000}
+.hv-opt:active{transform:translate(3px,3px);box-shadow:3px 3px 0 #000}
+.hv-opt .art{position:relative;height:clamp(150px,22vw,240px);display:block}
+.hv-opt .art img{position:absolute;left:50%;bottom:0;max-width:92%;max-height:94%;transform:translateX(-50%);filter:drop-shadow(0 6px 0 rgba(0,0,0,.3));transition:transform .3s}
+.hv-opt:hover .art img{transform:translateX(-50%) scale(1.05)}
+.hv-opt .lab{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;background:#000;color:#fff;padding:.5rem .8rem .65rem;font-family:var(--display)}
+.hv-opt .lab b{font-size:2.1rem;line-height:.9}
+.hv-opt .lab small{font-size:1.1rem;color:#F2B33D}
+.hv-opt.yeti .art{background:linear-gradient(#bfe3f0,#e9f7fb)}
+.hv-opt.nian .art{background:radial-gradient(circle at 50% 80%,#d8262d,#7d0b11)}
+.hv-opt.rhino .art{background:linear-gradient(#F7B23B,#D9361B 70%,#9E1015)}
+.hv-opt .stamp{position:absolute;top:12px;right:12px;z-index:2;font-family:var(--display);font-size:1.35rem;line-height:1;background:#F2B33D;color:#000;border:2px solid #000;padding:.25rem .6rem .35rem;transform:rotate(8deg) scale(0);transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
+.hv-opt.mine{box-shadow:7px 7px 0 #A8121B;border-color:#A8121B}
+.hv-opt.mine .stamp{transform:rotate(8deg) scale(1)}
+.hv-grid.voted .hv-opt:not(.mine){opacity:.62;filter:saturate(.6)}
+.hv-grid.voted .hv-opt:not(.mine):hover{opacity:1;filter:none}
+.hv-opt .res{position:absolute;inset:auto 0 0 0;height:0;background:rgba(0,0,0,.72);transition:height 1.6s cubic-bezier(.2,.8,.2,1);display:flex;align-items:flex-start;justify-content:center;color:#fff;font-family:var(--display);font-size:2.6rem;line-height:1;padding-top:.4rem;overflow:hidden}
+.hv-opt .crown{position:absolute;top:10px;left:10px;z-index:3;font-family:var(--display);font-size:1.3rem;background:#A8121B;color:#fff;padding:.2rem .6rem .3rem;border:2px solid #000;display:none}
+.hv-opt.win .crown{display:block}
+.hv-bar{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;background:#000;color:#fff;border:3px solid #000;padding:.8rem 1rem}
+.hv-cnt{font-family:var(--display);font-size:3.2rem;line-height:.85;color:#F2B33D;min-width:2ch;text-align:center}
+.hv-cnt+span{font-family:var(--display);font-size:1.4rem;line-height:1}
+.hv-cd{font-family:var(--display);font-size:1.25rem;line-height:1.1;text-align:left;color:#cfc8bf}
+.hv-cd b{display:block;font-size:1.9rem;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.hv-msg{margin:.8rem 0 0;font-size:.98rem;color:#5E5953;min-height:1.5em}
+.hv-fx{position:fixed;z-index:700;pointer-events:none;width:10px;height:14px}
+/* ticket */
+#hkTicket{background:#07060b;color:#F1EFEB;padding:4rem 3.5rem 4.6rem 1.5rem;scroll-margin-top:52px;overflow:hidden}
+#hkTicket h2{color:#F1EFEB!important;margin-top:.6rem}
+#hkTicket .lede{color:#cfc8bf;max-width:44ch}
+.tk-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.4rem;align-items:center;margin-top:2rem}
+.tk-form{display:flex;flex-direction:column;gap:1rem}
+.tk-form label{font-family:var(--display);font-size:1.4rem;line-height:1;color:#F2B33D}
+.tk-form input{font:inherit;font-size:1.25rem;background:#151418;color:#fff;border:2px solid #333;padding:.6rem .8rem;outline:none;width:100%;box-sizing:border-box}
+.tk-form input:focus{border-color:#F2B33D}
+.tk-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.tk-seg button{all:unset;cursor:pointer;text-align:center;font-family:var(--display);font-size:1.35rem;line-height:1;padding:.55rem .3rem .7rem;border:2px solid #333;background:#151418;color:#fff}
+.tk-seg button[aria-pressed="true"]{background:#F2B33D;color:#000;border-color:#F2B33D}
+.tk-acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem}
+.tk-acts button,.tk-acts a{all:unset;cursor:pointer;font-family:var(--display);font-size:1.5rem;line-height:1;padding:.55rem 1rem .7rem;background:#F2B33D;color:#000;box-shadow:4px 4px 0 #A8121B}
+.tk-acts .sec{background:#151418;color:#fff;box-shadow:none;border:2px solid #333}
+.tk-acts .wa{background:#1f8f4e;color:#fff;box-shadow:4px 4px 0 #000}
+.tk-stage{perspective:1100px;display:grid;place-items:center}
+.tk-card{position:relative;width:min(100%,380px);aspect-ratio:9/16;transform-style:preserve-3d;transition:transform .25s ease-out;animation:tkSway 7s ease-in-out infinite}
+.tk-card.live{animation:none}
+@keyframes tkSway{0%,100%{transform:rotateY(-8deg) rotateX(3deg)}50%{transform:rotateY(8deg) rotateX(-2deg)}}
+.tk-card img{width:100%;height:100%;display:block;box-shadow:14px 14px 0 rgba(168,18,27,.9)}
+.tk-card .shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 47%,rgba(255,236,170,.12) 52%,transparent 64%);background-size:250% 250%;background-position:var(--sx,30%) var(--sy,30%);mix-blend-mode:screen}
+.tk-card.print img{animation:tkPrint .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes tkPrint{from{clip-path:inset(0 0 100% 0);transform:translateY(-30px)}to{clip-path:inset(0 0 0 0);transform:none}}
+.tk-note{font-size:.9rem;color:#8d857c;margin:0}
+@media (max-width:960px){
+  #hkVote,#hkTicket{padding:2.8rem 1.1rem 3.2rem}
+  .hv-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+  .hv-opt{box-shadow:4px 4px 0 #000}
+  .hv-opt .lab{flex-direction:column;align-items:center;padding:.35rem .3rem .45rem;gap:0}
+  .hv-opt .lab b{font-size:1.6rem}.hv-opt .lab small{font-size:.85rem}
+  .hv-opt .art{height:130px}
+  .hv-opt .stamp{font-size:1rem;top:6px;right:6px}
+  .hv-opt .res{font-size:1.8rem}
+  .hv-bar{grid-template-columns:auto 1fr;gap:.4rem .8rem}
+  .hv-cd{grid-column:1/-1;text-align:center}
+  .tk-wrap{grid-template-columns:1fr;gap:1.6rem}
+  .tk-stage{order:-1}
+  .tk-card{width:min(78vw,340px)}
+}
+</style>
+
+<section id="hkVote" aria-label="הצבעת הקהל">
+  <div class="wrap">
+    <span class="hv-tag">הצבעת הקהל · חנוכיון 2026</span>
+    <h2>איזה מתקן הכי שלכם?</h2>
+    <p class="lede">קול אחד לכל טלפון, ואפשר להחליף עד החנוכיון. כמה הצביעו לכל מתקן נשאר סוד עד ערב החנוכיון, 26.12.</p>
+    <div class="hv-grid" id="hvGrid">
+      <button class="hv-opt yeti" type="button" data-v="yeti"><span class="stamp">הקול שלך ✓</span><span class="crown">בחירת הקהל</span><span class="art"><img src="assets/hk/yeti.webp" alt="" loading="lazy"><span class="res"></span></span><span class="lab"><b>שער</b><small>THE YETI</small></span></button>
+      <button class="hv-opt nian" type="button" data-v="nian"><span class="stamp">הקול שלך ✓</span><span class="crown">בחירת הקהל</span><span class="art"><img src="assets/hk/nian.webp" alt="" loading="lazy"><span class="res"></span></span><span class="lab"><b>לדים</b><small>THE NIAN</small></span></button>
+      <button class="hv-opt rhino" type="button" data-v="rhino"><span class="stamp">הקול שלך ✓</span><span class="crown">בחירת הקהל</span><span class="art"><img src="assets/hk/rhino.webp" alt="" loading="lazy"><span class="res"></span></span><span class="lab"><b>תורן</b><small>המתקרנף</small></span></button>
+    </div>
+    <div class="hv-bar"><span class="hv-cnt" id="hvCnt">…</span><span id="hvCntL">סופרים קולות</span><span class="hv-cd" id="hvCd"></span></div>
+    <p class="hv-msg" id="hvMsg" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="hkTicket" aria-label="כרטיס כניסה לחנוכיון">
+  <div class="wrap">
+    <span class="tk-tag">כרטיס כניסה</span>
+    <h2>הכרטיס שלכם לחנוכיון</h2>
+    <p class="lede">כתבו שם, בחרו מתקן, וקבלו כרטיס כניסה אישי בגודל סטטוס. שמרו אותו או שלחו לחברים.</p>
+    <div class="tk-wrap">
+      <div class="tk-form">
+        <label for="tkName">השם על הכרטיס</label>
+        <input id="tkName" type="text" maxlength="16" autocomplete="nickname" placeholder="הכינוי שלכם">
+        <label>המתקן על הכרטיס</label>
+        <div class="tk-seg" id="tkSeg"><button type="button" data-v="yeti" aria-pressed="false">שער</button><button type="button" data-v="nian" aria-pressed="false">לדים</button><button type="button" data-v="rhino" aria-pressed="false">תורן</button></div>
+        <div class="tk-acts"><button type="button" id="tkSave">שמירה לטלפון</button><button type="button" class="sec" id="tkShare">שיתוף</button><a class="wa" id="tkWa" target="_blank" rel="noopener">וואטסאפ</a></div>
+        <p class="tk-note">הכרטיס נוצר בטלפון שלכם. השם לא נשלח לשום מקום.</p>
+      </div>
+      <div class="tk-stage"><div class="tk-card" id="tkCard"><img id="tkImg" alt="כרטיס הכניסה שלכם לחנוכיון 2026"><span class="shine"></span></div></div>
+    </div>
+  </div>
+</section>
+
+<script>
+(()=>{
+  if(!document.documentElement.classList.contains('hk'))return;
+  const d=document,$i=id=>d.getElementById(id),q=new URLSearchParams(location.search);
+  const st=(typeof store!=='undefined'&&store)||{get:(k,v)=>v,set:()=>{}};
+  const vote=$i('hkVote'),tkt=$i('hkTicket'),fac=$i('hkFac');
+  fac.parentNode.insertBefore(tkt,fac.nextSibling);fac.parentNode.insertBefore(vote,fac.nextSibling);
+  // a button on the stage
+  const nt=d.querySelector('.hk-night');if(nt){const a=d.createElement('a');a.href='#hkVote';a.className='hk-light';a.style.cssText='text-decoration:none;background:#F1EFEB';a.textContent='הצביעו למתקן';nt.appendChild(a)}
+  const nav=$i('navLinks');if(nav){const hl=nav.querySelector('.hk-l');const a=d.createElement('a');a.className='l hk-l';a.href='#hkVote';a.textContent='הצבעה';hl?hl.after(a):nav.prepend(a)}
+
+  const NAME={yeti:'שער',nian:'לדים',rhino:'תורן'};
+  // results stay secret until the Hanukkiyon evening; voting closes then
+  const REVEAL=Date.parse('2026-12-26T19:00:00+02:00');
+  const revealed=()=>Date.now()>=REVEAL||q.get('reveal')==='1';
+  let dev=st.get('hk26:dev','');if(!dev){dev=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('');st.set('hk26:dev',dev)}
+  const NS=q.get('hvtest')==='1'?'nachanasi/hk26vote/test1/':'nachanasi/hk26vote/v1/';
+  let mine=st.get('hk26:vote',''),pending=st.get('hk26:votePending',0);
+  const votes=new Map();
+  const grid=$i('hvGrid'),cnt=$i('hvCnt'),cntL=$i('hvCntL'),msg=$i('hvMsg'),cd=$i('hvCd');
+
+  /* ---------- MQTT: every phone keeps one retained message; counting them is the tally ---------- */
+  const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+  const loadLib=()=>window.mqtt?Promise.resolve():new Promise((res,rej)=>{const urls=['https://unpkg.com/mqtt@5.3.5/dist/mqtt.min.js','https://cdn.jsdelivr.net/npm/mqtt@5.3.5/dist/mqtt.min.js'];let i=0;const nx=()=>{if(i>=urls.length)return rej();const s=d.createElement('script');s.src=urls[i++];s.onload=()=>res();s.onerror=nx;d.head.appendChild(s)};nx()});
+  const clients=[];let connected=0;
+  function onMsg(topic,buf){const id=topic.slice(NS.length);if(!/^[0-9a-f]{16}$/.test(id))return;let v='';try{v=JSON.parse(buf.toString()).v}catch(e){}
+    if(NAME[v])votes.set(id,v);else votes.delete(id);paintCount()}
+  function connect(){
+    if(!('WebSocket' in window))return;
+    loadLib().then(()=>{BROKERS.forEach(u=>{try{const c=mqtt.connect(u,{clientId:'hk26_'+dev+'_'+Math.random().toString(36).slice(2,6),clean:true,connectTimeout:9000,reconnectPeriod:6000,keepalive:40});
+      c.on('connect',()=>{connected++;c.subscribe(NS+'+',{qos:0});if(pending&&mine)publish(mine);paintCount()});
+      c.on('close',()=>{});c.on('message',onMsg);clients.push(c)}catch(e){}})}).catch(()=>{msg.textContent='אין חיבור לספירת הקולות כרגע. נסו לרענן עוד מעט.'});
+    setTimeout(()=>{if(!connected)msg.textContent=pending?'הקול נשמר בטלפון ויישלח ברגע שיהיה חיבור.':'החיבור לספירה איטי. הקולות ימשיכו להיספר ברקע.'},10000);
+  }
+  function publish(v){const body=JSON.stringify({v,t:Date.now()});let sent=0;clients.forEach(c=>{if(c.connected){c.publish(NS+dev,body,{qos:1,retain:true});sent++}});
+    if(sent){pending=0;st.set('hk26:votePending',0)}else{pending=1;st.set('hk26:votePending',1)}votes.set(dev,v);paintCount()}
+
+  /* ---------- counter, countdown and results ---------- */
+  let shown=0,raf=0;
+  function paintCount(){
+    const n=votes.size;cntL.textContent=n===1?'הצביע/ה':'כבר הצביעו';
+    cancelAnimationFrame(raf);const from=shown,t0=performance.now();
+    const step=t=>{const k=Math.min(1,(t-t0)/700),v=Math.round(from+(n-from)*(1-Math.pow(1-k,3)));cnt.textContent=v;shown=v;if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step);
+    if(revealed())paintResults();
+  }
+  function paintResults(){
+    const c={yeti:0,nian:0,rhino:0};votes.forEach(v=>c[v]++);const tot=votes.size||1,max=Math.max(c.yeti,c.nian,c.rhino);
+    grid.querySelectorAll('.hv-opt').forEach(b=>{const v=b.dataset.v,p=Math.round(c[v]/tot*100),r=b.querySelector('.res');r.style.height=Math.max(18,p*.9)+'%';r.textContent=p+'%';b.classList.toggle('win',max>0&&c[v]===max)});
+  }
+  const pad=n=>String(n).padStart(2,'0');
+  function tick(){
+    const ms=REVEAL-Date.now();
+    if(revealed()){cd.innerHTML='<b>התוצאות נחשפו!</b>ההצבעה נסגרה';grid.classList.add('closed');paintResults();return}
+    const dd=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+    cd.innerHTML=`התוצאות ייחשפו בעוד<b>${dd>0?dd+' ימים · ':''}${pad(h)}:${pad(m)}:${pad(s)}</b>`;
+    setTimeout(tick,1000-Date.now()%1000);
+  }
+  const paintMine=()=>{grid.classList.toggle('voted',!!mine);grid.querySelectorAll('.hv-opt').forEach(b=>{b.classList.toggle('mine',b.dataset.v===mine);b.setAttribute('aria-pressed',b.dataset.v===mine)})};
+  function burst(el,v){const r=el.getBoundingClientRect(),C={yeti:['#5B3E9E','#DCEFF6','#2E8B88','#fff'],nian:['#E8B13A','#B3121B','#FFF3DA','#F6C64F'],rhino:['#F39A1E','#111','#F6C64F','#D9361B']}[v];
+    for(let i=0;i<34;i++){const p=d.createElement('i');p.className='hv-fx';p.style.background=C[i%4];p.style.left=(r.left+r.width/2)+'px';p.style.top=(r.top+r.height*.4)+'px';d.body.appendChild(p);
+      const a=Math.random()*Math.PI*2,sp=120+Math.random()*220;p.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*sp}px,${Math.sin(a)*sp-80}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>p.remove()}}
+  grid.querySelectorAll('.hv-opt').forEach(b=>b.addEventListener('click',()=>{
+    if(revealed()){msg.textContent='ההצבעה נסגרה. אלה התוצאות!';return}
+    const v=b.dataset.v;if(v===mine){msg.textContent=`הקול שלכם כבר אצל ${NAME[v]}.`;return}
+    const was=mine;mine=v;st.set('hk26:vote',v);paintMine();publish(v);burst(b,v);typeof sound==='function'&&sound('good');
+    msg.textContent=was?`החלפתם: הקול עבר ל${NAME[v]}.`:`הצבעתם ל${NAME[v]}! אפשר להחליף עד החנוכיון.`;
+    if(!was&&typeof addXP==='function'&&!st.get('hk26:voteXp',0)){st.set('hk26:voteXp',1);addXP(15)}
+    window.gtag&&gtag('event','hk_vote',{v});
+    setTicketFac(v,true);
+  }));
+  paintMine();if(mine)votes.set(dev,mine);tick();paintCount();
+  // connect when the vote section comes near, so the page itself loads fast
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();connect()}},{rootMargin:'600px 0px'});io.observe(vote);
+
+  /* ---------- the entry ticket, drawn on a canvas ---------- */
+  const TH={yeti:{c1:'#DCEFF6',c2:'#9fd3e6',band:'#5B3E9E',acc:'#2E8B88',ink:'#1d2148',t:'THE YETI',k:'שער'},
+            nian:{c1:'#d8262d',c2:'#7d0b11',band:'#E8B13A',acc:'#F6C64F',ink:'#FFF3DA',t:'THE NIAN',k:'לדים'},
+            rhino:{c1:'#F7B23B',c2:'#9E1015',band:'#111',acc:'#F6C64F',ink:'#fff',t:'המתקרנף',k:'תורן'}};
+  const IM={};['yeti','nian','rhino'].forEach(k=>{const i=new Image();i.src='assets/hk/'+k+'.webp';IM[k]=i});
+  const logoSrc=(d.querySelector('nav.top .brand img')||{}).src;const LOGO=new Image();if(logoSrc)LOGO.src=logoSrc;
+  let hash=0;for(const ch of dev)hash=(hash*31+ch.charCodeAt(0))>>>0;const NUM=String(hash%9000+1000);
+  const nameIn=$i('tkName'),seg=$i('tkSeg'),img=$i('tkImg'),card=$i('tkCard');
+  nameIn.value=st.get('hk26:tkName','')||((window.tribeNick&&tribeNick())||'');
+  let tf=st.get('hk26:tkFac','')||mine||'nian';
+  const cv=d.createElement('canvas');cv.width=1080;cv.height=1920;const x=cv.getContext('2d');
+  const ready=im=>new Promise(r=>{if(im.complete)r();else{im.onload=im.onerror=()=>r()}});
+  async function draw(){
+    try{await Promise.all([d.fonts.load('700 120px Karantina'),d.fonts.load('700 40px "Frank Ruhl Libre"')])}catch(e){}
+    await Promise.all([ready(IM[tf]),ready(LOGO)]);
+    const T=TH[tf],W=1080,H=1920,L=60,R=1020,TOP=70,BOT=1850,PERF=1390;
+    x.clearRect(0,0,W,H);x.fillStyle='#07060b';x.fillRect(0,0,W,H);
+    // red offset shadow, then the ticket
+    x.fillStyle='#A8121B';x.fillRect(L+22,TOP+22,R-L,BOT-TOP);
+    x.fillStyle='#F1EFEB';x.fillRect(L,TOP,R-L,BOT-TOP);
+    // top band
+    x.fillStyle='#000';x.fillRect(L,TOP,R-L,150);
+    if(LOGO.naturalWidth){const lh=104,lw=lh*LOGO.naturalWidth/LOGO.naturalHeight;x.drawImage(LOGO,R-30-lw,TOP+23,lw,lh)}
+    x.direction='rtl';x.textAlign='right';x.fillStyle='#F2B33D';x.font='700 58px Karantina';x.fillText('כרטיס כניסה',R-180,TOP+92);
+    x.direction='ltr';x.textAlign='left';x.fillStyle='#fff';x.font='700 44px Karantina';x.fillText('ADMIT ONE · NO. '+NUM,L+34,TOP+90);
+    // titles
+    x.direction='rtl';x.textAlign='center';x.fillStyle='#000';x.font='700 300px Karantina';x.fillText('חנוכיון',W/2,TOP+455);
+    x.fillStyle='#A8121B';x.font='700 190px Karantina';x.fillText('2026',W/2,TOP+620);
+    x.fillStyle='#000';x.font='700 66px Karantina';x.fillText('הנשיא נוגע בשמיים',W/2,TOP+705);
+    // the facility panel
+    const PY=TOP+745,PH=560,g=x.createLinearGradient(0,PY,0,PY+PH);g.addColorStop(0,T.c1);g.addColorStop(1,T.c2);x.fillStyle=g;x.fillRect(L+40,PY,R-L-80,PH);
+    x.save();x.beginPath();x.rect(L+40,PY,R-L-80,PH);x.clip();
+    if(tf==='yeti'){x.fillStyle='rgba(255,255,255,.75)';for(let i=0;i<90;i++){const sx=L+40+((i*137)%900),sy=PY+((i*251)%PH);x.beginPath();x.arc(sx,sy,2+(i%3),0,7);x.fill()}
+      x.fillStyle='rgba(91,62,158,.35)';[[.15,.55],[.85,.7],[.72,.45]].forEach(([a,h])=>{const bx=L+40+(R-L-80)*a;x.beginPath();x.moveTo(bx-60,PY+PH);x.lineTo(bx,PY+PH-PH*h);x.lineTo(bx+60,PY+PH);x.fill()})}
+    if(tf==='nian'){x.strokeStyle='rgba(232,177,58,.35)';x.lineWidth=6;for(let i=0;i<7;i++){x.beginPath();x.arc(W/2,PY+PH+40,120+i*70,Math.PI,0);x.stroke()}}
+    if(tf==='rhino'){x.fillStyle='rgba(255,236,170,.7)';x.beginPath();x.arc(L+250,PY+190,110,0,7);x.fill();x.strokeStyle='#F6C64F';x.lineWidth=26;x.beginPath();x.moveTo(L,PY+120);x.bezierCurveTo(W*.4,PY+40,W*.6,PY+260,R,PY+150);x.stroke()}
+    const im=IM[tf];if(im.naturalWidth){const mw=R-L-140,mh=PH-70,sc=Math.min(mw/im.naturalWidth,mh/im.naturalHeight),iw=im.naturalWidth*sc,ih=im.naturalHeight*sc;x.drawImage(im,W/2-iw/2,PY+PH-ih-6,iw,ih)}
+    x.restore();
+    x.strokeStyle='#000';x.lineWidth=6;x.strokeRect(L+40,PY,R-L-80,PH);
+    // facility chip
+    x.fillStyle=T.band;x.fillRect(R-40-330,PY-36,330,72);x.fillStyle=tf==='nian'?'#5a0b0f':'#fff';x.textAlign='center';x.font='700 54px Karantina';x.fillText(T.k+' · '+T.t,R-40-165,PY+16);
+    // perforation with notches
+    x.fillStyle='#07060b';x.beginPath();x.arc(L,PERF,34,0,7);x.arc(R,PERF,34,0,7);x.fill();
+    x.strokeStyle='#8d857c';x.lineWidth=4;x.setLineDash([18,14]);x.beginPath();x.moveTo(L+50,PERF);x.lineTo(R-50,PERF);x.stroke();x.setLineDash([]);
+    // stub fields
+    const field=(lab,val,fx,fy,big)=>{x.textAlign='right';x.fillStyle='#7a736b';x.font='700 38px Karantina';x.fillText(lab,fx,fy);x.fillStyle='#000';x.font=`700 ${big||74}px Karantina`;x.fillText(val,fx,fy+(big?big*.95:72))};
+    const nm=(nameIn.value||'').trim().slice(0,16)||'פנאט/ית';
+    field('שם',nm,R-60,PERF+80,nm.length>9?64:84);
+    field('מתקן',T.k,R-60,PERF+250);
+    field('תאריך','26.12.2026',L+430,PERF+80);
+    field('כרטיס',"#"+NUM,L+430,PERF+250);
+    // barcode
+    let bx=L+60,seed=hash||7;const BY=PERF+340,BH=62;x.fillStyle='#000';while(bx<R-60){seed=(seed*1103515245+12345)>>>0;const w=2+(seed>>>28)%5;x.fillRect(bx,BY,w,BH);bx+=w+2+((seed>>>24)%4)}
+    // scarf stripes at the bottom
+    const sy=BOT-34;const S=[['#A8121B',60],['#000',12],['#E9E4DA',12],['#000',12]];let sx=L;while(sx<R){for(const [c,w] of S){x.fillStyle=c;x.fillRect(sx,sy,Math.min(w,R-sx),34);sx+=w;if(sx>=R)break}}
+    // footer line under the ticket
+    x.direction='rtl';x.textAlign='center';x.fillStyle='#F2B33D';x.font='700 44px Karantina';x.fillText('שבט הנשיא · מחנאות מעל שפיות',W/2,H-18);
+    img.src=cv.toDataURL('image/png');
+  }
+  let dt=0;const redraw=(print)=>{clearTimeout(dt);dt=setTimeout(()=>{draw().then(()=>{if(print){card.classList.remove('print');void card.offsetWidth;card.classList.add('print')}})},print?0:220)};
+  function setTicketFac(v,print){tf=v;st.set('hk26:tkFac',v);seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));redraw(print)}
+  seg.querySelectorAll('button').forEach(b=>b.onclick=()=>setTicketFac(b.dataset.v,true));
+  nameIn.addEventListener('input',()=>{st.set('hk26:tkName',nameIn.value.slice(0,16));redraw(false)});
+  const fileName='כרטיס-חנוכיון-2026.png';
+  const blob=()=>new Promise(r=>cv.toBlob(r,'image/png'));
+  $i('tkSave').onclick=async()=>{await draw();const b=await blob();const u=URL.createObjectURL(b);const a=d.createElement('a');a.href=u;a.download=fileName;d.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);window.gtag&&gtag('event','hk_ticket',{how:'save'})};
+  const shareText='יש לי כרטיס לחנוכיון של שבט הנשיא! 26.12 · ';const url=location.origin+location.pathname;
+  $i('tkWa').href='https://wa.me/?text='+encodeURIComponent(shareText+url+'#hkTicket');
+  $i('tkWa').addEventListener('click',()=>window.gtag&&gtag('event','hk_ticket',{how:'whatsapp'}));
+  $i('tkShare').onclick=async()=>{await draw();try{const f=new File([await blob()],fileName,{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:shareText+url});window.gtag&&gtag('event','hk_ticket',{how:'share'});return}}catch(e){if(e&&e.name==='AbortError')return}
+    $i('tkSave').click()};
+  // tilt the ticket with the finger or the mouse
+  const stage=card.parentElement;
+  stage.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;card.classList.add('live');card.style.transform=`rotateY(${px*22}deg) rotateX(${-py*16}deg)`;card.style.setProperty('--sx',(px*100+50)+'%');card.style.setProperty('--sy',(py*100+50)+'%')});
+  stage.addEventListener('pointerleave',()=>{card.classList.remove('live');card.style.transform=''});
+  setTicketFac(tf,false);
+  const io2=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io2.disconnect();redraw(true)}},{threshold:.3});io2.observe(tkt);
+  window.__hv={votes,clients,dev,draw};
+})();
+</script>
 <!-- HANUKKIYON-2026 END -->
 </body>
 </html>
