@@ -11939,6 +11939,7 @@ html.hk .hk-song[hidden],body.music-on .hk-song,body.hk-gopen .hk-song,body.aren
     const box=$i('hkSong'),a=$i('hkAudio'),pp=$i('hkSongPP'),lab=$i('hkSongS'),bar=$i('hkSongBar'),OFF='hk26:songOff';
     if(st.get(OFF,0)===today)return;   // closed today: stay quiet until tomorrow
     box.hidden=false;
+    const DONE='hk26:songDone',heard=st.get(DONE,'')===today;   // heard it all the way through today: don't start it again by itself
     let held=false,wasOn=false;
     const paint=(k,t)=>{box.className='hk-song '+k;lab.textContent=t;pp.setAttribute('aria-label',k==='play'?'השהיית השיר':'ניגון שיר המצגת')};
     const EV=['touchend','click','keydown'];
@@ -11948,13 +11949,13 @@ html.hk .hk-song[hidden],body.music-on .hk-song,body.hk-gopen .hk-song,body.aren
     pp.onclick=()=>{if(a.paused){if(a.ended)a.currentTime=0;go()}else{a.pause();rm();paint('pause','בהפסקה')}};
     $i('hkSongX').onclick=()=>{a.pause();rm();box.hidden=true;st.set(OFF,today)};
     a.addEventListener('timeupdate',()=>{if(a.duration)bar.style.width=(a.currentTime/a.duration*100)+'%'});
-    a.addEventListener('ended',()=>paint('pause','לשמוע שוב'));
-    // another song or a game takes the sound: pause, and come back after it
+    a.addEventListener('ended',()=>{rm();st.set(DONE,today);paint('pause','לשמוע שוב')});
+    // another song, the jingle game or a video takes the sound: pause, and come back after it (the Hanukkiyon games keep the song playing)
     d.addEventListener('click',e=>{if(e.target.closest('.yt-play,.yt-inline,#mpPill,#mpNext')&&!a.paused){a.pause();rm();paint('pause','בהפסקה')}},true);
     const tm=window.tribeMusic;
     if(tm&&tm.hold){const h=tm.hold.bind(tm);tm.hold=v=>{if(v){if(!held){wasOn=!a.paused;held=true;a.pause()}}else if(held){held=false;if(wasOn)go()}return h(v)}}
-    EV.forEach(t=>addEventListener(t,kick,true));
-    go();
+    if(heard)paint('pause','לשמוע שוב');
+    else{EV.forEach(t=>addEventListener(t,kick,true));go()}
   })();
   window.__hk={night,light};
 })();
@@ -12161,10 +12162,10 @@ html.hk .hk-strip{display:grid;grid-template-columns:auto 1fr;gap:.6rem 1.2rem;a
     cardHTML(`<small>${G.title}</small><h3>${rec&&sc>0?'שיא חדש!':'נגמר!'}</h3><div class="big">${sc}</div><p>השיא שלך: ${Math.max(sc,b)}${xp?` · +${xp} נקודות פנאט`:''}</p><div class="row"><button type="button" data-a="go">עוד פעם</button><button type="button" class="sec" data-a="x">חזרה לאתר</button></div>`);
     cin.querySelector('[data-a=go]').onclick=start;cin.querySelector('[data-a=x]').onclick=close;paintBest()}
   let lastFocus=null;
-  function open(k){G=GAMES[k];if(!G)return;lastFocus=d.activeElement;ov.hidden=false;d.body.classList.add('hk-gopen');window.tribeMusic&&tribeMusic.hold&&tribeMusic.hold(true);
+  function open(k){G=GAMES[k];if(!G)return;lastFocus=d.activeElement;ov.hidden=false;d.body.classList.add('hk-gopen');
     $i('hkgT').textContent=G.title;$i('hkgS').textContent='0';$i('hkgB').textContent=best(k);fit();S=G.init();run=false;
     G.draw(S);intro();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);window.gtag&&gtag('event','hk_game_open',{game:k})}
-  function close(){run=false;cancelAnimationFrame(raf);ov.hidden=true;d.body.classList.remove('hk-gopen');window.tribeMusic&&tribeMusic.hold&&tribeMusic.hold(false);lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})}
+  function close(){run=false;cancelAnimationFrame(raf);ov.hidden=true;d.body.classList.remove('hk-gopen');lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})}
   $i('hkgX').onclick=close;
   const pos=e=>{const r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
   cv.addEventListener('pointerdown',e=>{e.preventDefault();const p=pos(e);ptr.down=true;ptr.x=p.x;ptr.y=p.y;ptr.tap=p;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
