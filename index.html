@@ -11604,5 +11604,368 @@ button,a{-webkit-tap-highlight-color:transparent}
 })();
 </script>
 <script>(()=>{const op=()=>{const d=document.getElementById('pcgames');if(d&&location.hash==='#pcgames'){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),50)}};addEventListener('hashchange',op);addEventListener('load',op);document.addEventListener('click',e=>{const a=e.target.closest('a[href="#pcgames"]');if(a){const d=document.getElementById('pcgames');if(d)d.open=true}})})();</script>
+<!-- HANUKKIYON-2026 START -->
+<style>
+/* ===== חנוכיון 2026: Hanukkah skin. Active only while html.hk is set (Hanukkah dates or ?hk=1) ===== */
+#hk,#hkFac,.hk-peek,.hk-modal,.hk-foot{display:none}
+html.hk #hk,html.hk #hkFac{display:block}
+html.hk .season-bar{display:none}
+html.hk nav.top{border-bottom:3px solid #F2B33D}
+html.hk nav.top a.hk-l{opacity:1;color:#F2B33D}
+html.hk nav.top a.hk-l:hover{color:#fff}
+/* a small candle flame after every section title */
+html.hk section .wrap>h2::after{content:"";display:inline-block;width:.2em;height:.3em;margin-inline-start:.16em;vertical-align:.42em;background:radial-gradient(circle at 50% 70%,#fff6c8 0 18%,#F7C548 30%,#F08A24 62%,#D4271E 100%);border-radius:50% 0 50% 50%;transform:rotate(-45deg);animation:hkTit 1.3s ease-in-out infinite alternate}
+@keyframes hkTit{from{transform:rotate(-45deg) scale(.86)}to{transform:rotate(-41deg) scale(1.06)}}
+
+/* ---------- the stage ---------- */
+#hk{position:relative;overflow:hidden;background:#07060b;color:#F1EFEB;padding:3.2rem 3.5rem 0 1.5rem;scroll-margin-top:52px}
+#hk::before{content:"";position:absolute;inset:auto 0 0 0;height:70%;background:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(242,140,40,var(--hkglow,.06)),transparent 70%);pointer-events:none;transition:background .8s}
+#hk .hk-in{position:relative;max-width:1150px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:1.5rem 2.5rem;align-items:center}
+.hk-tag{display:inline-block;font-family:var(--display);font-size:1.25rem;letter-spacing:.02em;background:#F2B33D;color:#000;padding:.05rem .7rem .15rem}
+.hk-h{font-family:var(--display);font-weight:700;margin:.5rem 0 .4rem;line-height:.8;font-size:clamp(5rem,13vw,10.5rem);color:#F1EFEB}
+.hk-h span{display:block;color:#F2B33D;font-size:.62em;letter-spacing:.04em}
+.hk-sub{font-family:var(--display);font-size:clamp(1.6rem,3vw,2.3rem);line-height:1;margin:0 0 .9rem;color:#fff}
+.hk-p{margin:0 0 1rem;max-width:34ch;color:#cfc8bf;font-size:1.05rem;line-height:1.6}
+.hk-night{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:.2rem 0 1.4rem}
+.hk-light{font:inherit;font-family:var(--display);font-size:1.7rem;line-height:1;background:#F2B33D;color:#000;border:0;padding:.45rem 1.1rem .6rem;cursor:pointer;box-shadow:5px 5px 0 #A8121B;transition:transform .12s,box-shadow .12s}
+.hk-light:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #A8121B}
+.hk-light:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #A8121B}
+.hk-light[disabled]{background:#2a2622;color:#bdb3a6;box-shadow:none;cursor:default;transform:none}
+.hk-cnt{font-family:var(--display);font-size:1.35rem;color:#F2B33D}
+/* the hanukkiah: lashed poles like the white stick models of the facilities */
+.hk-menorah{width:100%;height:auto;display:block;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hk-menorah .pole{stroke:#ECE6DA;stroke-width:7;stroke-linecap:round;fill:none}
+.hk-menorah .brace{stroke:#ECE6DA;stroke-width:4;stroke-linecap:round;opacity:.75}
+.hk-menorah .lash{fill:#8C6B45}
+.hk-menorah .cup{fill:#A8121B}
+.hk-menorah .cap{fill:#F1EFEB}
+.hk-menorah .halo{opacity:0;transition:opacity .7s}
+.hk-menorah .fl{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transform:scale(.2);transition:opacity .25s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.hk-menorah .c.on .fl{opacity:1;transform:scale(1)}
+.hk-menorah .c.on .halo{opacity:1}
+.hk-menorah .c.on .fl .fi{animation:hkFlick 1.1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.hk-menorah .c:nth-child(2n).on .fl .fi{animation-duration:.85s}
+.hk-menorah .c:nth-child(3n).on .fl .fi{animation-duration:1.35s}
+@keyframes hkFlick{0%{transform:scale(1,1) skewX(0)}35%{transform:scale(.93,1.07) skewX(3deg)}70%{transform:scale(1.04,.95) skewX(-2deg)}100%{transform:scale(.97,1.04) skewX(1deg)}}
+.hk-menorah .smoke{fill:none;stroke:#8d857c;stroke-width:2;opacity:0}
+.hk-menorah .c.out .smoke{animation:hkSmoke 1.6s ease-out}
+@keyframes hkSmoke{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-26px)}}
+.hk-spark{pointer-events:none}
+/* the three facilities standing in front of the hanukkiah */
+.hk-cast{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;align-items:end;margin:0 auto;width:100%;max-width:1000px;padding-top:.6rem}
+.hk-who{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.35rem;position:relative;-webkit-tap-highlight-color:transparent}
+.hk-who .fig{position:relative;display:block;width:100%;height:clamp(110px,19vw,230px)}
+.hk-who img{position:absolute;bottom:0;left:50%;max-width:100%;max-height:100%;transform:translateX(-50%);filter:brightness(var(--hkb,.5)) saturate(var(--hks,.6)) drop-shadow(0 8px 0 rgba(0,0,0,.45));transition:filter .9s,transform .25s}
+.hk-who:hover img,.hk-who:focus-visible img{transform:translateX(-50%) translateY(-6px)}
+.hk-who .war{max-height:92%;left:22%}
+.hk-who .rhi{max-height:66%;left:64%}
+.hk-who b{font-family:var(--display);font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1;background:#000;color:#F1EFEB;padding:.1rem .7rem .2rem;border:2px solid #2a2a2a}
+.hk-who small{font-family:var(--display);font-size:1.05rem;color:#F2B33D;line-height:1;margin-top:-.15rem}
+.hk-who:hover b{border-color:#F2B33D}
+.hk-who .gold{position:absolute;top:.2rem;right:8%;font-family:var(--display);font-size:1.05rem;background:#F2B33D;color:#000;padding:0 .45rem .1rem;transform:rotate(6deg);z-index:2}
+.hk-floor{position:relative;height:40px;margin:1rem -3.5rem 0 -1.5rem;background:repeating-linear-gradient(90deg,#A8121B 0 60px,#000 60px 72px,#E9E4DA 72px 84px,#000 84px 96px);border-top:4px solid #000}
+
+/* ---------- the three facilities ---------- */
+#hkFac{background:#0d0c10;color:#F1EFEB;padding:4rem 3.5rem 4.5rem 1.5rem;scroll-margin-top:52px}
+#hkFac h2{color:#F2B33D!important}
+#hkFac .lede{color:#cfc8bf;max-width:46ch}
+.hk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;margin-top:2rem}
+.hkc{position:relative;display:flex;flex-direction:column;border:3px solid #000;overflow:hidden;scroll-margin-top:70px}
+.hkc .top{display:flex;justify-content:space-between;align-items:center;padding:.55rem .9rem .5rem;font-family:var(--display);font-size:1.3rem;line-height:1}
+.hkc .ph{position:relative;margin:0 .9rem;border:3px solid #000;aspect-ratio:16/10;overflow:hidden;background:#000}
+.hkc .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.hkc:hover .ph img{transform:scale(1.04)}
+.hkc .body{padding:1rem .9rem 1.1rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.hkc h3{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,4vw,3.4rem);line-height:.85;margin:0}
+.hkc h3 small{display:block;font-size:.42em;letter-spacing:.06em;margin-top:.25rem;opacity:.85}
+.hkc p{margin:0;font-size:1rem;line-height:1.55}
+.hkc .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.hkc .thumbs img{width:100%;aspect-ratio:16/9;object-fit:cover;border:2px solid #000;display:block;cursor:zoom-in}
+.hkc .go{all:unset;cursor:pointer;margin-top:auto;align-self:flex-start;font-family:var(--display);font-size:1.45rem;line-height:1;padding:.4rem .9rem .55rem;border:2px solid #000;background:#000;color:#fff}
+.hkc .go:hover{background:#fff;color:#000}
+/* שער · THE YETI: ice, snow, purple */
+.hkc.yeti{background:#DCEFF6;color:#1d2148;box-shadow:8px 8px 0 #5B3E9E}
+.hkc.yeti .top{background:#5B3E9E;color:#fff}
+.hkc.yeti h3{color:#2E8B88}
+.hkc.yeti::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(circle,#fff 1.4px,transparent 2px),radial-gradient(circle,#fff 1px,transparent 1.6px);background-size:46px 46px,29px 29px;animation:hkSnow 14s linear infinite}
+@keyframes hkSnow{from{background-position:0 0,10px 0}to{background-position:-46px 460px,30px 290px}}
+/* לדים · THE NIAN: red and gold, Chinese fret border */
+.hkc.nian{background:#B3121B;color:#FFF3DA;box-shadow:8px 8px 0 #E8B13A}
+.hkc.nian .top{background:#E8B13A;color:#5a0b0f}
+.hkc.nian h3{color:#F6C64F}
+.hkc.nian .ph{border-color:#E8B13A}
+.hkc.nian::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:repeating-linear-gradient(90deg,#E8B13A 0 6px,transparent 6px 12px,#E8B13A 12px 18px,#E8B13A 18px 24px),#7d0b11;background-size:24px 100%;opacity:.9}
+.hkc.nian .go{background:#E8B13A;color:#5a0b0f;border-color:#E8B13A}
+.hkc.nian .go:hover{background:#FFF3DA;border-color:#FFF3DA}
+.hkc .stamp{position:absolute;top:2.6rem;left:.7rem;z-index:3;width:84px;height:84px;border-radius:50%;background:#F6C64F;color:#7d0b11;border:3px solid #7d0b11;display:grid;place-items:center;text-align:center;font-family:var(--display);line-height:.85;transform:rotate(-12deg);box-shadow:3px 3px 0 #000}
+.hkc .stamp b{font-size:2.3rem;display:block}
+.hkc .stamp span{font-size:1rem}
+/* תורן · המתקרנף: sunset and the yellow ribbon bridge */
+.hkc.rhino{background:linear-gradient(180deg,#F39A1E 0%,#D9361B 55%,#9E1015 100%);color:#fff;box-shadow:8px 8px 0 #111}
+.hkc.rhino .top{background:#111;color:#F6C64F}
+.hkc.rhino h3{color:#111}
+.hkc.rhino .ribbon{position:absolute;top:3.1rem;left:-10%;width:120%;height:14px;background:#F6C64F;border-top:3px solid #9E1015;transform:rotate(-7deg);z-index:2;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+/* video */
+.hk-vid{margin-top:2.6rem;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1.6rem;align-items:center;background:#000;border:2px solid #2a2a2a;padding:1rem}
+.hk-poster{all:unset;cursor:pointer;position:relative;display:block;aspect-ratio:16/9;border:3px solid #000;box-shadow:8px 8px 0 #A8121B;overflow:hidden}
+.hk-poster img{width:100%;height:100%;object-fit:cover;display:block}
+.hk-poster i{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;background:#A8121B;border:4px solid #fff}
+.hk-poster i::after{content:"";position:absolute;left:28px;top:20px;border-left:26px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}
+.hk-poster:hover i{background:#F2B33D}
+.hk-vid h3{font-family:var(--display);font-size:2.6rem;line-height:.9;margin:0 0 .4rem;color:#fff}
+.hk-vid p{margin:0 0 .9rem;color:#bdb3a6;font-size:1rem}
+.hk-ch{display:flex;flex-wrap:wrap;gap:.5rem}
+.hk-ch button{all:unset;cursor:pointer;font-family:var(--display);font-size:1.3rem;line-height:1;padding:.35rem .75rem .5rem;border:2px solid #333;color:#fff;background:#151515}
+.hk-ch button:hover{border-color:#F2B33D;color:#F2B33D}
+.hk-ch button span{color:#8d857c;font-size:.85em;margin-inline-start:.35rem}
+/* video / image viewer */
+html.hk .hk-modal[open]{display:flex}
+.hk-modal{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.92);align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px 14px}
+.hk-modal .box{position:relative;width:min(1100px,100%);aspect-ratio:16/9;background:#000;border:3px solid #2a2a2a}
+.hk-modal iframe,.hk-modal img{width:100%;height:100%;border:0;display:block;object-fit:contain}
+.hk-modal .x{all:unset;cursor:pointer;position:absolute;top:-46px;left:0;font-family:var(--display);font-size:1.5rem;color:#fff;background:#A8121B;padding:.2rem .9rem .35rem}
+/* ---------- the facilities peeking around the site ---------- */
+html.hk .hk-peek{display:block;visibility:hidden;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;position:fixed;z-index:35;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+html.hk .hk-peek.on,html.hk .hk-peek.run,html.hk .hk-peek.talk{visibility:visible}
+.hk-peek img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
+.hk-peek .bub{position:absolute;bottom:100%;white-space:nowrap;font-family:var(--display);font-size:1.25rem;line-height:1.05;background:#fff;color:#000;border:2px solid #000;padding:.3rem .6rem .4rem;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
+.hk-peek.talk .bub{opacity:1;transform:none}
+.hk-peek.found::after{content:"✓";position:absolute;top:6px;font:700 1rem/1 var(--body);background:#F2B33D;color:#000;width:22px;height:22px;display:grid;place-items:center;border:2px solid #000}
+.hk-peek.p-yeti{left:0;top:42%;width:clamp(110px,15vw,190px);transform:translateX(-105%) rotate(14deg)}
+.hk-peek.p-yeti.on{transform:translateX(-38%) rotate(14deg)}
+.hk-peek.p-yeti .bub{left:45%}
+.hk-peek.p-yeti.found::after{right:18%}
+.hk-peek.p-nian{right:22px;top:38%;width:clamp(110px,14vw,180px);transform:translateX(105%) rotate(-12deg)}
+.hk-peek.p-nian.on{transform:translateX(34%) rotate(-12deg)}
+.hk-peek.p-nian .bub{right:40%}
+.hk-peek.p-nian.found::after{left:12%}
+.hk-peek.p-rhino{left:0;bottom:12px;width:clamp(130px,17vw,220px);transform:translateX(-110%)}
+.hk-peek.p-rhino img{transform:scaleX(-1)}
+.hk-peek.p-rhino.on{transform:translateX(-30%)}
+.hk-peek.p-rhino .bub{left:40%}
+.hk-peek.p-rhino.found::after{right:22%}
+.hk-peek.p-rhino.run{transition:none;animation:hkRun 2.6s cubic-bezier(.5,0,.6,1) forwards}
+.hk-peek.p-rhino.run img{transform:none;animation:hkGallop .22s ease-in-out infinite alternate}
+@keyframes hkRun{from{transform:translateX(100vw)}to{transform:translateX(-115%)}}
+@keyframes hkGallop{from{translate:0 0;rotate:-2deg}to{translate:0 -7px;rotate:2deg}}
+.hk-dust{position:fixed;z-index:34;pointer-events:none;width:18px;height:18px;border-radius:50%;background:#bfae95;opacity:.7;animation:hkDust .9s ease-out forwards}
+@keyframes hkDust{to{transform:translate(var(--dx),-30px) scale(2.4);opacity:0}}
+body.arena-open .hk-peek,body.pt-open .hk-peek,html.hk body.arena-open .hk-peek{display:none!important}
+html.hk .hk-foot{display:block;text-align:center;font-family:var(--display);font-size:clamp(1.7rem,4vw,2.4rem);color:#F2B33D;line-height:1;margin:0 auto 1.6rem}
+/* phones first */
+@media (max-width:960px){
+  #hk{padding:2rem 1.1rem 0 1.1rem}
+  #hk .hk-in{grid-template-columns:1fr;gap:.6rem;text-align:center}
+  .hk-p{margin-inline:auto}
+  .hk-night{justify-content:center;margin-bottom:.4rem}
+  .hk-floor{margin:.6rem -1.1rem 0}
+  .hk-cast{gap:.4rem}
+  #hkFac{padding:2.8rem 1.1rem 3.2rem}
+  .hk-grid{grid-template-columns:1fr;gap:1.8rem}
+  .hk-vid{grid-template-columns:1fr}
+  .hk-peek.p-rhino{bottom:calc(70px + env(safe-area-inset-bottom))}
+  .hk-peek.p-nian{right:0}
+}
+@media (max-width:420px){.hk-who b{font-size:1.35rem;padding:.05rem .45rem .15rem}.hk-who small{font-size:.9rem}.hkc .stamp{width:70px;height:70px}.hkc .stamp b{font-size:1.9rem}}
+@media (prefers-reduced-motion:reduce){.hk-peek.p-rhino.run{animation:none!important}}
+</style>
+
+<section id="hk" aria-label="חנוכיון 2026">
+  <div class="hk-in">
+    <div class="hk-txt">
+      <span class="hk-tag">שבט הנשיא · חג אורים</span>
+      <h2 class="hk-h">חנוכיון<span>2026</span></h2>
+      <p class="hk-sub">הנשיא נוגע בשמיים</p>
+      <p class="hk-p">שלושה מתקנים, שלוש מפלצות ושמונה לילות של אור. היטי שומר על השער, הניאן בורח מהלדים, והמתקרנף מחזיק את התורן.</p>
+      <div class="hk-night"><button class="hk-light" type="button" id="hkLight">הדליקו את נר הלילה</button><span class="hk-cnt" id="hkCnt"></span></div>
+    </div>
+    <svg class="hk-menorah" id="hkMen" viewBox="0 0 800 430" role="img" aria-label="חנוכייה מסנדות וקשירות"></svg>
+    <div class="hk-cast">
+      <button class="hk-who" type="button" data-go="hkcYeti"><span class="fig"><img src="assets/hk/yeti.webp" alt="היטי, מתקן השער" width="620" height="464" loading="lazy"></span><b>שער</b><small>THE YETI</small></button>
+      <button class="hk-who" type="button" data-go="hkcNian"><span class="gold">מקום 1</span><span class="fig"><img src="assets/hk/nian.webp" alt="הניאן, מתקן הלדים" width="620" height="513" loading="lazy"></span><b>לדים</b><small>THE NIAN</small></button>
+      <button class="hk-who" type="button" data-go="hkcRhino"><span class="fig"><img class="war" src="assets/hk/warrior.webp" alt="" width="520" height="526" loading="lazy"><img class="rhi" src="assets/hk/rhino.webp" alt="המתקרנף, מתקן התורן" width="560" height="330" loading="lazy"></span><b>תורן</b><small>המתקרנף</small></button>
+    </div>
+  </div>
+  <div class="hk-floor" aria-hidden="true"></div>
+</section>
+
+<section id="hkFac">
+  <div class="wrap">
+    <h2>שלושת המתקנים</h2>
+    <p class="lede">ככה נראה חנוכיון 2026 של שבט הנשיא. כל התמונות מתוך הסרטון של השבט.</p>
+    <div class="hk-grid">
+      <article class="hkc yeti" id="hkcYeti">
+        <div class="top"><span>שער</span><span>01</span></div>
+        <div class="ph"><img src="assets/hk/p-yeti.webp" alt="מתקן השער: היטי ושער הקרח" loading="lazy" width="960" height="540"></div>
+        <div class="body">
+          <h3>THE YETI<small>מתקן השער</small></h3>
+          <p>ענק קרח לבן וסגול עם זאב על הגב, קרניים מוזהבות ומקל סוכריה ביד. מאחוריו שער של גבישי קרח, פתיתי שלג ומתנות. כל מי שנכנס לשבט עובר דרכו.</p>
+          <div class="thumbs"><img src="assets/hk/p-yeti2.webp" alt="היטי מקרוב" loading="lazy"><img src="assets/hk/yeti.webp" alt="היטי והזאב" loading="lazy" style="background:#DCEFF6"></div>
+          <button class="go" type="button" data-t="150">לצפייה בשער ←</button>
+        </div>
+      </article>
+      <article class="hkc nian" id="hkcNian">
+        <div class="stamp" aria-label="מקום ראשון"><div><b>1</b><span>מקום</span></div></div>
+        <div class="top"><span>לדים</span><span>02</span></div>
+        <div class="ph"><img src="assets/hk/p-nian.webp" alt="מתקן הלדים: הניאן על הבמה" loading="lazy" width="960" height="540"></div>
+        <div class="body">
+          <h3>THE NIAN<small>מתקן הלדים</small></h3>
+          <p>לפי האגדה הסינית, הניאן היא מפלצת שבורחת מאדום, מרעש ומאור. בשבט היא מזנקת מעל במה אדומה וזהובה עם פנסים וגונג, וזכתה במקום הראשון בחנוכיון.</p>
+          <div class="thumbs"><img src="assets/hk/p-plaque.webp" alt="המגן: מקום 1, לדים, חנוכיון 2026" loading="lazy"><img src="assets/hk/nian.webp" alt="הניאן" loading="lazy" style="background:#7d0b11"></div>
+          <button class="go" type="button" data-t="209">לצפייה בלדים ←</button>
+        </div>
+      </article>
+      <article class="hkc rhino" id="hkcRhino">
+        <div class="ribbon" aria-hidden="true"></div>
+        <div class="top"><span>תורן</span><span>03</span></div>
+        <div class="ph"><img src="assets/hk/p-rhino.webp" alt="מתקן התורן: הלוחם והקרנף" loading="lazy" width="960" height="540"></div>
+        <div class="body">
+          <h3>המתקרנף<small>מתקן התורן</small></h3>
+          <p>לוחם עם מסכת זהב מותח סרט צהוב ענק מעל התורן, עד לקרנף משוריין באדום, בשחור ובלבן. הקרן מוכנה, והתורן עומד.</p>
+          <div class="thumbs"><img src="assets/hk/p-warrior.webp" alt="הלוחם עם מסכת הזהב" loading="lazy"><img src="assets/hk/p-lineup.webp" alt="המתקנים בתוך מודל השבט" loading="lazy"></div>
+          <button class="go" type="button" data-t="250">לצפייה בתורן ←</button>
+        </div>
+      </article>
+    </div>
+    <div class="hk-vid">
+      <button class="hk-poster" type="button" data-t="0" aria-label="לצפייה בסרטון חנוכיון 2026"><img src="assets/hk/p-title.webp" alt="" loading="lazy" width="960" height="540"><i></i></button>
+      <div>
+        <h3>הסרטון המלא</h3>
+        <p>טיסת רחפן בלילה בתוך השבט, כל צוות ליד המודל שלו, וההדמיות של כל המתקנים.</p>
+        <div class="hk-ch">
+          <button type="button" data-t="0">מההתחלה<span>0:00</span></button>
+          <button type="button" data-t="150">שער<span>2:30</span></button>
+          <button type="button" data-t="209">לדים<span>3:29</span></button>
+          <button type="button" data-t="250">תורן<span>4:10</span></button>
+          <button type="button" data-t="353">כל המתקנים בשבט<span>5:53</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hk-modal" id="hkModal" role="dialog" aria-modal="true" aria-label="צפייה"><div class="box"><button class="x" type="button" id="hkX">סגירה ✕</button><div id="hkBox" style="width:100%;height:100%"></div></div></div>
+<button class="hk-peek p-yeti" type="button" data-k="yeti" aria-label="היטי מציץ"><span class="bub">שמרתי לכם על השער!</span><img src="assets/hk/yeti.webp" alt="" loading="lazy"></button>
+<button class="hk-peek p-nian" type="button" data-k="nian" aria-label="הניאן מציצה"><span class="bub">רק לא להדליק עוד נר!</span><img src="assets/hk/nian.webp" alt="" loading="lazy"></button>
+<button class="hk-peek p-rhino" type="button" data-k="rhino" aria-label="המתקרנף"><span class="bub">התורן עומד!</span><img src="assets/hk/rhino.webp" alt="" loading="lazy"></button>
+
+<script>
+(()=>{
+  const q=new URLSearchParams(location.search),d=document,$i=id=>d.getElementById(id);
+  // Hanukkah 2026: first candle on the evening of Dec 4 (same dates as the site's season code). We keep the skin up to the 8th day, Dec 12.
+  const S=window.__season;
+  let night=S&&S.k==='hanuka'?S.night:0;
+  const today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  if(!night&&today==='2026-12-12')night=8;
+  if(q.get('hk')==='1')night=Math.min(8,Math.max(1,+q.get('night')||night||5));
+  if(q.get('hk')==='0'||!night)return;
+  d.documentElement.classList.add('hk');
+  const st=(typeof store!=='undefined'&&store)||{get:(k,v)=>v,set:()=>{}};
+  const meta=d.querySelector('meta[name="theme-color"]');if(meta)meta.content='#07060b';
+
+  /* place the stage between the nav and the hero, the facilities after the daily episode */
+  const hero=$i('top'),hk=$i('hk'),fac=$i('hkFac');
+  hero.parentNode.insertBefore(hk,hero);
+  const ep=$i('episode');if(ep)ep.parentNode.insertBefore(fac,ep.nextSibling);else hero.parentNode.insertBefore(fac,hero.nextSibling);
+  const nav=$i('navLinks');if(nav){const a=d.createElement('a');a.className='l hk-l';a.href='#hk';a.textContent='חנוכיון 2026';nav.insertBefore(a,nav.firstChild)}
+  const mt=d.querySelector('.marquee.m-text .m-track');
+  if(mt){const W=['חג אורים שמח','חנוכיון 2026','שער · לדים · תורן','הנשיא נוגע בשמיים'];let i=0;mt.querySelectorAll('span:not(.dot)').forEach(s=>{s.textContent=W[i++%W.length]})}
+  const ft=d.querySelector('footer .wrap');if(ft){const p=d.createElement('p');p.className='hk-foot';p.textContent='חג אורים שמח מכל שבט הנשיא';ft.parentNode.insertBefore(p,ft)}
+
+  /* ---------- the hanukkiah, drawn from lashed poles ---------- */
+  const men=$i('hkMen'),NS='http://www.w3.org/2000/svg';
+  const XS=[720,640,560,480,320,240,160,80];   // night 1 is the rightmost candle
+  const TOP=170,SH=96;
+  let g='<defs><radialGradient id="hkHalo"><stop offset="0" stop-color="#F7B43A" stop-opacity=".55"/><stop offset=".45" stop-color="#F08A24" stop-opacity=".16"/><stop offset="1" stop-color="#F08A24" stop-opacity="0"/></radialGradient></defs>';
+  // legs and the double beam with X braces
+  g+='<path class="pole" d="M160 425L250 300M640 425L550 300M120 425H300M500 425H680"/>';
+  g+='<path class="pole" d="M40 300H760M40 340H760"/>';
+  for(let x=40;x<760;x+=80)g+=`<path class="brace" d="M${x+6} 304L${x+74} 336M${x+74} 304L${x+6} 336"/>`;
+  g+='<path class="pole" d="M400 425V'+(SH+40)+'"/><path class="brace" d="M330 425L400 340L470 425"/>';
+  // the shamash and the 8 candles
+  const cand=(x,top,i)=>`<g class="c" data-i="${i}"><circle class="halo" cx="${x}" cy="${top-24}" r="70" fill="url(#hkHalo)"/><path class="pole" d="M${x} 300V${top}"/><rect class="lash" x="${x-8}" y="292" width="16" height="16"/><rect class="lash" x="${x-8}" y="332" width="16" height="14"/><rect class="cup" x="${x-15}" y="${top-6}" width="30" height="12"/><rect class="cap" x="${x-6}" y="${top-14}" width="12" height="10"/><path class="smoke" d="M${x} ${top-18}c-6-8 6-14 0-22"/><g class="fl"><g class="fi"><path d="M${x} ${top-62}C${x+15} ${top-42} ${x+15} ${top-24} ${x} ${top-15}C${x-15} ${top-24} ${x-15} ${top-42} ${x} ${top-62}Z" fill="#E8471F"/><path d="M${x} ${top-52}C${x+10} ${top-38} ${x+10} ${top-25} ${x} ${top-18}C${x-10} ${top-25} ${x-10} ${top-38} ${x} ${top-52}Z" fill="#F7B43A"/><path d="M${x} ${top-38}C${x+5} ${top-30} ${x+5} ${top-23} ${x} ${top-19}C${x-5} ${top-23} ${x-5} ${top-30} ${x} ${top-38}Z" fill="#FFF4C9"/></g></g></g>`;
+  XS.forEach((x,i)=>g+=cand(x,TOP,i));
+  g+=cand(400,SH,'s');
+  men.innerHTML=g;
+  const C=[...men.querySelectorAll('.c')],sham=C[8];sham.classList.add('on');
+  const btn=$i('hkLight'),cnt=$i('hkCnt'),stage=hk;
+  const NN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שביעי','שמיני'];
+  const glow=n=>{stage.style.setProperty('--hkglow',(.06+n*.045).toFixed(3));d.querySelectorAll('.hk-who img').forEach(im=>{im.style.setProperty('--hkb',(.5+n*.065).toFixed(2));im.style.setProperty('--hks',(.6+n*.05).toFixed(2))})};
+  const done=()=>{btn.disabled=true;btn.textContent='הנרות דולקים';cnt.textContent=`נר ${NN[night-1]} של חנוכה`};
+  const LIT='hk26:lit';
+  glow(0);
+  if(st.get(LIT,'')===today){for(let i=0;i<night;i++)C[i].classList.add('on');glow(night);done()}
+  else cnt.textContent=`הערב: נר ${NN[night-1]}, ${night===1?'נר אחד':night+' נרות'}`;
+
+  // a small synth ignite, only when the site's sound is on
+  let ac=null;
+  const fire=(k)=>{try{if(typeof soundOn==='undefined'||!soundOn)return;ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime,n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.35,ac.sampleRate),dt=b.getChannelData(0);for(let i=0;i<dt.length;i++)dt[i]=(Math.random()*2-1)*Math.pow(1-i/dt.length,2);n.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=900+k*140;const gn=ac.createGain();gn.gain.setValueAtTime(.0001,t);gn.gain.exponentialRampToValueAtTime(.22,t+.04);gn.gain.exponentialRampToValueAtTime(.0001,t+.35);n.connect(f).connect(gn).connect(ac.destination);n.start(t);const o=ac.createOscillator(),og=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(520+k*65,t+.05);og.gain.setValueAtTime(.05,t+.05);og.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(og).connect(ac.destination);o.start(t+.05);o.stop(t+.55)}catch(e){}};
+
+  let busy=false;
+  function light(){
+    if(busy||btn.disabled)return;busy=true;btn.disabled=true;btn.textContent='מדליקים...';
+    C.slice(0,8).forEach(c=>c.classList.remove('on'));glow(0);
+    // the shamash flame travels and lights the newest candle first (left), then to the right
+    const order=[];for(let i=night-1;i>=0;i--)order.push(i);
+    const sp=d.createElementNS(NS,'g');sp.setAttribute('class','hk-spark');
+    sp.innerHTML='<path d="M0 -30C8 -20 8 -10 0 -5C-8 -10 -8 -20 0 -30Z" fill="#F7B43A"/><path d="M0 -22C4 -16 4 -10 0 -7C-4 -10 -4 -16 0 -22Z" fill="#FFF4C9"/>';
+    men.appendChild(sp);
+    let from=[400,SH-14],k=0;
+    const step=()=>{
+      if(k>=order.length){sp.animate([{transform:`translate(${from[0]}px,${from[1]}px)`},{transform:`translate(400px,${SH-14}px)`}],{duration:500,easing:'ease-in-out',fill:'forwards'}).finished.then(()=>sp.remove()).catch(()=>sp.remove());
+        busy=false;st.set(LIT,today);done();
+        if(st.get('hk26:xp:'+today,0)!==1&&typeof addXP==='function'){st.set('hk26:xp:'+today,1);addXP(10);typeof toast==='function'&&toast(`נר ${NN[night-1]} דולק! +10 נקודות פנאט`)}
+        return}
+      const i=order[k],to=[XS[i],TOP-14];
+      const a=sp.animate([{transform:`translate(${from[0]}px,${from[1]}px)`},{transform:`translate(${(from[0]+to[0])/2}px,${Math.min(from[1],to[1])-40}px)`},{transform:`translate(${to[0]}px,${to[1]}px)`}],{duration:k?380:620,easing:'ease-in-out',fill:'forwards'});
+      const go=()=>{C[i].classList.add('on');fire(k);glow(k+1);from=to;k++;setTimeout(step,140)};
+      let ok=false;const once=()=>{if(!ok){ok=true;go()}};a.finished.then(once).catch(once);setTimeout(once,(k?380:620)+250); // a hidden tab never finishes animations
+    };
+    step();
+  }
+  btn.onclick=light;
+  men.addEventListener('click',()=>{if(!btn.disabled)light();else{ // blow on a lit candle: it goes out for a moment and comes back
+    const lit=C.slice(0,night);const c=lit[Math.floor(Math.random()*lit.length)];if(!c)return;c.classList.remove('on');c.classList.add('out');setTimeout(()=>{c.classList.remove('out');c.classList.add('on');fire(2)},1500)}});
+
+  d.querySelectorAll('.hk-who').forEach(b=>b.onclick=()=>{const t=$i(b.dataset.go);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+
+  /* ---------- video and image viewer ---------- */
+  const modal=$i('hkModal'),box=$i('hkBox');let last=null;
+  const openM=html=>{last=d.activeElement;box.innerHTML=html;modal.setAttribute('open','');window.tribeMusic&&tribeMusic.hold&&tribeMusic.hold(true);$i('hkX').focus({preventScroll:true})};
+  const closeM=()=>{modal.removeAttribute('open');box.innerHTML='';window.tribeMusic&&tribeMusic.hold&&tribeMusic.hold(false);last&&last.focus&&last.focus({preventScroll:true})};
+  d.querySelectorAll('#hkFac [data-t]').forEach(b=>b.onclick=()=>{openM(`<iframe src="https://www.youtube-nocookie.com/embed/6Za-tp_i-e8?start=${b.dataset.t}&autoplay=1&rel=0&playsinline=1" title="חנוכיון 2026 - שבט הנשיא" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`);window.gtag&&gtag('event','hk_video',{t:+b.dataset.t})});
+  d.querySelectorAll('.hkc .thumbs img').forEach(im=>im.onclick=()=>openM(`<img src="${im.src}" alt="${im.alt}">`));
+  $i('hkX').onclick=closeM;modal.addEventListener('click',e=>{if(e.target===modal)closeM()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.hasAttribute('open'))closeM()});
+
+  /* ---------- the three facilities peek around the site: find all three ---------- */
+  const P={yeti:d.querySelector('.p-yeti'),nian:d.querySelector('.p-nian'),rhino:d.querySelector('.p-rhino')};
+  const WHERE={yeti:'about',nian:'games',rhino:'camp'};
+  const found=st.get('hk26:found',{})||{};
+  Object.keys(P).forEach(k=>{if(found[k])P[k].classList.add('found')});
+  const arenaOpen=()=>d.body.classList.contains('arena-open')||d.body.classList.contains('pt-open');
+  let ran=false;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const k=e.target.dataset.hkp,p=P[k];if(!p)return;
+    if(e.isIntersecting&&!arenaOpen()){
+      if(k==='rhino'&&!ran&&!matchMedia('(prefers-reduced-motion:reduce)').matches){ran=true;p.classList.add('run');
+        let n=0;const dust=setInterval(()=>{const r=p.getBoundingClientRect();if(++n>22||r.right<0){clearInterval(dust);return}const s=d.createElement('i');s.className='hk-dust';s.style.left=(r.right-r.width*.15)+'px';s.style.top=(r.bottom-16)+'px';s.style.setProperty('--dx',(10+Math.random()*30)+'px');d.body.appendChild(s);setTimeout(()=>s.remove(),950)},110);
+        setTimeout(()=>{p.classList.remove('run');requestAnimationFrame(()=>p.classList.toggle('on',p._in))},2650)}
+      else if(!p.classList.contains('run'))setTimeout(()=>{if(p._in)p.classList.add('on')},500);
+      p._in=true}
+    else{p._in=false;if(!p.classList.contains('run'))p.classList.remove('on')}
+  }),{threshold:0,rootMargin:'-35% 0px -35% 0px'});
+  Object.entries(WHERE).forEach(([k,id])=>{const el=$i(id);if(el){el.dataset.hkp=k;io.observe(el)}});
+  const NAME={yeti:'היטי',nian:'הניאן',rhino:'המתקרנף'};
+  Object.entries(P).forEach(([k,p])=>p.addEventListener('click',()=>{
+    p.classList.add('talk');setTimeout(()=>p.classList.remove('talk'),2200);
+    if(found[k])return;found[k]=1;st.set('hk26:found',found);p.classList.add('found');
+    const n=Object.keys(found).length;
+    if(n<3){typeof toast==='function'&&toast(`מצאתם את ${NAME[k]}! ${n} מתוך 3 מתקנים`)}
+    else{typeof addXP==='function'&&addXP(30);typeof toast==='function'&&toast('מצאתם את שלושת מתקני החנוכיון! +30 נקודות פנאט');typeof sound==='function'&&sound('win')}
+  }));
+  window.__hk={night,light};
+})();
+</script>
+<!-- HANUKKIYON-2026 END -->
 </body>
 </html>
