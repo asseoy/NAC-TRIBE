@@ -10122,20 +10122,6 @@ const RUN={tower:leveled(towerPlay),year:leveled(yearPlay),dle:leveled(dlePlay),
   let mpw='';const room=()=>requestAnimationFrame(()=>{if(mp.classList.contains('on')){const v=Math.ceil(mp.getBoundingClientRect().right)+'px';if(v!==mpw){mpw=v;document.body.style.setProperty('--mpw',v)}}});
   if(arena) new MutationObserver(()=>{document.body.classList.toggle('arena-open',arena.classList.contains('open'));room()}).observe(arena,{attributes:true,attributeFilter:['class']});
   addEventListener('resize',room);
-  if(HK26){
-    // Browsers only allow sound after the visitor's first touch, so we try at once and again on the first tap or key.
-    const HKOFF='hanasi:music:hk26off',hkOff=()=>{try{return localStorage.getItem(HKOFF)==='1'}catch(e){return false}};
-    document.getElementById('mpClose').addEventListener('click',()=>{try{localStorage.setItem(HKOFF,'1')}catch(e){}});
-    if(!hkOff()){
-      const EV=['pointerdown','keydown','touchend'],rm=()=>EV.forEach(t=>removeEventListener(t,go,true));
-      function go(){if(hkOff()||hold){rm();return}
-        if(!started){play(0);return}
-        if(ready){if(player.getPlayerState()===YT.PlayerState.PLAYING)rm();else{player.unMute();player.playVideo()}}}
-      EV.forEach(t=>addEventListener(t,go,true));
-      api().then(()=>{if(!started&&!hold&&!hkOff())play(0)});
-      const tick=setInterval(()=>{if(ready&&player.getPlayerState&&player.getPlayerState()===YT.PlayerState.PLAYING){rm();clearInterval(tick)}},800);setTimeout(()=>clearInterval(tick),60000);
-    }
-  }
 })();
 </script>
 <script>
@@ -11730,6 +11716,22 @@ html.hk .hk-foot{display:block;text-align:center;font-family:var(--display);font
 }
 @media (max-width:420px){.hk-who b{font-size:1.35rem;padding:.05rem .45rem .15rem}.hk-who small{font-size:.9rem}}
 @media (prefers-reduced-motion:reduce){.hk-peek.p-rhino.run{animation:none!important}}
+
+/* the presentation song: our own audio file, so phones can start it on the first tap */
+.hk-song{display:none}
+html.hk .hk-song{display:flex;position:fixed;left:12px;bottom:60px;z-index:151;align-items:center;gap:.55rem;background:#000;color:#fff;border:2px solid #F2B33D;padding:.3rem .45rem .3rem .4rem;font-family:var(--display);max-width:min(300px,calc(100vw - 90px));box-shadow:4px 4px 0 #A8121B}
+html.hk .hk-song[hidden],body.music-on .hk-song,body.hk-gopen .hk-song,body.arena-open .hk-song{display:none!important}
+.hk-song .pp{all:unset;cursor:pointer;flex-shrink:0;width:2.3rem;height:2.3rem;background:#F2B33D;display:grid;place-items:center;position:relative}
+.hk-song .pp i{width:0;height:0;border-left:13px solid #000;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.hk-song.play .pp i{width:12px;height:15px;border:0;margin:0;background:linear-gradient(90deg,#000 0 4px,transparent 4px 8px,#000 8px 12px)}
+.hk-song.wait .pp{animation:hkPulse 1.2s ease-in-out infinite}
+@keyframes hkPulse{50%{box-shadow:0 0 0 6px rgba(242,179,61,.35)}}
+.hk-song span{min-width:0;display:flex;flex-direction:column;line-height:1.05}
+.hk-song b{font-size:1.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hk-song small{font-size:.95rem;color:#F2B33D}
+.hk-song .x{all:unset;cursor:pointer;color:#8d857c;font-size:1rem;padding:.2rem .35rem}
+.hk-song .bar{position:absolute;left:0;bottom:-2px;height:2px;background:#F2B33D;width:0}
+@media (max-width:960px){html.hk .hk-song{left:8px;bottom:calc(72px + env(safe-area-inset-bottom))}}
 </style>
 
 <section id="hk" aria-label="חנוכיון 2026">
@@ -11806,6 +11808,7 @@ html.hk .hk-foot{display:block;text-align:center;font-family:var(--display);font
   </div>
 </section>
 
+<div class="hk-song wait" id="hkSong" hidden><button class="pp" type="button" id="hkSongPP" aria-label="ניגון שיר המצגת"><i></i></button><span><b>שיר מצגת חנוכיון 26</b><small id="hkSongS">געו כדי לשמוע</small></span><button class="x" type="button" id="hkSongX" aria-label="סגירת השיר">✕</button><i class="bar" id="hkSongBar"></i><audio id="hkAudio" src="media/hk26-song.m4a" preload="auto" playsinline></audio></div>
 <div class="hk-modal" id="hkModal" role="dialog" aria-modal="true" aria-label="צפייה"><div class="box"><button class="x" type="button" id="hkX">סגירה ✕</button><div id="hkBox" style="width:100%;height:100%"></div></div></div>
 <button class="hk-peek p-yeti" type="button" data-k="yeti" aria-label="היטי מציץ"><span class="bub">שמרתי לכם על השער!</span><img src="assets/hk/yeti.webp" alt="" loading="lazy"></button>
 <button class="hk-peek p-nian" type="button" data-k="nian" aria-label="הניאן מציצה"><span class="bub">רק לא להדליק עוד נר!</span><img src="assets/hk/nian.webp" alt="" loading="lazy"></button>
@@ -11930,6 +11933,29 @@ html.hk .hk-foot{display:block;text-align:center;font-family:var(--display);font
     if(n<3){typeof toast==='function'&&toast(`מצאתם את ${NAME[k]}! ${n} מתוך 3 מתקנים`)}
     else{typeof addXP==='function'&&addXP(30);typeof toast==='function'&&toast('מצאתם את שלושת מתקני החנוכיון! +30 נקודות פנאט');typeof sound==='function'&&sound('win')}
   }));
+
+  /* ---------- the presentation song plays on entry ---------- */
+  (()=>{
+    const box=$i('hkSong'),a=$i('hkAudio'),pp=$i('hkSongPP'),lab=$i('hkSongS'),bar=$i('hkSongBar'),OFF='hk26:songOff';
+    if(st.get(OFF,0)===today)return;   // closed today: stay quiet until tomorrow
+    box.hidden=false;
+    let held=false,wasOn=false;
+    const paint=(k,t)=>{box.className='hk-song '+k;lab.textContent=t;pp.setAttribute('aria-label',k==='play'?'השהיית השיר':'ניגון שיר המצגת')};
+    const EV=['touchend','click','keydown'];
+    const rm=()=>EV.forEach(t=>removeEventListener(t,kick,true));
+    const go=()=>{const p=a.play();if(p&&p.then)p.then(()=>{rm();paint('play','מתנגן עכשיו');window.gtag&&gtag('event','hk_song_play')}).catch(()=>{if(a.paused)paint('wait','געו כדי לשמוע')});else rm()};
+    function kick(e){if(held||!a.paused)return;if(e&&e.target&&e.target.closest&&e.target.closest('#hkSong'))return;go()}
+    pp.onclick=()=>{if(a.paused){if(a.ended)a.currentTime=0;go()}else{a.pause();rm();paint('pause','בהפסקה')}};
+    $i('hkSongX').onclick=()=>{a.pause();rm();box.hidden=true;st.set(OFF,today)};
+    a.addEventListener('timeupdate',()=>{if(a.duration)bar.style.width=(a.currentTime/a.duration*100)+'%'});
+    a.addEventListener('ended',()=>paint('pause','לשמוע שוב'));
+    // another song or a game takes the sound: pause, and come back after it
+    d.addEventListener('click',e=>{if(e.target.closest('.yt-play,.yt-inline,#mpPill,#mpNext')&&!a.paused){a.pause();rm();paint('pause','בהפסקה')}},true);
+    const tm=window.tribeMusic;
+    if(tm&&tm.hold){const h=tm.hold.bind(tm);tm.hold=v=>{if(v){if(!held){wasOn=!a.paused;held=true;a.pause()}}else if(held){held=false;if(wasOn)go()}return h(v)}}
+    EV.forEach(t=>addEventListener(t,kick,true));
+    go();
+  })();
   window.__hk={night,light};
 })();
 </script>
