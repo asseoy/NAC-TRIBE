@@ -11732,6 +11732,20 @@ html.hk .hk-song[hidden],body.music-on .hk-song,body.hk-gopen .hk-song,body.aren
 .hk-song .x{all:unset;cursor:pointer;color:#8d857c;font-size:1rem;padding:.2rem .35rem}
 .hk-song .bar{position:absolute;left:0;bottom:-2px;height:2px;background:#F2B33D;width:0}
 @media (max-width:960px){html.hk .hk-song{left:8px;bottom:calc(72px + env(safe-area-inset-bottom))}}
+
+/* the legends: an animated episode per facility */
+.hk-eps{margin-top:3rem}
+.hk-eps h3{font-family:var(--display);font-size:2.4rem;line-height:1;margin:0 0 .3rem;color:#F1EFEB}
+.hk-eps .sub{color:#cfc8bf;margin:0 0 1.2rem}
+.hk-epg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.hk-ep{position:relative;background:#000;border:3px solid #000;box-shadow:6px 6px 0 #A8121B}
+.hk-ep video,.hk-ep .soon{display:block;width:100%;aspect-ratio:9/16;background:#0b0b10;object-fit:cover}
+.hk-ep .soon{display:grid;place-items:center;text-align:center;font-family:var(--display);color:#8d857c;font-size:1.6rem;line-height:1.1;background:repeating-linear-gradient(135deg,#0b0b10 0 18px,#121219 18px 36px)}
+.hk-ep .soon b{display:block;color:#F2B33D;font-size:2.2rem}
+.hk-ep .cap{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;padding:.5rem .7rem .6rem;font-family:var(--display);color:#fff}
+.hk-ep .cap b{font-size:1.6rem;line-height:1}
+.hk-ep .cap small{font-size:1.05rem;color:#F2B33D}
+@media (max-width:960px){.hk-epg{grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}.hk-ep{box-shadow:3px 3px 0 #A8121B}.hk-ep .cap{flex-direction:column;align-items:center;padding:.3rem .2rem .4rem}.hk-ep .cap b{font-size:1.15rem}.hk-ep .cap small{font-size:.8rem}.hk-ep .soon{font-size:1rem}.hk-ep .soon b{font-size:1.3rem}}
 </style>
 
 <section id="hk" aria-label="חנוכיון 2026">
@@ -11803,6 +11817,15 @@ html.hk .hk-song[hidden],body.music-on .hk-song,body.hk-gopen .hk-song,body.aren
           <button type="button" data-t="250">תורן<span>4:10</span></button>
           <button type="button" data-t="353">כל המתקנים בשבט<span>5:53</span></button>
         </div>
+      </div>
+    </div>
+    <div class="hk-eps" id="hkEps">
+      <h3>אגדות החנוכיון</h3>
+      <p class="sub">סדרת אנימציה: לכל מתקן יש סיפור. פרק חדש עולה עד החנוכיון.</p>
+      <div class="hk-epg">
+        <article class="hk-ep"><video src="media/hk26-ep1.mp4" poster="media/hk26-ep1.jpg" controls playsinline preload="none"></video><div class="cap"><b>פרק 1 · שומר השער</b><small>היטי</small></div></article>
+        <article class="hk-ep"><div class="soon"><span><b>פרק 2</b>הניאן<br>בקרוב</span></div><div class="cap"><b>פרק 2 · הניאן</b><small>לדים</small></div></article>
+        <article class="hk-ep"><div class="soon"><span><b>פרק 3</b>המתקרנף<br>בקרוב</span></div><div class="cap"><b>פרק 3 · המתקרנף</b><small>תורן</small></div></article>
       </div>
     </div>
   </div>
@@ -11945,7 +11968,7 @@ html.hk .hk-song[hidden],body.music-on .hk-song,body.hk-gopen .hk-song,body.aren
     const EV=['touchend','click','keydown'];
     const rm=()=>EV.forEach(t=>removeEventListener(t,kick,true));
     const go=()=>{const p=a.play();if(p&&p.then)p.then(()=>{rm();paint('play','מתנגן עכשיו');window.gtag&&gtag('event','hk_song_play')}).catch(()=>{if(a.paused)paint('wait','געו כדי לשמוע')});else rm()};
-    function kick(e){if(held||!a.paused)return;if(e&&e.target&&e.target.closest&&e.target.closest('#hkSong'))return;go()}
+    function kick(e){if(held||!a.paused)return;if(e&&e.target&&e.target.closest&&e.target.closest('#hkSong,#hkEps,#hkModal'))return;go()}
     pp.onclick=()=>{if(a.paused){if(a.ended)a.currentTime=0;go()}else{a.pause();rm();paint('pause','בהפסקה')}};
     $i('hkSongX').onclick=()=>{a.pause();rm();box.hidden=true;st.set(OFF,today)};
     a.addEventListener('timeupdate',()=>{if(a.duration)bar.style.width=(a.currentTime/a.duration*100)+'%'});
@@ -11957,6 +11980,9 @@ html.hk .hk-song[hidden],body.music-on .hk-song,body.hk-gopen .hk-song,body.aren
     if(heard)paint('pause','לשמוע שוב');
     else{EV.forEach(t=>addEventListener(t,kick,true));go()}
   })();
+
+  // an episode takes the sound: pause the presentation song
+  d.querySelectorAll('#hkEps video').forEach(v=>v.addEventListener('play',()=>{const a=$i('hkAudio');if(a&&!a.paused){a.pause();const pp=$i('hkSong');if(pp){pp.className='hk-song pause';const l=$i('hkSongS');if(l)l.textContent='בהפסקה'}}window.gtag&&gtag('event','hk_episode',{ep:1})}));
   window.__hk={night,light};
 })();
 </script>
