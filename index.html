@@ -10059,6 +10059,9 @@ const RUN={tower:leveled(towerPlay),year:leveled(yearPlay),dle:leveled(dlePlay),
     {id:'GFVGu7I0n1I',t:'אתגר בלי הנשיא',s:'ראם חמישיות 2026'},
     {id:'RQuwQ8j40po',t:'גיהנום בדרום – 67 2022',s:'טיול חנוכה · עוז, סהר'}
   ];
+  // חנוכיון 2026: the presentation song is the site's song until the Hanukkiyon (26.12) and starts on entry
+  const HK26=!/[?&]hk=0/.test(location.search)&&((t=>t>='2026-12-04'&&t<='2026-12-26')(new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10))||/[?&]hk=1/.test(location.search));
+  if(HK26)SONGS.unshift({id:'19UUL5tQQR8',t:'שיר מצגת חנוכיון 26',s:'שכבת סייפן 1/8'});
   const list=document.getElementById('ytList');
   if(list) list.innerHTML=SONGS.map((x,i)=>`<li><button class="yt-play" data-song="${i}"><span class="ic" aria-hidden="true">▶</span><b>${x.t}</b><small>${x.s}</small></button></li>`).join('');
   const KEY='music:off';
@@ -10119,6 +10122,20 @@ const RUN={tower:leveled(towerPlay),year:leveled(yearPlay),dle:leveled(dlePlay),
   let mpw='';const room=()=>requestAnimationFrame(()=>{if(mp.classList.contains('on')){const v=Math.ceil(mp.getBoundingClientRect().right)+'px';if(v!==mpw){mpw=v;document.body.style.setProperty('--mpw',v)}}});
   if(arena) new MutationObserver(()=>{document.body.classList.toggle('arena-open',arena.classList.contains('open'));room()}).observe(arena,{attributes:true,attributeFilter:['class']});
   addEventListener('resize',room);
+  if(HK26){
+    // Browsers only allow sound after the visitor's first touch, so we try at once and again on the first tap or key.
+    const HKOFF='hanasi:music:hk26off',hkOff=()=>{try{return localStorage.getItem(HKOFF)==='1'}catch(e){return false}};
+    document.getElementById('mpClose').addEventListener('click',()=>{try{localStorage.setItem(HKOFF,'1')}catch(e){}});
+    if(!hkOff()){
+      const EV=['pointerdown','keydown','touchend'],rm=()=>EV.forEach(t=>removeEventListener(t,go,true));
+      function go(){if(hkOff()||hold){rm();return}
+        if(!started){play(0);return}
+        if(ready){if(player.getPlayerState()===YT.PlayerState.PLAYING)rm();else{player.unMute();player.playVideo()}}}
+      EV.forEach(t=>addEventListener(t,go,true));
+      api().then(()=>{if(!started&&!hold&&!hkOff())play(0)});
+      const tick=setInterval(()=>{if(ready&&player.getPlayerState&&player.getPlayerState()===YT.PlayerState.PLAYING){rm();clearInterval(tick)}},800);setTimeout(()=>clearInterval(tick),60000);
+    }
+  }
 })();
 </script>
 <script>
