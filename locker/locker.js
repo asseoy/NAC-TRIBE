@@ -24,14 +24,23 @@ const ITEMS=LK_ITEMS.map((a,ix)=>({id:a[0],n:a[1],y:a[2],c:a[3],s:a[4],r:a[5],im
 const GOLD_P=0.001;
 const GOLD={id:'gold',n:'חולצת הזהב',y:0,c:'חולצות',s:'',r:0,im:1,col:'#d4a017',ix:-1,gold:1};
 ITEMS.push(GOLD);
+/* חנוכיון 2026: a limited crate with items made from the three facilities; the crate is sold until the evening, the items stay forever */
+const HK_END=Date.parse('2026-12-26T19:00:00+02:00');
+const HK=[['hk26_tee_all','חולצת חנוכיון הנשיא – שלושת המתקנים',0],['hk26_poster','פוסטר חנוכיון 2026',1],
+  ['hk26_tee_yeti','חולצת מתקן שער – היטי',2],['hk26_tee_nian','חולצת מתקן לדים – הניאן',2],['hk26_tee_rhino','חולצת מתקן תורן – המתקרנף',2],['hk26_st_war','מדבקת הלוחם',2],
+  ['hk26_st_yeti','מדבקת היטי',3],['hk26_st_nian','מדבקת הניאן',3],['hk26_st_rhino','מדבקת המתקרנף',3]]
+  .map(([id,n,r])=>({id,n,y:2026,c:'חנוכיון 2026',s:'',r,im:1,col:'#A8121B',ix:-1,hk:1}));
+ITEMS.push(...HK);
 const goldHit=()=>rnd()<GOLD_P;
 const BYID=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
-const BYR=RAR.map((_,r)=>ITEMS.filter(i=>i.r===r&&!i.gold));
+const BYR=RAR.map((_,r)=>ITEMS.filter(i=>i.r===r&&!i.gold&&!i.hk));
+const HKBYR=RAR.map((_,r)=>HK.filter(i=>i.r===r));
 const CRATES=[
   {k:'sak',     n:'שק בגדים',    d:'שקית זבל מלאה בגדים ישנים שמישהו פינה מהמחסן. 3 בגדים בכל שק.',price:160,bag:1,
    cats:['חולצות','סווצ׳רטים','מכנסיים','פליזים','סרבלים'],w:[.6,2.4,7,15,30,45]},
   {k:'mahsan',  n:'ארגז המחסן',   d:'ארגז העץ הקלאסי של השבט. כל פריט יכול לצאת.',price:100,w:[.8,3.2,9,17,30,40]},
   {k:'mahteret',n:'תיבת המחתרת',  d:'בלי פריטים רגילים, וסיכוי גבוה יותר לבגד ישן.',price:300,w:[1.5,6.5,15,32,45,0]},
+  {k:'hanuka',  n:'ארגז החנוכיון', d:'מהדורה מוגבלת: חולצות, מדבקות ופוסטר של שלושת מתקני החנוכיון. נמכר רק עד 26.12 בשעה 19:00.',price:200,hk:1,w:[3,9,38,50,0,0]},
   {k:'archive', n:'ארגז הארכיון', d:'רק פריטים מ־2010 ומטה: אפי ומעלה בלבד.',price:800,w:[6,24,70,0,0,0]},
 ];
 const CR=Object.fromEntries(CRATES.map(c=>[c.k,c]));
@@ -39,7 +48,7 @@ const WEAR=[[.07,'חדש מהמחסן'],[.15,'כמעט חדש'],[.38,'נלבש �
 const wearName=w=>WEAR.find(x=>w<x[0])[1];
 
 /* atlas thumbnails (8×8 per sheet) for the reel; full photos everywhere else */
-const thStyle=it=>{if(it.gold)return 'background-image:url(img/gold_0.webp);background-size:cover;background-position:center';const a=(it.ix/64)|0,k=it.ix%64,c=k%8,r=(k/8)|0;return `background-image:url(img/atlas${a}.webp);background-position:${c/7*100}% ${r/7*100}%`};
+const thStyle=it=>{if(it.hk)return `background-image:url(img/${it.id}_0.webp);background-size:cover;background-position:center`;if(it.gold)return 'background-image:url(img/gold_0.webp);background-size:cover;background-position:center';const a=(it.ix/64)|0,k=it.ix%64,c=k%8,r=(k/8)|0;return `background-image:url(img/atlas${a}.webp);background-position:${c/7*100}% ${r/7*100}%`};
 const imgSrc=(it,j=0)=>`img/${it.id}_${j}.webp`;
 const yrTxt=it=>it.gold?'1 ל־1000':it.y?String(it.y):'?';
 
@@ -57,6 +66,7 @@ function load(){
   s.inv=(Array.isArray(s.inv)?s.inv:[]).filter(x=>x&&BYID[x.i]);
   /* leftovers of the old skins / trades / missions / sets */
   ['eq','name','hist','day','streak','sets','setsSeen','seen'].forEach(k=>delete s[k]);
+  try{const g=+localStorage.getItem('hk26:lkGift')||0;if(g>0){s.crates.hanuka=(s.crates.hanuka||0)+g;s.hkGift=g;localStorage.setItem('hk26:lkGift','0')}}catch(e){}
   return s;
 }
 function save(){if(lsOK){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}
@@ -115,6 +125,7 @@ function syncXP(){const xp=readXP();if(xp>S.xpSeen){const pool=(S.xpRem||0)+xp-S
 /* fixed sections built from the catalog categories (small categories are folded together) */
 const GROUPS=[
   {k:'gold', n:'חולצת הזהב',       f:i=>!!i.gold},
+  {k:'hk',   n:'חנוכיון 2026',      f:i=>!!i.hk},
   {k:'mit',  n:'חולצות מתקן',      f:i=>i.c==='חולצות'&&i.s.startsWith('מתקן')},
   {k:'shirt',n:'חולצות',           f:i=>i.c==='חולצות'},
   {k:'outer',n:'סווצ׳רטים ופליזים', f:i=>i.c==='סווצ׳רטים'||i.c==='פליזים'},
@@ -187,6 +198,7 @@ function inspect(it,x){
 /* ---------------- crate art: isometric SVG (no CSS 3D, so it looks the same on iPhone) ---------------- */
 const CRA={mahsan:{t:'#cf9a5e',l:'#a46c37',r:'#76491f',pl:'#5a3517',band:'#d62b2f',bolt:'#2b2222',in:'#1c0e05'},
   mahteret:{t:'#3d2a2f',l:'#26181b',r:'#170e10',pl:'#4e333a',band:'#d62b2f',bolt:'#f6be3c',in:'#000'},
+  hanuka:{t:'#d8262d',l:'#a8121b',r:'#6e0a10',pl:'#4a0509',band:'#F2B33D',bolt:'#ffe08a',in:'#1a0204'},
   archive:{t:'#ffe48f',l:'#e3ab2d',r:'#a9710b',pl:'#8a5a06',band:'#170a0b',bolt:'#fff6d0',in:'#2a1800'}};
 function crateSVG(k,part){const c=CRA[k],S_='stroke="#0d0708" stroke-width="3" stroke-linejoin="round"';
   if(part==='lid')return `<svg viewBox="0 0 200 210" class="cr-lid"><g ${S_}>
@@ -223,7 +235,7 @@ const crateArt=k=>CR[k].bag?bagArt():`<div class="cr cr-${k}"><i class="cr-shado
 
 /* ---------------- crates ---------------- */
 function rollItem(cr){const w=cr.w,tot=w.reduce((a,b)=>a+b,0);let r=rnd()*tot,t=0;for(;t<w.length;t++){if((r-=w[t])<0)break}t=Math.min(t,5);
-  const of=t=>cr.cats?BYR[t].filter(i=>cr.cats.includes(i.c)):BYR[t];let pool=of(t);while(!pool.length&&t<5)pool=of(++t);return pick(pool)}
+  const of=t=>cr.hk?HKBYR[t]:cr.cats?BYR[t].filter(i=>cr.cats.includes(i.c)):BYR[t];let pool=of(t);while(!pool.length&&t<5)pool=of(++t);return pick(pool)}
 function newInst(it,o){const age=it.y?clamp((2027-it.y)/35,0,1):.4;const w=clamp(rnd()*.55+age*.45*rnd()+age*.12,0,.999);
   return {u:uid(),i:it.id,w:+w.toFixed(4),sg:rnd()<.04?1:0,t:Date.now(),o,nw:1}}
 /* the prize: one copy of every locker item the player doesn't have yet; the celebration shows when the opening closes */
@@ -243,10 +255,10 @@ function renderCrates(){
   else{const t=new Date();t.setHours(24,0,0,0);const m=Math.ceil((t-Date.now())/60000);d.innerHTML=`<div class="dbox done"><span>מחר</span><div><b>הארגז היומי נלקח</b><p>הארגז הבא עוד ${Math.floor(m/60)} שעות ו־${m%60} דקות.</p></div></div>`}
   const hasG=S.inv.some(z=>z.i==='gold');
   d.insertAdjacentHTML('beforeend',`<div class="gban${hasG?' has':''}"><img src="img/gold_0.webp" alt=""><div><b>חולצת הזהב</b><p>${hasG?'יש לכם אותה! אתם מהבודדים בשבט שהוציאו את חולצת הזהב.':`סיכוי של 1 ל־1000 בכל ארגז. מי שמוציא אותה מקבל את <b>כל ${fmt(ITEMS.length-1)} הבגדים בלוקר</b>.`}</p></div></div>`);
-  $('#crateList').innerHTML=CRATES.map(c=>{const tot=c.w.reduce((a,b)=>a+b,0),own=S.crates[c.k]||0;
+  $('#crateList').innerHTML=CRATES.filter(c=>!c.hk||Date.now()<HK_END||(S.crates[c.k]||0)>0).map(c=>{const tot=c.w.reduce((a,b)=>a+b,0),own=S.crates[c.k]||0;
     return `<div class="crt">${own?`<span class="own">יש לכם ${own}</span>`:''}
     <div class="crimg">${crateArt(c.k)}</div>
-    <h3>${c.n}</h3><p>${c.d}</p>
+    ${c.hk?'<span class="hkx">מהדורה מוגבלת · עד 26.12</span>':''}<h3>${c.n}</h3><p>${c.d}</p>
     <div class="odds">${c.w.map((w,r)=>w?`<i class="r${r}" style="flex:${w}"></i>`:'').join('')}</div>
     <div class="oddt">${c.w.map((w,r)=>w?`<span class="r${r}">${RAR[r].n} ${(w/tot*100).toFixed(w/tot<.02?1:0)}%</span>`:'').join('')}<span class="gd">חולצת הזהב 0.1%</span></div>
     <div class="acts">${own?`<button class="btn gold" data-open="${c.k}">${c.bag?'פתחו שק':'פתחו ארגז'}</button>`:''}<button class="btn${own?' ghost':''}" data-buy="${c.k}" ${S.coins<c.price?'disabled':''}>קנו ופתחו · <span class="price">${fmt(c.price)}</span> אסימונים</button></div>
@@ -259,6 +271,7 @@ const resetOv=()=>{const ov=$('#ovOpen');ov.hidden=false;ov.classList.remove('li
 let opening=null;
 function openCrate(k,buy){
   const c=CR[k];if(opening)return;if(c.bag)return openBag(buy);
+  if(buy&&c.hk&&Date.now()>=HK_END){SND.err();toast('ארגז החנוכיון כבר לא נמכר');return}
   if(buy){if(S.coins<c.price){SND.err();toast('אין מספיק אסימונים. שחקו במשחקי השבט!');return}S.coins-=c.price}
   else{if(!(S.crates[k]>0))return;S.crates[k]--}
   const it=goldHit()?GOLD:rollItem(c),x=newInst(it,k),first=!S.inv.some(z=>z.i===it.id);
@@ -350,6 +363,7 @@ function reveal(it,x,first,st,hit){
 
 function openFive(k){
   const c=CR[k];if(opening)return;const own=S.crates[k]||0;
+  if(c.hk&&Date.now()>=HK_END&&own<5){SND.err();toast('ארגז החנוכיון כבר לא נמכר');return}
   if(own>=5)S.crates[k]-=5;else{if(S.coins<c.price*5){SND.err();toast('אין מספיק אסימונים לחמישה ארגזים');return}S.coins-=c.price*5}
   const got=[];for(let i=0;i<5;i++){const it=goldHit()?GOLD:rollItem(c),x=newInst(it,k);got.push({it,x,first:!S.inv.some(z=>z.i===it.id)&&!got.some(g=>g.it.id===it.id)});S.inv.push(x)}
   S.stats.opened+=5;if(got.some(g=>g.it.gold))gotGold();save();wallet();
@@ -403,6 +417,7 @@ addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#ovOpen').hidde
 
 /* ---------------- init ---------------- */
 S=load();save();
+if(S.hkGift){const g=S.hkGift;delete S.hkGift;save();setTimeout(()=>toast(g>1?`קיבלתם ${g} ארגזי חנוכיון ממשחקי החנוכיון!`:'קיבלתם ארגז חנוכיון ממשחקי החנוכיון!','gold'),900)}
 /* code 2029 was stopped: take back the clothes it gave (unless code 1953, which also gives them, was used) */
 try{const used=JSON.parse(localStorage.getItem('hanasi:codes')||'[]');
   if(used.includes('8f0f97e140e126a4404a09eb1e14a53b7c742701c4290a5d1702d14daec22ee8')&&!S.end2029){

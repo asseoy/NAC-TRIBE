@@ -350,3 +350,7 @@ button.card:hover{transform:translateY(-4px);border-color:var(--yellow)}
 .gwin .acts{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
 .gstamp{position:absolute;top:14px;left:-10px;transform:rotate(-12deg);background:#FD1D1D;color:#fff;font-family:var(--disp);font-size:26px;line-height:1;padding:6px 10px 2px;border:2px solid #000}
 @keyframes gwin{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+
+/* חנוכיון 2026 crate */
+.crt .hkx{display:inline-block;background:#A8121B;color:#fff;font-family:var(--disp);font-size:18px;padding:1px 10px 0;margin:-4px 0 6px}
+.crt:has(.cr-hanuka){border-color:#A8121B;background:linear-gradient(#2a0709,var(--panel) 60%)}
