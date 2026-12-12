@@ -1557,6 +1557,15 @@ html.egg-shake .hero,html.egg-shake main{animation:eggshake .45s 4!important}
 </style>
 </head>
 <body>
+<script>
+/* intro splash: put it up before anything else paints, so phones never flash the site first */
+(()=>{try{if(sessionStorage.getItem('introSeen')||/^#(shesh|chess|poker)-\d{4}$/.test(location.hash))return}catch(e){return}
+  const i=document.createElement('div');i.className='intro';i.setAttribute('aria-hidden','true');
+  i.innerHTML='<div class="intro-nac"></div><div class="intro-sub">שבט הנשיא · מחנאות מעל שפיות</div>';
+  document.body.appendChild(i);
+  const bye=()=>{if(!i.isConnected||i.classList.contains('out'))return;i.classList.add('out');setTimeout(()=>i.remove(),600)};
+  i.addEventListener('click',bye);setTimeout(bye,7000)})();
+</script>
 <div class="scarf-v" aria-hidden="true"></div>
 
 <nav class="top" aria-label="ניווט">
@@ -10131,9 +10140,10 @@ const RUN={tower:leveled(towerPlay),year:leveled(yearPlay),dle:leveled(dlePlay),
   // intro: once per visit, tap to skip; then replay the hero entrance so it isn't missed
   if(!ss.get('introSeen')){
     ss.set('introSeen','1');
-    const intro=document.createElement('div');intro.className='intro';intro.setAttribute('aria-hidden','true');
-    intro.innerHTML='<div class="intro-nac"></div><div class="intro-sub">שבט הנשיא · מחנאות מעל שפיות</div>';
-    document.body.appendChild(intro);
+    let intro=document.querySelector('.intro');
+    if(!intro){intro=document.createElement('div');intro.className='intro';intro.setAttribute('aria-hidden','true');
+      intro.innerHTML='<div class="intro-nac"></div><div class="intro-sub">שבט הנשיא · מחנאות מעל שפיות</div>';
+      document.body.appendChild(intro)}
     let gone=false;
     const out=()=>{if(gone) return;gone=true;intro.classList.add('out');replayHero();setTimeout(()=>intro.remove(),600)};
     intro.addEventListener('click',out);setTimeout(out,1900);
