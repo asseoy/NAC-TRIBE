@@ -12023,7 +12023,7 @@ html.hk .hk-song[hidden],body.music-on .hk-song,body.hk-gopen .hk-song,body.aren
     else{typeof addXP==='function'&&addXP(30);typeof toast==='function'&&toast('מצאתם את שלושת מתקני החנוכיון! +30 נקודות פנאט');typeof sound==='function'&&sound('win')}
   }));
 
-  /* ---------- the presentation song plays on entry ---------- */
+  /* ---------- the presentation song: a small player, plays only when tapped ---------- */
   (()=>{
     const box=$i('hkSong'),a=$i('hkAudio'),pp=$i('hkSongPP'),lab=$i('hkSongS'),bar=$i('hkSongBar'),OFF='hk26:songOff';
     if(st.get(OFF,0)===today)return;   // closed today: stay quiet until tomorrow
@@ -12043,8 +12043,8 @@ html.hk .hk-song[hidden],body.music-on .hk-song,body.hk-gopen .hk-song,body.aren
     d.addEventListener('click',e=>{if(e.target.closest('.yt-play,.yt-inline,#mpPill,#mpNext')&&!a.paused){a.pause();rm();paint('pause','בהפסקה')}},true);
     const tm=window.tribeMusic;
     if(tm&&tm.hold){const h=tm.hold.bind(tm);tm.hold=v=>{if(v){if(!held){wasOn=!a.paused;held=true;a.pause()}}else if(held){held=false;if(wasOn)go()}return h(v)}}
-    if(heard)paint('pause','לשמוע שוב');
-    else{EV.forEach(t=>addEventListener(t,kick,true));go()}
+    // no autoplay: the song waits for a tap on its own play button
+    paint('pause',heard?'לשמוע שוב':'לחצו כדי לשמוע');
   })();
 
   // an episode takes the sound: pause the presentation song
