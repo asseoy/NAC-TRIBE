@@ -1574,6 +1574,7 @@ html.egg-shake .hero,html.egg-shake main{animation:eggshake .45s 4!important}
     <a class="l play" href="#games">משחקים</a>
     <a class="l" href="#pcgames">משחקי מחשב</a>
     <a class="l" href="locker/?v=6">הלוקר</a>
+    <a class="l" href="tribe3d/">השבט בתלת־ממד</a>
       <a class="l" href="#spirit">הרוח</a>
     <a class="l" href="#about">על השבט</a>
     <a class="l" href="#timeline">ציר הזמן</a>
@@ -1613,6 +1614,13 @@ html.egg-shake .hero,html.egg-shake main{animation:eggshake .45s 4!important}
     <i></i><div><b>משפחתיות</b></div><i></i><div><b>מקצוענות</b></div><i></i><div><b>מצוינות</b></div><i></i>
   </div>
 </header>
+<section class="t3d" id="t3d" aria-labelledby="t3dT">
+  <a class="t3d-in" href="tribe3d/">
+    <img src="tribe3d/preview.jpg" alt="השבט בתלת־ממד: כל המבנים, המגרשים והחצרות מלמעלה" width="960" height="540" loading="lazy">
+    <div class="t3d-tx"><small class="a2c-k">חדש · עובד גם בטלפון</small><h2 id="t3dT">השבט בתלת־ממד</h2>
+    <p>מסתובבים בכל השבט, הולכים בין הבניינים והציורים או עפים מעל עם חמיאל.</p><span class="t3d-go">לסיור בשבט ←</span></div>
+  </a>
+</section>
 <section class="a2c" id="a2hsCard" hidden aria-labelledby="a2cT">
   <div class="a2c-in">
     <div class="a2c-top"><img class="a2c-ic" src="icon-192.png" alt="" width="84" height="84"><div><small class="a2c-k">חשוב · לוקח 10 שניות</small><h2 id="a2cT">השבט באפליקציה</h2></div></div>
@@ -11192,6 +11200,17 @@ html.s-purim .sdv-head::after{left:38px;top:2px;width:34px;height:9px;border-wid
 </script>
 <style>
 .a2hs-bar[hidden],.a2hs-l[hidden],.a2hs-ov[hidden]{display:none}
+.t3d{padding:1.4rem 1rem 1.6rem;background:var(--ink);position:relative;z-index:2}
+.t3d-in{display:block;max-width:560px;margin:0 auto;background:#F1EFEB;color:#000;border:4px solid #000;box-shadow:8px 8px 0 var(--flag);text-decoration:none;position:relative}
+.t3d-in::before{content:"";position:absolute;inset:-4px -4px auto -4px;height:12px;background:repeating-linear-gradient(90deg,var(--flag) 0 26px,#000 26px 34px);z-index:1}
+.t3d-in img{display:block;width:100%;height:auto;border-bottom:4px solid #000}
+.t3d-tx{padding:.9rem 1.1rem 1.1rem}
+.t3d h2{font-family:var(--display);font-size:clamp(2.4rem,10vw,3.4rem);line-height:.9;margin:.2rem 0 0;color:#000}
+.t3d p{margin:.6rem 0 .9rem;font-size:1.05rem;line-height:1.4}
+.t3d-go{display:block;text-align:center;font-family:var(--display);font-size:2rem;line-height:1;padding:.55rem;background:var(--flag);color:#fff;box-shadow:0 5px 0 #000}
+.t3d-in:active .t3d-go{transform:translateY(3px);box-shadow:0 2px 0 #000}
+@media (min-width:961px){.t3d-in{max-width:980px;display:grid;grid-template-columns:1.25fr 1fr;align-items:center}.t3d-in img{border-bottom:0;border-left:4px solid #000;height:100%;object-fit:cover}}
+body.t3d-vis .hk-song,body.t3d-vis .hk-peek{opacity:0!important;pointer-events:none!important;transition:opacity .25s}   /* nothing floats over the 3D card */
 .a2c[hidden],.a2s[hidden]{display:none!important}
 .a2c{padding:1.4rem 1rem 1.6rem;background:var(--ink)}
 .a2c-in{max-width:560px;margin:0 auto;background:var(--yellow);color:#000;border:4px solid #000;box-shadow:8px 8px 0 var(--flag);padding:1.1rem 1.1rem 1rem;position:relative}
@@ -12898,6 +12917,6 @@ html.hk #hkGuard,html.hk #hkSelfie{display:block}
 })();
 </script>
 <!-- HANUKKIYON-2026 END -->
-<script>/* add-to-home card goes right after the first screen (Hanukkah top), above the hero; the Hanukkah sections had pushed it to the bottom */(()=>{const c=document.getElementById('a2hsCard'),h=document.getElementById('top');if(c&&h)h.before(c)})()</script>
+<script>/* add-to-home card goes right after the first screen (Hanukkah top), above the hero; the Hanukkah sections had pushed it to the bottom */(()=>{const c=document.getElementById('a2hsCard'),h=document.getElementById('top'),t=document.getElementById('t3d');if(c&&h)h.before(c);if(t&&h){h.after(t);if('IntersectionObserver' in window)new IntersectionObserver(es=>document.body.classList.toggle('t3d-vis',es.some(x=>x.isIntersecting)),{threshold:.15}).observe(t)}})()   /* the 3D tribe card right under the hero */</script>
 </body>
 </html>
