@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>שבט הנשיא בתלת־ממד</title>
+<title>שבט הנשיא בתלת־ממד</title><script async src="https://www.googletagmanager.com/gtag/js?id=G-BSQH981GP3"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-BSQH981GP3');</script>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#cfe3f2;font-family:Rubik,Arial,sans-serif}
 #ui{position:fixed;top:12px;right:12px;display:flex;flex-direction:column;gap:8px;z-index:5;max-width:280px}
@@ -179,7 +179,7 @@ asset('glb', p => { loadB.style.width = Math.round(p * 100) + '%'; loadT.textCon
       });
     }
   });
-  scene.add(g.scene); tribeRoot = g.scene; document.getElementById('load').remove(); loadHamiel();
+  scene.add(g.scene); tribeRoot = g.scene; document.getElementById('load').remove(); loadHamiel(); if (window.gtag) gtag('event', 't3d_loaded', { secs: Math.round(performance.now() / 1000) });
   { const ms = []; g.scene.traverse(o => { if (o.isMesh) ms.push(o); }); const step = () => { const t = performance.now(); while (ms.length && performance.now() - t < 12) { const o = ms.pop(); try { o.geometry.computeBoundsTree(); } catch (e) {} } if (ms.length) setTimeout(step, 0); }; setTimeout(step, 300); }
 }, e => { loadT.textContent = 'שגיאה בטעינה: ' + e.message; }); })
 .catch(e => { loadT.textContent = 'לא הצלחנו לטעון את השבט. בדקו את החיבור ונסו שוב.'; console.warn(e); });
@@ -212,7 +212,7 @@ for (const [id, k] of [['fUp', 'up'], ['fDn', 'dn']]) { const b = document.getEl
   b.addEventListener('pointerdown', e => { padHold[k] = true; e.preventDefault(); }); for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, () => padHold[k] = false); }
 function startFly() {
   if (!hGroup.children.length) { setHint('חמיאל עוד בדרך… נסו שוב עוד רגע'); setTimeout(() => { if (!flying) setHint(''); }, 2500); return; }
-  document.body.classList.add('moving');
+  document.body.classList.add('moving'); if (window.gtag) gtag('event', 't3d_fly');
   if (walking) stopWalk(); if (document.activeElement) document.activeElement.blur(); flying = true; orbit.enabled = false;
   hv.speed = 0; hv.vy = 0;
   camera.position.copy(hv.pos).add(new THREE.Vector3(-Math.sin(hv.yaw) * 8, 3, -Math.cos(hv.yaw) * 8));
