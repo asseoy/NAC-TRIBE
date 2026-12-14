@@ -319,15 +319,8 @@ body.pt-open .mp{opacity:0;pointer-events:none}
 .mt-board{position:relative;width:var(--mtw);max-width:100%;aspect-ratio:420/640;border:3px solid #000;box-shadow:0 0 0 2px #2a2a2a,10px 10px 0 var(--red);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .mt-board canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;outline:none;cursor:ew-resize}
 .mt-board .ps-over[hidden]{display:none}
-.mt-shop .mt-c{color:var(--yellow);font-family:var(--display);font-size:1.5rem}
-.mt-ups{display:grid;gap:.5rem;margin:0 0 1rem}
-.mt-up{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 .8rem;text-align:right;background:#1a1617;border:2px solid #3a3334;color:#fff;padding:.45rem .75rem;cursor:pointer;box-shadow:4px 4px 0 #000;font:inherit}
-.mt-up b{font-family:var(--display);font-size:1.6rem;font-weight:700;line-height:1}
-.mt-up span{grid-column:1;font-size:.88rem;color:#bdb6ae}
-.mt-up i{grid-column:2;grid-row:1/3;font-style:normal;font-family:var(--display);font-size:1.3rem;color:var(--yellow);white-space:nowrap}
-.mt-up:hover:not(:disabled){border-color:var(--yellow)}
-.mt-up:disabled{opacity:.45;cursor:default}
-@media (max-width:600px){.mt-game .ps-stat b{font-size:1.6rem}.mt-game .ps-stat{font-size:1.1rem}.mt-game .lvtag{display:none}}
+.mt-game .lvtag{display:none}.mt-game .ps-stat b{font-size:1.8rem}.mt-game .ps-hud{flex-wrap:nowrap}.mt-game .ps-ib{font-size:1.15rem;padding:0 .55rem}
+@media (max-width:600px){.mt-game .ps-stat b{font-size:1.6rem}.mt-game .ps-stat{font-size:1.1rem}.mt-game .ps-hud{gap:.5rem}}
 
 .bk-board canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--yellow)}
 
@@ -7036,7 +7029,7 @@ const GAMES=[
   how:'לחצו על המשטח או הקישו רווח כדי להניח חלון. מה שלא יושב על החלון שמתחת נחתך.',
   lv:{easy:'חלון רחב, קצב איטי, בלי רוח. רצף של שתי הנחות מושלמות מרחיב את החלון.',mid:'קצב שעולה עם הגובה. רוח מ־10 מטר.',hard:'חלון צר, קצב משתנה, רוח חזקה כבר מ־4 מטר, וכמעט אין החזר רוחב.'}},
  {id:'mtach',title:'מטח הנשיא',art:'mt',feature:1,fmt:v=>v.toLocaleString('he-IL')+' נק׳',
-  desc:'כדורי צבע ענקיים מהמחסן קופצים על השבט. העגלה של המחסן יורה יתדות, כל כדור שנגמר מתפצל לשניים קטנים, ובין הגלים קונים שדרוגים בקשרים שאספתם. חדש!',
+  desc:'כדורי צבע ענקיים מהמחסן קופצים על השבט. העגלה של המחסן יורה יתדות, כל כדור שנגמר מתפצל לשניים קטנים, והקצב רק עולה. כל כמה קשרים העגלה משתדרגת לבד. חדש!',
   how:'גוררים באצבע או בעכבר כדי להזיז את העגלה. היא יורה לבד כשמחזיקים.',
   lv:{easy:'כדורים חלשים ואיטיים ושלושה לבבות. טוב להתחלה.',mid:'כדורים רגילים ושני לבבות.',hard:'כדורים חזקים ומהירים, ושני לבבות בלי מגן בהתחלה. מחנאות מעל שפיות.'}},
  {id:'snake',title:'פלנגה סנייק',art:'snake',feature:1,fmt:v=>v.toLocaleString('he-IL')+' נק׳',
@@ -10011,7 +10004,7 @@ function mtachPlay(stage,lvl,ctl){
     stage.innerHTML=`<div class="ps ps-start panel">
       <canvas class="ps-preview" aria-hidden="true"></canvas>
       <h4 class="ps-title">מטח הנשיא</h4>
-      <p class="ps-lead">כדורי צבע ענקיים מהמחסן קופצים על השבט. העגלה של המחסן יורה יתדות, וכל פגיעה מורידה מהמספר. כדור שמגיע לאפס מתפצל לשניים קטנים, עד שלא נשאר כלום. אספו קשרים וקנו שדרוגים בין הגלים. רק שלא ייפול עליכם כדור.</p>
+      <p class="ps-lead">כדורי צבע ענקיים מהמחסן קופצים על השבט. העגלה של המחסן יורה יתדות, וכל פגיעה מורידה מהמספר. כדור שמגיע לאפס מתפצל לשניים קטנים, עד שלא נשאר כלום. בלי הפסקות: הכדורים לא מפסיקים להגיע, והקצב עולה כל הזמן. כל כמה קשרים שאוספים העגלה משתדרגת לבד. רק שלא ייפול עליכם כדור.</p>
       <div class="ps-how"><span><b>במחשב</b>מחזיקים את העכבר וגוררים, או חצים / A D. היריות יוצאות לבד כשזזים</span><span><b>בטלפון</b>אצבע על המסך וגוררים ימינה ושמאלה</span></div>
       <div class="seg ps-lv" role="group" aria-label="רמת קושי">${['easy','mid','hard'].map(k=>`<button data-l="${k}" aria-pressed="${k===lvl}">${LV[k]}</button>`).join('')}</div>
       <p class="ps-lvd">${esc(ctl.g.lv[lvl])}</p>
@@ -10029,8 +10022,8 @@ function mtachPlay(stage,lvl,ctl){
     stage.innerHTML=`<div class="ps mt-game">
       <div class="ps-hud">
         <span class="ps-stat">ניקוד<b id="mtScore">0</b></span>
-        <span class="ps-stat">גל<b id="mtWave">1</b></span>
-        <span class="ps-stat mt-knots">קשרים<b id="mtCoins">0</b></span>
+        <span class="ps-stat">שלב<b id="mtWave">1</b></span>
+        <span class="ps-stat mt-knots">שדרוג<b id="mtCoins">0/10</b></span>
         <span class="lvtag lv-${lvl}">${LV[lvl]}</span>
         <span class="ps-sp"></span>
         <button class="ps-ib" id="mtSnd" aria-pressed="${soundOn}">צליל: ${soundOn?'פועל':'כבוי'}</button>
@@ -10049,26 +10042,31 @@ function mtachPlay(stage,lvl,ctl){
     let state='play',score=0,coins=0,wave=0,lives=K.lives,inv=1.5,t=0,fireT=0,last=0,shake=0,recBefore=ctl.getBest()||0,recToast=false;
     const up={rate:0,dmg:0,guns:0};
     const cart={x:W/2,tx:W/2,vx:0};
-    let warn=[],balls=[],shots=[],drops=[],fx=[],texts=[],queue=[],spawnT=0,firing=false,keys={},power={triple:0,slow:0,shield:0};
+    let warn=[],balls=[],shots=[],drops=[],fx=[],texts=[],spawnT=1,playT=0,ups=0,firing=false,keys={},power={triple:0,slow:0,shield:0};
     const stars=Array.from({length:40},()=>[Math.random()*W,Math.random()*FLOOR*.7,Math.random()]);
     const fireEvery=()=>.085*Math.pow(.88,up.rate);
     const dmg=()=>1+up.dmg;
     const bounceV=s=>Math.sqrt(2*K.g*(FLOOR*(.3+.1*s)));
-    const COST=k=>Math.round(8*Math.pow(1.5,up[k])*(k==='guns'?2.4:1));
+    const NEED=()=>10+ups*6;   // knots needed for the next automatic upgrade
+    const UPS=['rate','dmg','rate','guns','dmg','rate','guns','dmg'];
+    const UPN={rate:'יותר יתדות!',dmg:'יתד מברזל!',guns:'עוד קנה!'};
+    function autoUp(){coins-=NEED();let k=UPS[ups]||(ups%2?'dmg':'rate');if(k==='guns'&&up.guns>=2)k='dmg';up[k]++;ups++;sound('win');texts.push({x:W/2,y:bigY(),t:'שדרוג: '+UPN[k],life:1.6,big:true});try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}
 
-    function newWave(){
-      wave++;elWave.textContent=wave;queue=[];
-      const n=wave===1?2:Math.min(2+Math.floor(wave/2),7),base=wave===1?6:(8+wave*5)*K.hp;   // wave 1 is a warm-up on every level
-      for(let i=0;i<n;i++){const size=wave<3?(i%2?3:4):(Math.random()<.55?4:3);
-        queue.push({size,hp:Math.max(2,Math.round(base*size/4*(.8+Math.random()*.45)))})}
-      spawnT=.6;banner(wave%5===0?`גל ${wave} · כדורי ענק!`:`גל ${wave}`);
-      if(wave%5===0)queue.forEach(q=>{q.size=4;q.hp=Math.round(q.hp*1.4)});
+    function setStage(n){   // continuous play: the pace rises every 20 seconds, no breaks
+      wave=n;elWave.textContent=wave;
+      banner(wave===1?'יאללה!':wave%5===0?`שלב ${wave} · כדורי ענק!`:`שלב ${wave} · הקצב עולה`);
+    }
+    function nextBall(){
+      const giant=wave%5===0,base=(wave===1?6:5+wave*4.2)*K.hp;
+      const size=giant?4:wave<3?(Math.random()<.5?3:4):(Math.random()<.6?4:3);
+      return {size,hp:Math.max(2,Math.round(base*size/4*(.8+Math.random()*.45)*(giant?1.4:1)))};
     }
     function spawn(q){
       const left=q.left,r=MT_R[q.size];
       balls.push({x:left?-r:W+r,y:FLOOR*(.1+Math.random()*.12),vx:(left?1:-1)*(55+Math.random()*35)*K.sp,vy:0,r,size:q.size,hp:q.hp,max:q.hp,col:MT_COL[(wave+balls.length)%MT_COL.length],flash:0,enter:true});
     }
-    function banner(txt){texts.push({x:W/2,y:H*.36,t:txt,life:1.8,big:true})}
+    function banner(txt){texts.push({x:W/2,y:bigY(),t:txt,life:1.8,big:true})}
+    const bigY=()=>H*.34+texts.filter(x=>x.big).length*58;   // stack big messages instead of overlapping
 
     function hitBall(b,d){
       b.hp-=d;b.flash=.06;score+=d;
@@ -10089,19 +10087,9 @@ function mtachPlay(stage,lvl,ctl){
       if(lives<=0)gameOver();else texts.push({x:cart.x,y:FLOOR-80,t:lives===1?'נשאר לב אחרון!':'אאוץ׳!',life:1.1});
     }
 
-    function shop(){
-      state='shop';firing=false;
-      const item=(k,name,desc)=>{const c=COST(k),max=k==='guns'?up.guns>=2:up[k]>=12;return `<button class="mt-up" data-k="${k}" ${max||coins<c?'disabled':''}><b>${name}</b><span>${desc}</span><i>${max?'מקסימום':c+' קשרים'}</i></button>`};
-      over.innerHTML=`<div class="ps-card mt-shop" role="dialog" aria-label="המחסן בין הגלים"><div class="ps-k">גל ${wave} נוקה</div><h4>המחסן פתוח</h4>
-        <p>יש לכם <b class="mt-c">${coins}</b> קשרים. מה לוקחים לגל הבא?</p>
-        <div class="mt-ups">${item('rate','יותר יתדות','העגלה יורה מהר יותר · רמה '+up.rate)}${item('dmg','יתד מברזל','כל יתד מורידה '+(dmg()+1)+' במקום '+dmg())}${item('guns','עוד קנה','יורים '+(up.guns+2)+' יתדות בכל פעם')}</div>
-        <div class="row"><button class="bigbtn" data-a="next">לגל ${wave+1}</button></div></div>`;
-      over.hidden=false;requestAnimationFrame(()=>over.classList.add('in'));over.querySelector('[data-a=next]').focus({preventScroll:true});
-    }
-    on(over,'click',e=>{const u=e.target.closest('.mt-up');if(u&&!u.disabled){const k=u.dataset.k;coins-=COST(k);up[k]++;elCoins.textContent=coins;sound('good');shop();return}
+    on(over,'click',e=>{
       const b=e.target.closest('[data-a]');if(!b)return;sound('tick');const a=b.dataset.a;
-      if(a==='next'){over.classList.remove('in');over.hidden=true;state='play';newWave();cv.focus({preventScroll:true})}
-      else if(a==='resume'){over.classList.remove('in');over.hidden=true;state='play';last=0}
+      if(a==='resume'){over.classList.remove('in');over.hidden=true;state='play';last=0}
       else if(a==='again')startGame();else if(a==='menu')showStart();else if(a==='close')closeGame()});
 
     function pause(){if(state!=='play')return;state='pause';firing=false;
@@ -10111,13 +10099,13 @@ function mtachPlay(stage,lvl,ctl){
 
     function gameOver(){
       state='over';firing=false;
-      const isRec=ctl.best(score)&&score>0;ctl.xp(Math.round(score/40)+wave*3);
-      try{window.gtag&&gtag('event','game_finish',{game:'mtach',level:lvl,score,wave})}catch(e){}
+      const isRec=ctl.best(score)&&score>0;ctl.xp(Math.round(score/40)+wave*4);
+      try{window.gtag&&gtag('event','game_finish',{game:'mtach',level:lvl,score,stage:wave,seconds:Math.round(playT)})}catch(e){}
       const rec=ctl.getBest()||0;
       overT=setTimeout(()=>{
         over.innerHTML=`<div class="ps-card" role="dialog" aria-label="המשחק נגמר"><div class="ps-k">כדור נחת על העגלה</div><h4>המשחק נגמר!</h4>
           <div class="ps-num">${fmt(score)}</div>
-          <p>${isRec?'<b class="ps-rec">שיא אישי חדש!</b>':''}הגעתם לגל ${wave}. השיא שלכם ברמה ${LV[lvl]}: ${fmt(rec)}.</p>
+          <p>${isRec?'<b class="ps-rec">שיא אישי חדש!</b>':''}החזקתם ${Math.round(playT)} שניות והגעתם לשלב ${wave}. השיא שלכם ברמה ${LV[lvl]}: ${fmt(rec)}.</p>
           <div class="row"><button class="bigbtn" data-a="again">שחק שוב</button><button class="bigbtn ghost" data-a="menu">מסך הפתיחה</button><button class="bigbtn ghost" data-a="close">חזרה למשחקים</button></div></div>`;
         over.hidden=false;requestAnimationFrame(()=>over.classList.add('in'));over.querySelector('[data-a=again]').focus({preventScroll:true});
       },900);
@@ -10147,7 +10135,10 @@ function mtachPlay(stage,lvl,ctl){
         for(let i=0;i<g;i++)shots.push({x:cart.x+(i-(g-1)/2)*sp,y:FLOOR-56,vx:(i-(g-1)/2)*(power.triple>0?40:0)});
         if(Math.random()<.35)sound('tick')}}
       // spawn
-      if(queue.length){spawnT-=dt;if(spawnT<=0){const q=queue.shift();q.left=Math.random()<.5;q.w=.9;warn.push(q);spawnT=2.2/K.sp}}
+      if(state==='play'){playT+=dt;const st=1+Math.floor(playT/20);if(st!==wave)setStage(st)}
+      {const load=balls.reduce((a,b)=>a+b.size,0)+warn.reduce((a,q)=>a+q.size*2,0),cap=Math.min(3+wave*1.6,18);
+       spawnT-=dt;if(!balls.length&&!warn.length)spawnT=Math.min(spawnT,.5);
+       if(spawnT<=0&&load<cap){const q=nextBall();q.left=Math.random()<.5;q.w=.9;warn.push(q);spawnT=Math.max(1.1,3.6-wave*.2)/K.sp}}
       for(const q of warn){q.w-=dt;if(q.w<=0){spawn(q);q.done=1}}warn=warn.filter(q=>!q.done);   // a red arrow flashes at the edge before each ball rolls in
       // shots
       for(const s of shots){s.y-=760*dt;s.x+=s.vx*dt;
@@ -10164,16 +10155,15 @@ function mtachPlay(stage,lvl,ctl){
         if(inv<=0&&state==='play'){const cx=Math.max(cart.x-28,Math.min(cart.x+28,b.x)),cy=Math.max(FLOOR-50,Math.min(FLOOR,b.y));if(Math.hypot(b.x-cx,b.y-cy)<b.r-2)loseLife()}}
       balls=balls.filter(b=>!b.dead);
       // drops
-      for(const d of drops){d.vy+=700*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;if(d.y>FLOOR-8){d.y=FLOOR-8;d.vy*=-.35;d.vx*=.8}
+      for(const d of drops){d.vy+=700*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;if(d.y>FLOOR-8){d.y=FLOOR-8;d.vy*=-.35;d.vx*=.8;if(d.kind==='coin')d.x+=Math.sign(cart.x-d.x)*Math.min(Math.abs(cart.x-d.x),140*dt)}   // knots on the ground roll toward the cart
         d.age=(d.age||0)+dt;const near=Math.abs(d.x-cart.x)<34&&d.y>FLOOR-60;
-        if(near||d.age>(d.kind==='coin'?6:7)||(!balls.length&&!queue.length&&d.age>.4)){
-          if(near||d.kind==='coin'){if(d.kind==='coin'){coins++;score+=5}else{power[d.kind]=d.kind==='shield'?999:7;sound('win');texts.push({x:cart.x,y:FLOOR-90,t:{triple:'מטח משולש!',slow:'הכדורים מאטים!',shield:'מגן!'}[d.kind],life:1.2})}}
+        if(near||d.age>(d.kind==='coin'?6:7)){
+          if(near||d.kind==='coin'){if(d.kind==='coin'){coins++;score+=5;if(coins>=NEED())autoUp()}else{power[d.kind]=d.kind==='shield'?999:7;sound('win');texts.push({x:cart.x,y:FLOOR-90,t:{triple:'מטח משולש!',slow:'הכדורים מאטים!',shield:'מגן!'}[d.kind],life:1.2})}}
           d.dead=true}}
       drops=drops.filter(d=>!d.dead);
       for(const p of fx){p.life-=dt;if(!p.ring){p.vy+=500*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}}fx=fx.filter(p=>p.life>0);
       for(const x of texts){x.life-=dt;x.y-=(x.big?8:30)*dt}texts=texts.filter(x=>x.life>0);
-      if(!elScore.isConnected)return;elScore.textContent=fmt(score);elCoins.textContent=coins;
-      if(state==='play'&&!balls.length&&!queue.length&&!warn.length&&!drops.length){score+=wave*50;sound('win');shop()}
+      if(!elScore.isConnected)return;elScore.textContent=fmt(score);elCoins.textContent=coins+'/'+NEED();
     }
 
     function draw(){
@@ -10212,7 +10202,7 @@ function mtachPlay(stage,lvl,ctl){
       draw();
     }
     window.__mtS=()=>({balls:balls.map(b=>[b.x,b.y,b.r,b.vy,b.vx]),cx:cart.x,state,wave,lives,score});   // read-only peek for automated play tests
-    newWave();cv.focus({preventScroll:true});raf=requestAnimationFrame(frame);
+    setStage(1);cv.focus({preventScroll:true});raf=requestAnimationFrame(frame);
   }
   showStart();
   return teardown;
