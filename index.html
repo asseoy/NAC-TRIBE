@@ -10022,7 +10022,6 @@ function mtachPlay(stage,lvl,ctl){
     stage.innerHTML=`<div class="ps mt-game">
       <div class="ps-hud">
         <span class="ps-stat">ניקוד<b id="mtScore">0</b></span>
-        <span class="ps-stat">שלב<b id="mtWave">1</b></span>
         <span class="ps-stat mt-knots">שדרוג<b id="mtCoins">0/10</b></span>
         <span class="lvtag lv-${lvl}">${LV[lvl]}</span>
         <span class="ps-sp"></span>
@@ -10034,7 +10033,7 @@ function mtachPlay(stage,lvl,ctl){
     </div>`;
     const W=420,H=640,FLOOR=H-46;
     const cv=stage.querySelector('canvas'),ctx=hiDPI(cv,W,H),over=stage.querySelector('.ps-over');
-    const elScore=stage.querySelector('#mtScore'),elWave=stage.querySelector('#mtWave'),elCoins=stage.querySelector('#mtCoins');
+    const elScore=stage.querySelector('#mtScore'),elCoins=stage.querySelector('#mtCoins');
     const btnSnd=stage.querySelector('#mtSnd'),btnPause=stage.querySelector('#mtPause');
     btnSnd.onclick=()=>{soundOn=!soundOn;store.set('sound',soundOn);renderSound();btnSnd.textContent='צליל: '+(soundOn?'פועל':'כבוי');btnSnd.setAttribute('aria-pressed',soundOn);sound('tick')};
 
@@ -10053,8 +10052,7 @@ function mtachPlay(stage,lvl,ctl){
     function autoUp(){coins-=NEED();let k=UPS[ups]||(ups%2?'dmg':'rate');if(k==='guns'&&up.guns>=2)k='dmg';up[k]++;ups++;sound('win');texts.push({x:W/2,y:bigY(),t:'שדרוג: '+UPN[k],life:1.6,big:true});try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}
 
     function setStage(n){   // continuous play: the pace rises every 20 seconds, no breaks
-      wave=n;elWave.textContent=wave;
-      banner(wave===1?'יאללה!':wave%5===0?`שלב ${wave} · כדורי ענק!`:`שלב ${wave} · הקצב עולה`);
+      wave=n;if(wave===1)banner('יאללה!');   // the pace keeps rising quietly, no stage text (user 2026-12-14)
     }
     function nextBall(){
       const giant=wave%5===0,base=(wave===1?6:5+wave*4.2)*K.hp;
@@ -10105,7 +10103,7 @@ function mtachPlay(stage,lvl,ctl){
       overT=setTimeout(()=>{
         over.innerHTML=`<div class="ps-card" role="dialog" aria-label="המשחק נגמר"><div class="ps-k">כדור נחת על העגלה</div><h4>המשחק נגמר!</h4>
           <div class="ps-num">${fmt(score)}</div>
-          <p>${isRec?'<b class="ps-rec">שיא אישי חדש!</b>':''}החזקתם ${Math.round(playT)} שניות והגעתם לשלב ${wave}. השיא שלכם ברמה ${LV[lvl]}: ${fmt(rec)}.</p>
+          <p>${isRec?'<b class="ps-rec">שיא אישי חדש!</b>':''}החזקתם ${Math.round(playT)} שניות. השיא שלכם ברמה ${LV[lvl]}: ${fmt(rec)}.</p>
           <div class="row"><button class="bigbtn" data-a="again">שחק שוב</button><button class="bigbtn ghost" data-a="menu">מסך הפתיחה</button><button class="bigbtn ghost" data-a="close">חזרה למשחקים</button></div></div>`;
         over.hidden=false;requestAnimationFrame(()=>over.classList.add('in'));over.querySelector('[data-a=again]').focus({preventScroll:true});
       },900);
