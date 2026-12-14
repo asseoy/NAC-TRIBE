@@ -1574,7 +1574,7 @@ html.egg-shake .hero,html.egg-shake main{animation:eggshake .45s 4!important}
     <a class="l play" href="#games">משחקים</a>
     <a class="l" href="#pcgames">משחקי מחשב</a>
     <a class="l" href="locker/?v=6">הלוקר</a>
-    <a class="l" href="tribe3d/">השבט בתלת־ממד</a>
+    <a class="l" href="tribe3d/" onclick="try{gtag('event','t3d_open',{place:'menu',transport_type:'beacon'})}catch(e){}">השבט בתלת־ממד</a>
       <a class="l" href="#spirit">הרוח</a>
     <a class="l" href="#about">על השבט</a>
     <a class="l" href="#timeline">ציר הזמן</a>
@@ -12917,6 +12917,6 @@ html.hk #hkGuard,html.hk #hkSelfie{display:block}
 })();
 </script>
 <!-- HANUKKIYON-2026 END -->
-<script>/* add-to-home card goes right after the first screen (Hanukkah top), above the hero; the Hanukkah sections had pushed it to the bottom */(()=>{const c=document.getElementById('a2hsCard'),h=document.getElementById('top'),t=document.getElementById('t3d');if(c&&h)h.before(c);if(t&&h){h.after(t);if('IntersectionObserver' in window)new IntersectionObserver(es=>document.body.classList.toggle('t3d-vis',es.some(x=>x.isIntersecting)),{threshold:.15}).observe(t)}})()   /* the 3D tribe card right under the hero */</script>
+<script>/* add-to-home card goes right after the first screen (Hanukkah top), above the hero; the Hanukkah sections had pushed it to the bottom */(()=>{const c=document.getElementById('a2hsCard'),h=document.getElementById('top'),t=document.getElementById('t3d');if(c&&h)h.before(c);if(t&&h){h.after(t);t.querySelector('a').addEventListener('click',()=>{try{gtag('event','t3d_open',{place:'card',transport_type:'beacon'})}catch(e){}});if('IntersectionObserver' in window)new IntersectionObserver(es=>document.body.classList.toggle('t3d-vis',es.some(x=>x.isIntersecting)),{threshold:.15}).observe(t)}})()   /* the 3D tribe card right under the hero */</script>
 </body>
 </html>
