@@ -312,6 +312,23 @@ body.pt-open .mp{opacity:0;pointer-events:none}
 .bk-board{position:relative;min-height:0;overflow:hidden;width:var(--bkw);max-width:100%;aspect-ratio:1/1.42;border:3px solid #000;box-shadow:0 0 0 2px #2a2a2a,10px 10px 0 var(--red);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .bk-board canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;outline:none;cursor:grab}
 .bk-board canvas.drag{cursor:grabbing}
+.art-mt{background:#120f10}.art-mt canvas{display:block;width:100%;height:100%}
+.mt-game{--mtw:max(250px,min(460px,calc(100vw - 2.2rem),calc((100vh - 235px) / 1.524)));display:flex;flex-direction:column;align-items:center;gap:.55rem;touch-action:none;-webkit-user-select:none;user-select:none}
+@supports (height:100dvh){.mt-game{--mtw:max(250px,min(460px,calc(100vw - 2.2rem),calc((100dvh - 235px) / 1.524)))}}
+.mt-game .ps-hud{width:var(--mtw);max-width:100%;gap:.7rem}
+.mt-board{position:relative;width:var(--mtw);max-width:100%;aspect-ratio:420/640;border:3px solid #000;box-shadow:0 0 0 2px #2a2a2a,10px 10px 0 var(--red);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.mt-board canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;outline:none;cursor:ew-resize}
+.mt-board .ps-over[hidden]{display:none}
+.mt-shop .mt-c{color:var(--yellow);font-family:var(--display);font-size:1.5rem}
+.mt-ups{display:grid;gap:.5rem;margin:0 0 1rem}
+.mt-up{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 .8rem;text-align:right;background:#1a1617;border:2px solid #3a3334;color:#fff;padding:.45rem .75rem;cursor:pointer;box-shadow:4px 4px 0 #000;font:inherit}
+.mt-up b{font-family:var(--display);font-size:1.6rem;font-weight:700;line-height:1}
+.mt-up span{grid-column:1;font-size:.88rem;color:#bdb6ae}
+.mt-up i{grid-column:2;grid-row:1/3;font-style:normal;font-family:var(--display);font-size:1.3rem;color:var(--yellow);white-space:nowrap}
+.mt-up:hover:not(:disabled){border-color:var(--yellow)}
+.mt-up:disabled{opacity:.45;cursor:default}
+@media (max-width:600px){.mt-game .ps-stat b{font-size:1.6rem}.mt-game .ps-stat{font-size:1.1rem}.mt-game .lvtag{display:none}}
+
 .bk-board canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--yellow)}
 
 .bk-board .ps-over[hidden]{display:none}
@@ -7018,6 +7035,10 @@ const GAMES=[
   desc:'בנו מגדל מחלונות קשורים לפני שהכול קורס. עברו את הגבלת ה־6 מטר, את הביג בן, ונסו לשבור את שיא המגדלור. הדגל של השבט רוכב על הקומה העליונה.',
   how:'לחצו על המשטח או הקישו רווח כדי להניח חלון. מה שלא יושב על החלון שמתחת נחתך.',
   lv:{easy:'חלון רחב, קצב איטי, בלי רוח. רצף של שתי הנחות מושלמות מרחיב את החלון.',mid:'קצב שעולה עם הגובה. רוח מ־10 מטר.',hard:'חלון צר, קצב משתנה, רוח חזקה כבר מ־4 מטר, וכמעט אין החזר רוחב.'}},
+ {id:'mtach',title:'מטח הנשיא',art:'mt',feature:1,fmt:v=>v.toLocaleString('he-IL')+' נק׳',
+  desc:'כדורי צבע ענקיים מהמחסן קופצים על השבט. העגלה של המחסן יורה יתדות, כל כדור שנגמר מתפצל לשניים קטנים, ובין הגלים קונים שדרוגים בקשרים שאספתם. חדש!',
+  how:'גוררים באצבע או בעכבר כדי להזיז את העגלה. היא יורה לבד כשמחזיקים.',
+  lv:{easy:'כדורים חלשים ואיטיים ושלושה לבבות. טוב להתחלה.',mid:'כדורים רגילים ושני לבבות.',hard:'כדורים חזקים ומהירים, ושני לבבות בלי מגן בהתחלה. מחנאות מעל שפיות.'}},
  {id:'snake',title:'פלנגה סנייק',art:'snake',feature:1,fmt:v=>v.toLocaleString('he-IL')+' נק׳',
   desc:'הפלנגה האדומה־שחורה־אפורה יוצאת לדרך. אספו את סמל השבט על הלוח: כל סמל מאריך אותה ומאיץ אותה. רק אל תתנגשו בקירות או בפלנגה עצמה.',
   how:'חצים או WASD במחשב, החלקה או כפתורי כיוון בטלפון. רווח עוצר את המשחק.',
@@ -7106,6 +7127,7 @@ function artHTML(k){
   if(k==='pk') return '<canvas class="pk-art"></canvas>';
   if(k==='sb') return '<canvas class="sb-art"></canvas>';
   if(k==='ch') return '<canvas class="ch-art"></canvas>';
+  if(k==='mt') return '<canvas class="mt-art"></canvas>';
 }
 function renderCabinets(){
   $('#cabinets').innerHTML=GAMES.map(g=>`<button class="cab${g.feature?' feature':''}" data-g="${g.id}">
@@ -7117,6 +7139,7 @@ function renderCabinets(){
   document.querySelectorAll('#cabinets canvas.blk-art').forEach(drawBlkArt);
   document.querySelectorAll('#cabinets canvas.sb-art').forEach(drawSbArt);
   document.querySelectorAll('#cabinets canvas.ch-art').forEach(drawChArt);
+  document.querySelectorAll('#cabinets canvas.mt-art').forEach(c=>{if(typeof drawMtArt==='function'&&window.MT_COL)drawMtArt(c)});
   document.querySelectorAll('#cabinets canvas.pk-art').forEach(drawPkArt);
   document.querySelectorAll('#cabinets canvas.pm-art').forEach(drawPmArt);
 }
@@ -9940,7 +9963,263 @@ function slPlay(stage,lvl,ctl){
 }
 
 /* SL-GAME-END */
-const RUN={tower:leveled(towerPlay),year:leveled(yearPlay),dle:leveled(dlePlay),fdle:leveled(fdlePlay),jingle:leveled(jinglePlay),wings:leveled(wingsPlay),hl:leveled(hlPlay),time:leveled(timePlay),blitz:leveled(blitzPlay),quiz:leveled(quizPlay),snake:leveled(snakePlay,{direct:1}),slither:leveled(slPlay,{direct:1}),party:leveled(partyPlay,{direct:1}),block:leveled(blockPlay,{direct:1}),pac:leveled(pacPlay,{direct:1}),shesh:leveled(sheshPlay,{direct:1}),chess:leveled(chessPlay,{direct:1}),poker:leveled(pokerPlay,{direct:1})};
+/* ================= GAME: MATACH (מטח הנשיא) — bouncing paint balls, the storeroom cart fires tent pegs ================= */
+var MT_COL=[['#FD1D1D','#8a0d12'],['#F3E03B','#a08c10'],['#2f7bf0','#173f80'],['#36b24a','#1b5f27'],['#F1EFEB','#8f887e'],['#ff8a1e','#9a4a06']];
+var MT_R=[0,15,23,33,45];
+function mtBall(ctx,x,y,r,col,hp,flash){
+  ctx.save();ctx.translate(x,y);ctx.direction='ltr';
+  ctx.fillStyle='#000';ctx.beginPath();ctx.arc(2.5,3,r+3,0,7);ctx.fill();                 // hard comic shadow, like the site's offset boxes
+  ctx.fillStyle=flash?'#fff':col[0];ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();
+  if(!flash){ctx.fillStyle=col[1];ctx.beginPath();ctx.arc(0,0,r,.15*Math.PI,.85*Math.PI);ctx.arc(0,-r*.05,r*.92,.85*Math.PI,.15*Math.PI,true);ctx.fill();   // painted shade
+    ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillRect(-r*.5,-r*.62,r*.28,r*.2)}                                                                           // square highlight, no glow
+  ctx.lineWidth=3;ctx.strokeStyle='#000';ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.stroke();
+  if(hp!=null){const s=String(hp);ctx.font=`700 ${Math.round(r*(s.length>2?.82:1.05))}px Karantina,"Arial Narrow",Impact,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.lineWidth=4;ctx.strokeStyle='#000';ctx.strokeText(s,0,r*.08);ctx.fillStyle='#fff';ctx.fillText(s,0,r*.08)}
+  ctx.restore();
+}
+function mtCart(ctx,x,y,s,t,shield){       // the storeroom's red-black cart with a pipe cannon; (x,y) = bottom centre
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+  if(shield){ctx.strokeStyle='#F3E03B';ctx.lineWidth=3;ctx.setLineDash([6,5]);ctx.beginPath();ctx.arc(0,-22,40,Math.PI,0);ctx.stroke();ctx.setLineDash([])}
+  ctx.fillStyle='#000';ctx.fillRect(-27,-26,58,20);
+  ctx.fillStyle='#FD1D1D';ctx.fillRect(-30,-30,58,20);
+  ctx.fillStyle='#000';for(let i=0;i<4;i++)ctx.fillRect(-26+i*14,-30,6,20);                 // black planks, the tribe stripes
+  ctx.fillStyle='#5c5f63';ctx.fillRect(-6,-52,12,24);ctx.fillStyle='#000';ctx.fillRect(-8,-56,16,6);   // pipe cannon
+  ctx.fillStyle='#F3E03B';ctx.fillRect(-3,-50,6,4);
+  for(const wx of [-18,16]){ctx.save();ctx.translate(wx,-6);ctx.rotate(t*6);ctx.fillStyle='#111';ctx.beginPath();ctx.arc(0,0,8,0,7);ctx.fill();ctx.fillStyle='#bbb';ctx.fillRect(-1.5,-7,3,14);ctx.restore()}
+  ctx.restore();
+}
+function drawMtArt(cv){
+  const w=cv.clientWidth||320,h=cv.clientHeight||120,ctx=hiDPI(cv,w,h);
+  ctx.fillStyle='#120f10';ctx.fillRect(0,0,w,h);
+  ctx.fillStyle='#1c1718';for(let i=0;i<w;i+=26)ctx.fillRect(i,h-16,22,16);
+  mtBall(ctx,w*.3,h*.38,Math.min(30,h*.25),MT_COL[0],24);mtBall(ctx,w*.62,h*.3,Math.min(20,h*.17),MT_COL[1],9);mtBall(ctx,w*.8,h*.58,Math.min(13,h*.11),MT_COL[2],3);
+  ctx.fillStyle='#F3E03B';for(let i=0;i<4;i++)ctx.fillRect(w*.5-1.5,h*.72-i*h*.13,3,8);
+  mtCart(ctx,w*.5,h-14,Math.min(1,h/110),0,false);
+}
+
+function mtachPlay(stage,lvl,ctl){
+  const LV={easy:'קל',mid:'רגיל',hard:'קשה'};
+  const K={easy:{hp:.6,g:780,lives:3,sp:.85},mid:{hp:1,g:900,lives:2,sp:1},hard:{hp:1.3,g:960,lives:2,sp:1.1}}[lvl];
+  let raf=0,offs=[],overT=0;
+  const on=(el,ev,fn,opt)=>{el.addEventListener(ev,fn,opt);offs.push(()=>el.removeEventListener(ev,fn,opt))};
+  const teardown=()=>{cancelAnimationFrame(raf);raf=0;clearTimeout(overT);offs.forEach(f=>f());offs=[]};
+  const fmt=n=>n.toLocaleString('he-IL');
+
+  function showStart(){
+    teardown();
+    const bests=['easy','mid','hard'].map(k=>{const b=best('mtach:'+k);return `<span><i>${LV[k]}</i>${b==null?'—':fmt(b)}</span>`}).join('');
+    stage.innerHTML=`<div class="ps ps-start panel">
+      <canvas class="ps-preview" aria-hidden="true"></canvas>
+      <h4 class="ps-title">מטח הנשיא</h4>
+      <p class="ps-lead">כדורי צבע ענקיים מהמחסן קופצים על השבט. העגלה של המחסן יורה יתדות, וכל פגיעה מורידה מהמספר. כדור שמגיע לאפס מתפצל לשניים קטנים, עד שלא נשאר כלום. אספו קשרים וקנו שדרוגים בין הגלים. רק שלא ייפול עליכם כדור.</p>
+      <div class="ps-how"><span><b>במחשב</b>מחזיקים את העכבר וגוררים, או חצים / A D. היריות יוצאות לבד כשזזים</span><span><b>בטלפון</b>אצבע על המסך וגוררים ימינה ושמאלה</span></div>
+      <div class="seg ps-lv" role="group" aria-label="רמת קושי">${['easy','mid','hard'].map(k=>`<button data-l="${k}" aria-pressed="${k===lvl}">${LV[k]}</button>`).join('')}</div>
+      <p class="ps-lvd">${esc(ctl.g.lv[lvl])}</p>
+      <button class="bigbtn ps-go">התחל משחק</button>
+      <p class="ps-bests" aria-label="השיאים האישיים שלכם בדפדפן הזה">השיאים שלכם: ${bests}</p>
+    </div>`;
+    stage.querySelectorAll('.ps-lv button').forEach(b=>b.onclick=()=>{if(b.dataset.l===lvl)return;sound('tick');store.set('lvl:mtach',b.dataset.l);ctl.go(b.dataset.l)});
+    const go=stage.querySelector('.ps-go');go.onclick=()=>{sound('tick');startGame()};go.focus({preventScroll:true});
+    const pv=stage.querySelector('.ps-preview');const draw=()=>{if(pv.isConnected)drawMtArt(pv)};draw();on(window,'resize',draw);
+  }
+
+  function startGame(){
+    teardown();
+    const coarse=!!(window.matchMedia&&matchMedia('(pointer: coarse)').matches);
+    stage.innerHTML=`<div class="ps mt-game">
+      <div class="ps-hud">
+        <span class="ps-stat">ניקוד<b id="mtScore">0</b></span>
+        <span class="ps-stat">גל<b id="mtWave">1</b></span>
+        <span class="ps-stat mt-knots">קשרים<b id="mtCoins">0</b></span>
+        <span class="lvtag lv-${lvl}">${LV[lvl]}</span>
+        <span class="ps-sp"></span>
+        <button class="ps-ib" id="mtSnd" aria-pressed="${soundOn}">צליל: ${soundOn?'פועל':'כבוי'}</button>
+        <button class="ps-ib" id="mtPause" aria-label="עצירה">עצור</button>
+      </div>
+      <div class="mt-board"><canvas tabindex="0" aria-label="מטח הנשיא. גוררים ימינה ושמאלה כדי להזיז את העגלה, היא יורה כשמחזיקים."></canvas><div class="ps-over" hidden></div></div>
+      <p class="ps-tip">${coarse?'אצבע על המסך וגוררים · משחררים = העגלה מפסיקה לירות':'מחזיקים עכבר וגוררים, או חצים / A D · רווח לעצירה · Esc ליציאה'}</p>
+    </div>`;
+    const W=420,H=640,FLOOR=H-46;
+    const cv=stage.querySelector('canvas'),ctx=hiDPI(cv,W,H),over=stage.querySelector('.ps-over');
+    const elScore=stage.querySelector('#mtScore'),elWave=stage.querySelector('#mtWave'),elCoins=stage.querySelector('#mtCoins');
+    const btnSnd=stage.querySelector('#mtSnd'),btnPause=stage.querySelector('#mtPause');
+    btnSnd.onclick=()=>{soundOn=!soundOn;store.set('sound',soundOn);renderSound();btnSnd.textContent='צליל: '+(soundOn?'פועל':'כבוי');btnSnd.setAttribute('aria-pressed',soundOn);sound('tick')};
+
+    // run state
+    let state='play',score=0,coins=0,wave=0,lives=K.lives,inv=1.5,t=0,fireT=0,last=0,shake=0,recBefore=ctl.getBest()||0,recToast=false;
+    const up={rate:0,dmg:0,guns:0};
+    const cart={x:W/2,tx:W/2,vx:0};
+    let warn=[],balls=[],shots=[],drops=[],fx=[],texts=[],queue=[],spawnT=0,firing=false,keys={},power={triple:0,slow:0,shield:0};
+    const stars=Array.from({length:40},()=>[Math.random()*W,Math.random()*FLOOR*.7,Math.random()]);
+    const fireEvery=()=>.085*Math.pow(.88,up.rate);
+    const dmg=()=>1+up.dmg;
+    const bounceV=s=>Math.sqrt(2*K.g*(FLOOR*(.3+.1*s)));
+    const COST=k=>Math.round(8*Math.pow(1.5,up[k])*(k==='guns'?2.4:1));
+
+    function newWave(){
+      wave++;elWave.textContent=wave;queue=[];
+      const n=wave===1?2:Math.min(2+Math.floor(wave/2),7),base=wave===1?6:(8+wave*5)*K.hp;   // wave 1 is a warm-up on every level
+      for(let i=0;i<n;i++){const size=wave<3?(i%2?3:4):(Math.random()<.55?4:3);
+        queue.push({size,hp:Math.max(2,Math.round(base*size/4*(.8+Math.random()*.45)))})}
+      spawnT=.6;banner(wave%5===0?`גל ${wave} · כדורי ענק!`:`גל ${wave}`);
+      if(wave%5===0)queue.forEach(q=>{q.size=4;q.hp=Math.round(q.hp*1.4)});
+    }
+    function spawn(q){
+      const left=q.left,r=MT_R[q.size];
+      balls.push({x:left?-r:W+r,y:FLOOR*(.1+Math.random()*.12),vx:(left?1:-1)*(55+Math.random()*35)*K.sp,vy:0,r,size:q.size,hp:q.hp,max:q.hp,col:MT_COL[(wave+balls.length)%MT_COL.length],flash:0,enter:true});
+    }
+    function banner(txt){texts.push({x:W/2,y:H*.36,t:txt,life:1.8,big:true})}
+
+    function hitBall(b,d){
+      b.hp-=d;b.flash=.06;score+=d;
+      if(b.hp>0)return;
+      score+=b.max*6;sound(b.size>2?'perfect':'good');shake=Math.max(shake,b.size*2.5);
+      for(let i=0;i<10+b.size*4;i++){const a=Math.random()*7,v=60+Math.random()*180;fx.push({x:b.x,y:b.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,life:.5+Math.random()*.4,c:b.col[0],s:3+Math.random()*4})}
+      const nc=b.size+(Math.random()<.3?1:0);for(let i=0;i<nc;i++)drops.push({x:b.x+(Math.random()-.5)*b.r,y:b.y,vx:(Math.random()-.5)*120,vy:-150-Math.random()*120,kind:'coin'});
+      if(b.size>=3&&Math.random()<.16)drops.push({x:b.x,y:b.y,vx:0,vy:-120,kind:['triple','slow','shield'][Math.floor(Math.random()*3)]});
+      if(b.size>1){const ch=Math.max(1,Math.ceil(b.max*.5)),s=b.size-1;
+        for(const dir of [-1,1])balls.push({x:b.x+dir*b.r*.4,y:b.y,vx:dir*(Math.abs(b.vx)*.8+40),vy:-bounceV(s)*.62,r:MT_R[s],size:s,hp:ch,max:ch,col:b.col,flash:0})}
+      b.dead=true;
+      if(recBefore>0&&score>recBefore&&!recToast){recToast=true;toast('שברתם את השיא האישי!');sound('win')}
+    }
+
+    function loseLife(){
+      if(power.shield>0){power.shield=0;inv=1.2;sound('drop');texts.push({x:cart.x,y:FLOOR-80,t:'המגן נשבר!',life:1});return}
+      lives--;inv=2;shake=14;sound('bad');try{navigator.vibrate&&navigator.vibrate([40,40,60])}catch(e){}
+      if(lives<=0)gameOver();else texts.push({x:cart.x,y:FLOOR-80,t:lives===1?'נשאר לב אחרון!':'אאוץ׳!',life:1.1});
+    }
+
+    function shop(){
+      state='shop';firing=false;
+      const item=(k,name,desc)=>{const c=COST(k),max=k==='guns'?up.guns>=2:up[k]>=12;return `<button class="mt-up" data-k="${k}" ${max||coins<c?'disabled':''}><b>${name}</b><span>${desc}</span><i>${max?'מקסימום':c+' קשרים'}</i></button>`};
+      over.innerHTML=`<div class="ps-card mt-shop" role="dialog" aria-label="המחסן בין הגלים"><div class="ps-k">גל ${wave} נוקה</div><h4>המחסן פתוח</h4>
+        <p>יש לכם <b class="mt-c">${coins}</b> קשרים. מה לוקחים לגל הבא?</p>
+        <div class="mt-ups">${item('rate','יותר יתדות','העגלה יורה מהר יותר · רמה '+up.rate)}${item('dmg','יתד מברזל','כל יתד מורידה '+(dmg()+1)+' במקום '+dmg())}${item('guns','עוד קנה','יורים '+(up.guns+2)+' יתדות בכל פעם')}</div>
+        <div class="row"><button class="bigbtn" data-a="next">לגל ${wave+1}</button></div></div>`;
+      over.hidden=false;requestAnimationFrame(()=>over.classList.add('in'));over.querySelector('[data-a=next]').focus({preventScroll:true});
+    }
+    on(over,'click',e=>{const u=e.target.closest('.mt-up');if(u&&!u.disabled){const k=u.dataset.k;coins-=COST(k);up[k]++;elCoins.textContent=coins;sound('good');shop();return}
+      const b=e.target.closest('[data-a]');if(!b)return;sound('tick');const a=b.dataset.a;
+      if(a==='next'){over.classList.remove('in');over.hidden=true;state='play';newWave();cv.focus({preventScroll:true})}
+      else if(a==='resume'){over.classList.remove('in');over.hidden=true;state='play';last=0}
+      else if(a==='again')startGame();else if(a==='menu')showStart();else if(a==='close')closeGame()});
+
+    function pause(){if(state!=='play')return;state='pause';firing=false;
+      over.innerHTML=`<div class="ps-card"><h4>עצירה</h4><p>הכדורים מחכים באוויר.</p><div class="row"><button class="bigbtn" data-a="resume">להמשיך</button><button class="bigbtn ghost" data-a="menu">מסך הפתיחה</button></div></div>`;
+      over.hidden=false;requestAnimationFrame(()=>over.classList.add('in'))}
+    btnPause.onclick=()=>{sound('tick');pause()};
+
+    function gameOver(){
+      state='over';firing=false;
+      const isRec=ctl.best(score)&&score>0;ctl.xp(Math.round(score/40)+wave*3);
+      try{window.gtag&&gtag('event','game_finish',{game:'mtach',level:lvl,score,wave})}catch(e){}
+      const rec=ctl.getBest()||0;
+      overT=setTimeout(()=>{
+        over.innerHTML=`<div class="ps-card" role="dialog" aria-label="המשחק נגמר"><div class="ps-k">כדור נחת על העגלה</div><h4>המשחק נגמר!</h4>
+          <div class="ps-num">${fmt(score)}</div>
+          <p>${isRec?'<b class="ps-rec">שיא אישי חדש!</b>':''}הגעתם לגל ${wave}. השיא שלכם ברמה ${LV[lvl]}: ${fmt(rec)}.</p>
+          <div class="row"><button class="bigbtn" data-a="again">שחק שוב</button><button class="bigbtn ghost" data-a="menu">מסך הפתיחה</button><button class="bigbtn ghost" data-a="close">חזרה למשחקים</button></div></div>`;
+        over.hidden=false;requestAnimationFrame(()=>over.classList.add('in'));over.querySelector('[data-a=again]').focus({preventScroll:true});
+      },900);
+    }
+
+    // input
+    const toX=e=>{const r=cv.getBoundingClientRect();return (e.clientX-r.left)*W/r.width};
+    let ptr=null;
+    on(cv,'pointerdown',e=>{if(state!=='play')return;ptr=e.pointerId;try{cv.setPointerCapture(e.pointerId)}catch(_){}cart.tx=toX(e);firing=true;e.preventDefault()});
+    on(cv,'pointermove',e=>{if(ptr===e.pointerId||(e.pointerType==='mouse'&&e.buttons&1))cart.tx=toX(e)});
+    const upP=e=>{if(ptr===e.pointerId){ptr=null;firing=false}};on(cv,'pointerup',upP);on(cv,'pointercancel',upP);
+    on(window,'keydown',e=>{const k=e.key;if(['ArrowLeft','ArrowRight','a','d','A','D','ש','ג'].includes(k)){keys[k.toLowerCase()]=true;e.preventDefault()}
+      if(k===' '){e.preventDefault();if(state==='play')pause();else if(state==='pause'){over.classList.remove('in');over.hidden=true;state='play';last=0}}});
+    on(window,'keyup',e=>{keys[e.key.toLowerCase()]=false});
+    on(document,'visibilitychange',()=>{if(document.hidden)pause()});
+
+    function step(dt){
+      t+=dt;const slow=power.slow>0?.45:1;
+      for(const k in power)power[k]=Math.max(0,power[k]-dt);
+      inv=Math.max(0,inv-dt);shake=Math.max(0,shake-dt*40);
+      // cart
+      const kl=keys.arrowleft||keys.a||keys['ש'],kr=keys.arrowright||keys.d||keys['ג'];
+      if(kl||kr){cart.tx=cart.x+(kr?1:-1)*60}
+      const nx=Math.max(30,Math.min(W-30,cart.x+(cart.tx-cart.x)*Math.min(1,dt*16)));cart.vx=(nx-cart.x)/dt;cart.x=nx;
+      const shooting=firing||kl||kr;
+      if(shooting){fireT-=dt;if(fireT<=0){fireT=fireEvery();const g=up.guns+1+(power.triple>0?2:0),sp=9;
+        for(let i=0;i<g;i++)shots.push({x:cart.x+(i-(g-1)/2)*sp,y:FLOOR-56,vx:(i-(g-1)/2)*(power.triple>0?40:0)});
+        if(Math.random()<.35)sound('tick')}}
+      // spawn
+      if(queue.length){spawnT-=dt;if(spawnT<=0){const q=queue.shift();q.left=Math.random()<.5;q.w=.9;warn.push(q);spawnT=2.2/K.sp}}
+      for(const q of warn){q.w-=dt;if(q.w<=0){spawn(q);q.done=1}}warn=warn.filter(q=>!q.done);   // a red arrow flashes at the edge before each ball rolls in
+      // shots
+      for(const s of shots){s.y-=760*dt;s.x+=s.vx*dt;
+        for(const b of balls){if(b.dead)continue;if(Math.abs(s.x-b.x)<b.r+3&&Math.abs(s.y-b.y)<b.r+6&&Math.hypot(s.x-b.x,s.y-b.y)<b.r+5){hitBall(b,dmg());s.dead=true;break}}}
+      shots=shots.filter(s=>!s.dead&&s.y>-20);
+      // balls
+      for(const b of balls){if(b.dead)continue;b.flash=Math.max(0,b.flash-dt);
+        if(!b.enter)b.vy+=K.g*dt*slow*slow;b.x+=b.vx*dt*slow;b.y+=b.vy*dt*slow;
+        if(b.enter){if(b.x>b.r&&b.x<W-b.r)b.enter=false}
+        else{if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)}if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx)}}
+        if(b.y>FLOOR-b.r){b.y=FLOOR-b.r;b.vy=-bounceV(b.size);if(b.size>=3){shake=Math.max(shake,b.size);fx.push({x:b.x,y:FLOOR,ring:1,life:.35,r:b.r})}}
+        if(b.y<b.r&&b.vy<0){b.y=b.r;b.vy=Math.abs(b.vy)*.3}
+        // cart hit: circle vs cart box
+        if(inv<=0&&state==='play'){const cx=Math.max(cart.x-28,Math.min(cart.x+28,b.x)),cy=Math.max(FLOOR-50,Math.min(FLOOR,b.y));if(Math.hypot(b.x-cx,b.y-cy)<b.r-2)loseLife()}}
+      balls=balls.filter(b=>!b.dead);
+      // drops
+      for(const d of drops){d.vy+=700*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;if(d.y>FLOOR-8){d.y=FLOOR-8;d.vy*=-.35;d.vx*=.8}
+        d.age=(d.age||0)+dt;const near=Math.abs(d.x-cart.x)<34&&d.y>FLOOR-60;
+        if(near||d.age>(d.kind==='coin'?6:7)||(!balls.length&&!queue.length&&d.age>.4)){
+          if(near||d.kind==='coin'){if(d.kind==='coin'){coins++;score+=5}else{power[d.kind]=d.kind==='shield'?999:7;sound('win');texts.push({x:cart.x,y:FLOOR-90,t:{triple:'מטח משולש!',slow:'הכדורים מאטים!',shield:'מגן!'}[d.kind],life:1.2})}}
+          d.dead=true}}
+      drops=drops.filter(d=>!d.dead);
+      for(const p of fx){p.life-=dt;if(!p.ring){p.vy+=500*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}}fx=fx.filter(p=>p.life>0);
+      for(const x of texts){x.life-=dt;x.y-=(x.big?8:30)*dt}texts=texts.filter(x=>x.life>0);
+      if(!elScore.isConnected)return;elScore.textContent=fmt(score);elCoins.textContent=coins;
+      if(state==='play'&&!balls.length&&!queue.length&&!warn.length&&!drops.length){score+=wave*50;sound('win');shop()}
+    }
+
+    function draw(){
+      ctx.save();if(shake>0)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+      ctx.fillStyle='#120f10';ctx.fillRect(-20,-20,W+40,H+40);
+      for(const [x,y,b] of stars){ctx.fillStyle=`rgba(241,239,235,${.25+.5*b})`;ctx.fillRect(x,y,2,2)}
+      // tribe skyline: red plank buildings, the striped canopy, the fence
+      ctx.fillStyle='#2a0d10';ctx.fillRect(0,FLOOR-150,120,150);ctx.fillRect(300,FLOOR-120,W-300,120);
+      ctx.fillStyle='#3a1216';for(let y=FLOOR-146;y<FLOOR;y+=10){ctx.fillRect(0,y,120,2);if(y>FLOOR-118)ctx.fillRect(300,y,W-300,2)}
+      for(let i=0;i<8;i++){ctx.fillStyle=i%2?'#1a1213':'#3a1216';ctx.fillRect(130+i*21,FLOOR-104,21,14)}
+      ctx.fillStyle='#1c1718';ctx.fillRect(126,FLOOR-90,4,90);ctx.fillRect(296,FLOOR-90,4,90);
+      ctx.fillStyle='#4a1a1d';for(let x=0;x<W;x+=9)ctx.fillRect(x,FLOOR-34,2,34);ctx.fillRect(0,FLOOR-34,W,3);
+      ctx.font='700 46px Karantina,"Arial Narrow",Impact,sans-serif';ctx.textAlign='center';ctx.fillStyle='rgba(253,29,29,.13)';ctx.fillText('שבט הנשיא',W/2,FLOOR-170);
+      // ground: paving + tribe stripe
+      ctx.fillStyle='#1c1718';ctx.fillRect(0,FLOOR,W,H-FLOOR);ctx.fillStyle='#262021';for(let x=0;x<W;x+=28)ctx.fillRect(x+1,FLOOR+10,26,12);
+      ctx.fillStyle='#FD1D1D';ctx.fillRect(0,FLOOR,W,4);
+      for(const p of fx){if(p.ring){ctx.strokeStyle=`rgba(241,239,235,${p.life*2})`;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(p.x,FLOOR,p.r*(1.6-p.life),6,0,0,7);ctx.stroke()}else{ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s)}}
+      for(const s of shots){ctx.fillStyle='#000';ctx.fillRect(s.x-2.5,s.y-1,5,15);ctx.fillStyle='#F3E03B';ctx.fillRect(s.x-1.5,s.y,3,11);ctx.fillStyle='#fff';ctx.fillRect(s.x-1.5,s.y,3,3)}
+      for(const d of drops){if(d.kind==='coin'){ctx.fillStyle='#000';ctx.fillRect(d.x-6,d.y-6,13,13);ctx.fillStyle='#F3E03B';ctx.fillRect(d.x-5,d.y-7,11,11);ctx.fillStyle='#000';ctx.beginPath();ctx.moveTo(d.x,d.y-5);ctx.lineTo(d.x+4,d.y+2);ctx.lineTo(d.x-4,d.y+2);ctx.fill()}
+        else{const c={triple:'#FD1D1D',slow:'#2f7bf0',shield:'#F3E03B'}[d.kind];ctx.fillStyle='#000';ctx.fillRect(d.x-11,d.y-9,24,24);ctx.fillStyle=c;ctx.fillRect(d.x-12,d.y-12,24,24);
+          ctx.fillStyle=d.kind==='shield'?'#000':'#fff';ctx.font='700 20px Karantina,Impact,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText({triple:'×3',slow:'אט',shield:'מ'}[d.kind],d.x,d.y+1)}}
+      for(const q of warn)if(Math.floor(q.w*8)%2===0){const ax=q.left?14:W-14,ay=FLOOR*.16,d=q.left?1:-1;ctx.fillStyle='#000';ctx.beginPath();ctx.moveTo(ax+d*2,ay-14);ctx.lineTo(ax+d*22,ay+2);ctx.lineTo(ax+d*2,ay+18);ctx.fill();ctx.fillStyle='#FD1D1D';ctx.beginPath();ctx.moveTo(ax,ay-16);ctx.lineTo(ax+d*20,ay);ctx.lineTo(ax,ay+16);ctx.fill()}
+      for(const b of balls)mtBall(ctx,b.x,b.y,b.r,b.col,Math.max(0,b.hp),b.flash>0);
+      if(!(inv>0&&Math.floor(t*12)%2))mtCart(ctx,cart.x,FLOOR,1,cart.x/40,power.shield>0);
+      // lives + powers
+      for(let i=0;i<K.lives;i++){ctx.fillStyle=i<lives?'#FD1D1D':'#3a3334';ctx.fillRect(12+i*22,12,16,16);ctx.fillStyle='#000';ctx.fillRect(12+i*22,26,16,3)}
+      let px=W-14;for(const [k,c,n] of [['triple','#FD1D1D','×3'],['slow','#2f7bf0','אט']])if(power[k]>0){ctx.fillStyle=c;ctx.fillRect(px-46,12,46,16);ctx.fillStyle='#fff';ctx.font='700 15px Karantina,Impact,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n+' '+Math.ceil(power[k]),px-23,21);px-=52}
+      for(const x of texts){ctx.globalAlpha=Math.min(1,x.life*2);ctx.font=`700 ${x.big?54:28}px Karantina,"Arial Narrow",Impact,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=6;ctx.strokeStyle='#000';ctx.strokeText(x.t,x.x,x.y);ctx.fillStyle=x.big?'#F3E03B':'#fff';ctx.fillText(x.t,x.x,x.y);ctx.globalAlpha=1}
+      if(state==='play'&&!firing&&!(keys.arrowleft||keys.arrowright||keys.a||keys.d)&&t<4){ctx.fillStyle='rgba(241,239,235,.8)';ctx.font='700 26px Karantina,Impact,sans-serif';ctx.textAlign='center';ctx.fillText(coarse?'שימו אצבע וגררו':'החזיקו את העכבר וגררו',W/2,FLOOR-130)}
+      ctx.restore();
+    }
+    function frame(now){
+      raf=requestAnimationFrame(frame);
+      const dt=last?Math.min(.033,(now-last)/1000):0;last=now;
+      if(state==='play'||state==='over')step(state==='over'?dt*.3:dt);
+      draw();
+    }
+    window.__mtS=()=>({balls:balls.map(b=>[b.x,b.y,b.r,b.vy,b.vx]),cx:cart.x,state,wave,lives,score});   // read-only peek for automated play tests
+    newWave();cv.focus({preventScroll:true});raf=requestAnimationFrame(frame);
+  }
+  showStart();
+  return teardown;
+}
+
+document.querySelectorAll('#cabinets canvas.mt-art').forEach(c=>drawMtArt(c));
+const RUN={tower:leveled(towerPlay),year:leveled(yearPlay),dle:leveled(dlePlay),fdle:leveled(fdlePlay),jingle:leveled(jinglePlay),wings:leveled(wingsPlay),hl:leveled(hlPlay),time:leveled(timePlay),blitz:leveled(blitzPlay),quiz:leveled(quizPlay),snake:leveled(snakePlay,{direct:1}),slither:leveled(slPlay,{direct:1}),party:leveled(partyPlay,{direct:1}),block:leveled(blockPlay,{direct:1}),pac:leveled(pacPlay,{direct:1}),shesh:leveled(sheshPlay,{direct:1}),chess:leveled(chessPlay,{direct:1}),poker:leveled(pokerPlay,{direct:1}),mtach:leveled(mtachPlay,{direct:1})};
 
 /* ================= CONTENT ================= */
 (function layersGrid(){
