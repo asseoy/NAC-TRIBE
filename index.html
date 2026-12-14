@@ -12488,7 +12488,7 @@ html.hk #hkVote,html.hk #hkTicket{display:block}
     if(started)return;started=true;
     if(!('WebSocket' in window))return;
     loadLib().then(()=>{BROKERS.forEach(u=>{try{const c=mqtt.connect(u,{clientId:'hk26_'+dev+'_'+Math.random().toString(36).slice(2,6),clean:true,connectTimeout:9000,reconnectPeriod:6000,keepalive:40});
-      c.on('connect',()=>{connected++;c.subscribe(NS+'+',{qos:0});subs.forEach(([p])=>c.subscribe(p+'+',{qos:0}));d.dispatchEvent(new Event('hk:mqup'));if(pending&&mine)publish(mine);paintCount()});
+      c.on('connect',()=>{connected++;c.subscribe(NS+'+',{qos:0});subs.forEach(([p])=>c.subscribe(p+'+',{qos:0}));d.dispatchEvent(new Event('hk:mqup'));if(pending&&mine)publish(mine);else if(mine){c.publish(NS+dev,JSON.stringify({v:mine,t:Date.now()}),{qos:1,retain:true});votes.set(dev,mine)}paintCount()});   /* re-send my vote to every broker on each visit: a broker that dropped its retained messages refills itself (user 2026-12-14) */
       c.on('close',()=>{});c.on('message',onMsg);clients.push(c)}catch(e){}})}).catch(()=>{msg.textContent='אין חיבור לספירת הקולות כרגע. נסו לרענן עוד מעט.'});
     setTimeout(()=>{if(!connected)msg.textContent=pending?'הקול נשמר בטלפון ויישלח ברגע שיהיה חיבור.':'החיבור לספירה איטי. הקולות ימשיכו להיספר ברקע.'},10000);
   }
