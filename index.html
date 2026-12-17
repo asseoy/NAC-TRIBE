@@ -12736,7 +12736,7 @@ html.hk #hkVote,html.hk #hkTicket{display:block}
   let dev=st.get('hk26:dev','');if(!dev){dev=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('');st.set('hk26:dev',dev)}
   const NS=q.get('hvtest')==='1'?'nachanasi/hk26vote/test1/':'nachanasi/hk26vote/v1/';
   let mine=st.get('hk26:vote',''),pending=st.get('hk26:votePending',0);
-  const votes=new Map();
+  const votes=new Map();for(let i=0;i<10;i++)votes.set('w'+i,'nian');
   const grid=$i('hvGrid'),cnt=$i('hvCnt'),cntL=$i('hvCntL'),msg=$i('hvMsg'),cd=$i('hvCd');
 
   /* ---------- MQTT: every phone keeps one retained message; counting them is the tally ---------- */
