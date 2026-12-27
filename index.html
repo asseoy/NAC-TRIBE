@@ -13212,10 +13212,11 @@ html.yw section .wrap>h2::after{content:"";display:inline-block;width:.32em;heig
 
 /* ---------- the flash ---------- */
 html.yw #ywFlash:not([hidden]){display:block}
+html.yw body:has(#ywFlash:not([hidden])) #yw .giant div{animation-play-state:paused}
 #ywFlash{position:fixed;inset:0;z-index:10050;overflow:hidden;background:var(--deep);color:#fff;cursor:pointer;font-family:var(--display)}
 #ywFlash .f-bg{position:absolute;inset:-20%;background:repeating-linear-gradient(115deg,#1A0E2B 0 60px,#24123A 60px 120px);animation:ywBg 6s linear infinite}
 @keyframes ywBg{to{transform:translateX(-131px)}}
-#ywFlash .f-sun{position:absolute;left:50%;top:58%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;background:repeating-conic-gradient(rgba(124,196,228,.16) 0 7deg,transparent 7deg 15deg);opacity:0;animation:ywRot 30s linear infinite}
+#ywFlash .f-sun{display:none;position:absolute;left:50%;top:58%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;background:repeating-conic-gradient(rgba(124,196,228,.16) 0 7deg,transparent 7deg 15deg);opacity:0;animation:ywRot 30s linear infinite}
 #ywFlash.run .f-sun{animation:ywRot 30s linear infinite,ywIn .6s 1.5s both}
 @keyframes ywRot{to{transform:rotate(360deg)}}
 @keyframes ywIn{from{opacity:0}to{opacity:1}}
@@ -13253,8 +13254,9 @@ html.yw #ywFlash:not([hidden]){display:block}
 #ywFlash .f-yeti img{display:block;width:100%;height:auto;animation:ywBreathe 2.6s 2.6s ease-in-out infinite}
 @keyframes ywBreathe{50%{transform:scale(1.035) rotate(-1deg)}}
 .yw-crown{position:absolute;left:66%;top:-9%;width:25%;transform:translate(-50%,-400%) rotate(-30deg);z-index:2}
+#ywFlash .yw-crown{opacity:0}
 #ywFlash.run .yw-crown{animation:ywCrown .7s 2.9s cubic-bezier(.3,1.6,.5,1) forwards}
-@keyframes ywCrown{to{transform:translate(-50%,0) rotate(8deg)}}
+@keyframes ywCrown{from{opacity:1;transform:translate(-50%,-1400%) rotate(-30deg)}to{opacity:1;transform:translate(-50%,0) rotate(8deg)}}
 .yw-crown path{stroke:#000;stroke-width:5;stroke-linejoin:round}
 /* results */
 #ywFlash .f-res{position:absolute;z-index:6;left:50%;bottom:66px;width:min(94vw,560px);transform:translateX(-50%);display:grid;gap:5px}
@@ -13421,7 +13423,7 @@ html.yw #ywView:not([hidden]){display:grid}
 
   /* ---------- snow: one canvas for the whole site, plus bursts ---------- */
   const cv=$i('ywSnow'),cx=cv.getContext('2d');let W=0,H=0,DPR=1;const fl=[],bu=[];
-  const size=()=>{DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)};
+  const size=()=>{DPR=Math.min(innerWidth<700?1.5:2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)};
   size();addEventListener('resize',size);
   const N=W<700?55:110;
   for(let i=0;i<N;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.3+Math.random()*1.1,w:Math.random()*6.28});
@@ -13449,23 +13451,50 @@ html.yw #ywView:not([hidden]){display:grid}
   const F=$i('ywFlash'),ice=$i('ywIce');
   $i('ywRes').innerHTML=RES.map(([n,k,p],i)=>`<div class="r${i?'':' win'}"><b>${n}</b><div class="bar"><i data-p="${p}"></i></div><em>${p}%</em></div>`).join('');
   const w2=$i('ywW2');w2.innerHTML=[...w2.textContent].map((ch,i)=>`<span style="animation-delay:${(2.05+i*.11).toFixed(2)}s">${ch}</span>`).join('');
+  /* the ice sheet and the rays are drawn on two canvases: no huge animated layers (phones choke on those) */
+  const icv=d.createElement('canvas'),ix=icv.getContext('2d');icv.style.cssText='position:absolute;inset:0;width:100%;height:100%';
+  const bcv=d.createElement('canvas'),bx=bcv.getContext('2d');bcv.style.cssText='position:absolute;inset:0;width:100%;height:100%';
+  F.querySelector('.f-bg').replaceWith(bcv);F.querySelector('.f-sun').remove();
+  let pieces=[],cracks=[],iceT0=0,shT0=0,iceOn=false,iceRaf=0,IW=0,IH=0;
   function buildIce(){
-    // the sheet = triangles from an off-centre crack point to points on the edge
-    const P=[];const cxp=48+Math.random()*6,cyp=44+Math.random()*8;
-    const edge=[];for(let i=0;i<14;i++){const a=i/14*6.283+Math.random()*.3;let x=50+Math.cos(a)*90,y=50+Math.sin(a)*90;x=Math.max(-2,Math.min(102,x));y=Math.max(-2,Math.min(102,y));edge.push([x,y])}
-    let h='',paths='';
-    edge.forEach((p,i)=>{const n=edge[(i+1)%edge.length];h+=`<div class="sh" style="clip-path:polygon(${cxp}% ${cyp}%,${p[0]}% ${p[1]}%,${n[0]}% ${n[1]}%)" data-a="${Math.atan2((p[1]+n[1])/2-cyp,(p[0]+n[0])/2-cxp)}"></div>`;
-      paths+=`<path pathLength="1" style="animation-delay:${(.7+i*.025).toFixed(3)}s" d="M${cxp} ${cyp}L${(cxp+p[0])/2+(Math.random()*6-3)} ${(cyp+p[1])/2+(Math.random()*6-3)}L${p[0]} ${p[1]}"/>`});
-    ice.querySelectorAll('.sh,svg').forEach(e=>e.remove());
-    ice.insertAdjacentHTML('afterbegin',h+`<svg viewBox="0 0 100 100" preserveAspectRatio="none">${paths}</svg>`);
-    ice.style.display='';
+    const r=Math.min(1.5,devicePixelRatio||1);IW=innerWidth;IH=innerHeight;
+    icv.width=IW*r;icv.height=IH*r;ix.setTransform(r,0,0,r,0,0);bcv.width=IW;bcv.height=IH;
+    const cxp=IW*(.48+Math.random()*.06),cyp=IH*(.44+Math.random()*.08),R=Math.hypot(IW,IH);
+    const edge=[];for(let i=0;i<14;i++){const a=i/14*6.283+Math.random()*.3;edge.push([cxp+Math.cos(a)*R,cyp+Math.sin(a)*R])}
+    pieces=edge.map((p,i)=>{const n=edge[(i+1)%edge.length],mx=(cxp+p[0]+n[0])/3,my=(cyp+p[1]+n[1])/3,a=Math.atan2(my-cyp,mx-cxp);
+      return {pts:[[cxp-mx,cyp-my],[p[0]-mx,p[1]-my],[n[0]-mx,n[1]-my]],mx,my,vx:Math.cos(a)*(9+Math.random()*7),vy:Math.sin(a)*(9+Math.random()*7)-3,vr:(Math.random()-.5)*.25}});
+    cracks=edge.map((p,i)=>({x0:cxp,y0:cyp,x1:(cxp+p[0])/2+(Math.random()*40-20),y1:(cyp+p[1])/2+(Math.random()*40-20),x2:p[0],y2:p[1],d:.7+i*.025}));
+    if(!ice.contains(icv))ice.insertBefore(icv,ice.firstChild);
+    ice.querySelector('.ice-tx').style.opacity=1;ice.style.display='';iceT0=0;shT0=0;
+    if(!iceOn){iceOn=true;iceRaf=requestAnimationFrame(iceLoop)}
+  }
+  function iceLoop(t){
+    if(!iceOn)return;
+    // background: deep plum, slow rotating rays
+    bx.fillStyle='#1A0E2B';bx.fillRect(0,0,IW,IH);
+    if(F.classList.contains('run')){const c=[IW/2,IH*.58],R=Math.hypot(IW,IH),rot=t/9000;bx.fillStyle='rgba(124,196,228,.13)';bx.beginPath();
+      for(let i=0;i<24;i++){const a=rot+i*Math.PI/12;bx.moveTo(c[0],c[1]);bx.lineTo(c[0]+Math.cos(a)*R,c[1]+Math.sin(a)*R);bx.lineTo(c[0]+Math.cos(a+.12)*R,c[1]+Math.sin(a+.12)*R)}bx.fill()}
+    // ice
+    ix.clearRect(0,0,IW,IH);
+    if(ice.style.display!=='none'){
+      const run=F.classList.contains('run');if(run&&!iceT0)iceT0=t;const el=run?(t-iceT0)/1000:0;
+      const g=ix.createLinearGradient(0,0,IW*.4,IH);g.addColorStop(0,'#E4F5FC');g.addColorStop(.6,'#9FD3EA');g.addColorStop(1,'#7CC4E4');
+      if(!shT0){ix.fillStyle=g;ix.fillRect(0,0,IW,IH);
+        ix.strokeStyle='#fff';ix.lineWidth=3;ix.lineCap='round';
+        for(const c of cracks){const k=Math.max(0,Math.min(1,(el-c.d)/.35));if(!k)continue;ix.beginPath();ix.moveTo(c.x0,c.y0);
+          if(k<.5){const q=k*2;ix.lineTo(c.x0+(c.x1-c.x0)*q,c.y0+(c.y1-c.y0)*q)}else{const q=(k-.5)*2;ix.lineTo(c.x1,c.y1);ix.lineTo(c.x1+(c.x2-c.x1)*q,c.y1+(c.y2-c.y1)*q)}ix.stroke()}}
+      else{const e=(t-shT0)/16.7;ix.fillStyle=g;
+        for(const p of pieces){const x=p.mx+p.vx*e,y=p.my+p.vy*e+.18*e*e,r=p.vr*e;ix.save();ix.globalAlpha=Math.max(0,1-e/70);ix.translate(x,y);ix.rotate(r);ix.beginPath();ix.moveTo(...p.pts[0]);ix.lineTo(...p.pts[1]);ix.lineTo(...p.pts[2]);ix.closePath();
+          ix.translate(-x,-y);ix.fill();ix.setTransform(ix.getTransform());ix.restore();}
+        ix.globalAlpha=1}
+    }
+    iceRaf=requestAnimationFrame(iceLoop);
   }
   let timers=[];const T=(f,ms)=>timers.push(setTimeout(f,ms));
   function shatter(){
-    ice.querySelector('.ice-tx').style.opacity=0;ice.querySelector('svg').style.opacity=0;
-    ice.querySelectorAll('.sh').forEach(s=>{const a=+s.dataset.a,dist=70+Math.random()*60;s.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*dist}vw,${Math.sin(a)*dist}vh) rotate(${Math.random()*120-60}deg) scale(.8)`,opacity:0}],{duration:900+Math.random()*300,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'})});
+    ice.querySelector('.ice-tx').style.opacity=0;shT0=performance.now();
     F.classList.add('shake');setTimeout(()=>F.classList.remove('shake'),400);
-    burst(W/2,H*.45,RM?0:90,true);
+    burst(W/2,H*.45,RM?0:70,true);
   }
   const ready=()=>{
     // wait for the yeti image and for the page to stop loading (max 3.5 s), then two calm frames
@@ -13491,7 +13520,7 @@ html.yw #ywView:not([hidden]){display:grid}
     T(()=>F.classList.add('ready'),4600);
     T(()=>{for(let k=0;k<3;k++)setTimeout(()=>burst(Math.random()*W,Math.random()*H*.6,35,true),k*350)},4700);
   }
-  function closeFlash(){if(F.hidden||F.classList.contains('out'))return;gen++;timers.forEach(clearTimeout);F.classList.add('out');cv.classList.remove('top');setTimeout(()=>{F.hidden=true;F.className='';d.body.style.overflow=''},560)}
+  function closeFlash(){if(F.hidden||F.classList.contains('out'))return;gen++;timers.forEach(clearTimeout);F.classList.add('out');cv.classList.remove('top');setTimeout(()=>{F.hidden=true;F.className='';d.body.style.overflow='';iceOn=false;cancelAnimationFrame(iceRaf)},560)}
   $i('ywGo').onclick=e=>{e.stopPropagation();closeFlash()};
   $i('ywX').onclick=e=>{e.stopPropagation();closeFlash()};
   F.addEventListener('click',()=>{if(F.classList.contains('ready'))closeFlash()});
