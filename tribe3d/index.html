@@ -525,6 +525,7 @@ if (document.getElementById('glb').textContent.trim().startsWith('url:')) ;
 const touch = matchMedia('(pointer:coarse)').matches;
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: false, stencil: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1)); renderer.setSize(innerWidth, innerHeight);
+if (touch) renderer.capabilities.maxTextureSize = Math.min(renderer.capabilities.maxTextureSize, 1024);   // 2026-12-27: phones (iPhone Safari) closed the page: ~556 MB of textures; three.js shrinks every bigger image to 1024 on upload
 window.__renderer = renderer;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
 // 2026-12-20 perf: nothing that casts into the sun's shadow map moves (cars and people have their own soft shadows), so the map is drawn only when something changes
