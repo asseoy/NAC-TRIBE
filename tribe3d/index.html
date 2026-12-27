@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>שבט הנשיא בתלת־ממד</title><script async src="https://www.googletagmanager.com/gtag/js?id=G-BSQH981GP3"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-BSQH981GP3');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BSQH981GP3"></script>
+<script>if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-BSQH981GP3');}</script>
+<title>שבט הנשיא בתלת־ממד</title><meta name="claude:search" content="Interactive 3D model of the Shevet HaNasi scout tribe grounds and the streets around it. Visitors orbit the camera, walk on foot between scouts and parents, and see murals, sports courts, real trees and moving traffic. Switches between day, sunset and night, with ambient sound and a guided tour. Also: tribe tour, 3D campus map, virtual visit.">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#cfe3f2;font-family:Rubik,Arial,sans-serif}
 #ui{position:fixed;top:12px;right:12px;display:flex;flex-direction:column;gap:8px;z-index:5;max-width:280px}
@@ -11,7 +13,6 @@ button{font:inherit;font-size:15px;font-weight:700;border:0;border-radius:6px;pa
 button.sec{background:#1d1d20} button:active{transform:translateY(1px)}
 #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#222;background:#cfe3f2;z-index:9}
 #hint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(14,14,16,.8);color:#fff;padding:8px 14px;border-radius:6px;font-size:14px;z-index:5;display:none;white-space:nowrap}
-#flyPad{position:fixed;right:14px;bottom:70px;display:none;flex-direction:column;gap:10px;z-index:6}#flyPad button{width:64px;height:64px;border-radius:50%;border:0;background:rgba(200,16,30,.85);color:#fff;font-size:26px;font-weight:700}
 #cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.5);display:none;z-index:4}
 
 #notesBar{display:none!important;position:fixed;top:12px;left:12px;width:300px;max-height:calc(100% - 24px);display:flex;flex-direction:column;gap:8px;z-index:6}
@@ -40,6 +41,22 @@ body.murals .wm{display:block}
 #med input[type=number]{width:64px;font:inherit;padding:4px} #mPrev{max-width:100%;max-height:200px;display:none;margin-top:8px;border-radius:4px}
 #mFileBtn{background:#1d1d20} .mit img{width:54px;height:40px;object-fit:cover;border-radius:3px}
 canvas{touch-action:none}
+#bHK{background:#e8b62c;color:#1d0a08}
+#hkT{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:min(430px,calc(100vw - 36px));box-sizing:border-box;z-index:7;background:rgba(24,8,9,.90);color:#fbf1df;border-radius:10px;padding:14px 16px 12px;border-top:4px solid #e8b62c}
+#hkT[hidden],#hkT [hidden]{display:none!important}
+#hkT .hktop{display:flex;gap:14px;align-items:flex-start}#hkT .hktxt{flex:1;min-width:0}
+#hkT .hkk{font-size:13px;font-weight:700;color:#f2c64a}#hkT .hkt{margin:1px 0 6px;font-size:26px;line-height:1.15;font-weight:800;text-wrap:balance}#hkT .hkx{margin:0;font-size:15px;line-height:1.55;min-height:70px}
+#hkT .hkph{flex:none;width:112px;padding:0;background:none;border-radius:6px;overflow:hidden;font-size:12px;font-weight:700;color:#fbf1df;text-align:center}#hkT .hkph img{display:block;width:112px;height:84px;object-fit:cover;border-radius:6px;border:2px solid #fbf1df;box-sizing:border-box}#hkT .hkph span{display:block;padding:4px 0 0}
+#hkT .hkbar{display:flex;gap:4px;margin:12px 0 10px}#hkT .hkbar button{flex:1;height:18px;padding:7px 0;background:none;border-radius:0;box-sizing:border-box}#hkT .hkbar i{display:block;height:4px;border-radius:2px;background:#f2c64a;transform:scaleX(0);transform-origin:right}#hkT .hkbar button{background:linear-gradient(rgba(251,241,223,.26),rgba(251,241,223,.26)) center/100% 4px no-repeat}#hkT .hkbar .d i{transform:scaleX(1)}
+#hkT .hkb{display:flex;gap:7px;flex-wrap:wrap}#hkT .hkb button{font-size:14px;padding:9px 13px;background:rgba(251,241,223,.14);color:#fbf1df}#hkT .hkb .hknext{background:#e8b62c;color:#1d0a08;min-width:64px}#hkT .hkb button:disabled{opacity:.35}#hkT .hkb .hkend{margin-right:auto}
+#hkT button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#hkT .hkbig{position:fixed;inset:0;background:rgba(10,3,3,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:9;cursor:zoom-out;padding:16px;box-sizing:border-box}#hkT .hkbig img{max-width:min(1000px,94vw);max-height:80vh;width:100%;object-fit:contain}#hkT .hkbig p{margin:0;font-size:15px}
+@media (max-width:760px){#hkT{right:8px;left:8px;width:auto;bottom:calc(8px + env(safe-area-inset-bottom));padding:10px 12px}#hkT .hkt{font-size:20px;margin-bottom:3px}#hkT .hkx{font-size:14px;line-height:1.45;min-height:61px}#hkT .hkph,#hkT .hkph img{width:86px}#hkT .hkph img{height:64px}#hkT .hkbar{margin:6px 0 6px}#hkT .hkb button{padding:9px 10px;font-size:13px}}
+@media (max-height:500px) and (pointer:coarse){#hkT{left:auto;width:min(380px,56vw)}#hkT .hkx{min-height:0;font-size:13px}#hkT .hkph{display:none}}
+#tour{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,92vw);box-sizing:border-box;background:rgba(14,14,16,.86);color:#fff;border-radius:8px;border-right:5px solid #c8141e;padding:12px 14px;z-index:7;display:none}
+#tour .tt{display:flex;justify-content:space-between;align-items:baseline;gap:12px}#tour .tt b{font-size:19px}#tour .tt span{font-size:13px;opacity:.7;white-space:nowrap}#tour p{margin:6px 0 10px;font-size:15px;line-height:1.55;min-height:46px}
+#tour .tb{display:flex;gap:8px;flex-wrap:wrap}#tour button{font-size:14px;padding:8px 13px}#tour button:disabled{opacity:.35}#tEnd{margin-right:auto}
+body.touring #ui,body.touring #notesBar,body.touring .pin,body.touring .zl,body.touring .wm{display:none!important}
 #load .bar{width:220px;height:8px;background:rgba(0,0,0,.12);border-radius:4px;overflow:hidden;margin-top:14px}#load .bar i{display:block;height:100%;width:0;background:#c8141e;transition:width .2s}
 #load{flex-direction:column;text-align:center;padding:0 20px}#load small{font-size:14px;font-weight:400;margin-top:10px;opacity:.7}
 #back{color:#fff;font-size:13px;opacity:.85;display:inline-block;margin-top:6px}
@@ -56,16 +73,24 @@ body.moving #bExit{display:block}
   #hint{white-space:normal;width:max-content;max-width:88vw;text-align:center;bottom:calc(12px + env(safe-area-inset-bottom));font-size:13px}
   #notesBar{display:none!important}
 }
+/* simple menu: only walking in the חנוכיון (user, 2026-12-27) */
+#bHK,#bHKs,#bTour,#bTime,#bSnd,#bTop,#bHQ,#notesBar{display:none!important}
+#ui .card p{display:none} body.moving #ui{display:none}
 </style>
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://unpkg.com/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script>window.__dracoPath = new URL('./draco/', location.href).href;</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/","three/examples/jsm/":"https://unpkg.com/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://unpkg.com/three-mesh-bvh@0.8.3/build/index.module.js","n8ao":"https://unpkg.com/n8ao@1.9.4/dist/N8AO.js","postprocessing":"https://unpkg.com/postprocessing@6.36.4/build/index.js"}}</script>
 </head><body>
 <div id="load"><div id="loadT">טוען את השבט…</div><div class="bar"><i id="loadB"></i></div><small>בפעם הראשונה זה לוקח כמה שניות</small></div>
 <div id="ui">
   <div class="card"><h1>שבט הנשיא</h1><p>מודל תלת־ממד שנבנה מסרטון סיור. גוררים כדי לסובב, גלגלת או צביטה כדי להתקרב.</p><a id="back" href="../" style="display:none">→ חזרה לאתר השבט</a></div>
-  <button id="bWalk" style="display:none">🚶 ללכת בתוך השבט</button>
-  <button id="bFly">😈 לעוף עם חמיאל</button>
+  <button id="bHK">🎪 סיור חנוכיון 2026</button>
+  <button id="bWalk">🚶 ללכת בחנוכיון</button>
+  <button id="bHKs" class="sec" aria-pressed="true">מתקנים ואנשים: מוצגים</button>
+  <button id="bTour" class="sec">🧭 סיור מודרך בשבט</button>
+  <button id="bTime" class="sec">☀️ יום</button>
+  <button id="bSnd" class="sec">🔇 צלילים: כבויים</button>
   <button id="bTop" class="sec">🛩 מבט מלמעלה</button>
-  <button id="bHQ" class="sec">✨ איכות גבוהה: פועלת</button>
+  <button id="bHQ" class="sec">✨ איכות גבוהה: כבויה</button>
 </div>
 
 <div id="notesBar">
@@ -88,21 +113,402 @@ body.moving #bExit{display:block}
 <div class="row"><button id="mS">💾 שמור</button><button id="mC" class="sec">ביטול</button><button id="mD" class="sec" style="color:#ff8a8a">🗑 הסר את הציור</button></div></div>
 <div id="ed"><h3 id="edT">הערה</h3><div class="z" id="edZ"></div><textarea id="edX" placeholder="מה לתקן כאן? למשל: הבניין צריך להיות גבוה יותר, חסר כאן עץ..."></textarea>
 <div class="row"><button id="edS">💾 שמור</button><button id="edC" class="sec">ביטול</button><button id="edD" class="sec" style="color:#ff8a8a">🗑 מחק הערה</button></div></div>
-<div id="hint"></div><div id="cross"></div><div id="joy"><i></i></div><button id="bExit" class="sec">✕ יציאה</button><div id="flyPad"><button id="fUp">⬆</button><button id="fDn">⬇</button></div>
-<script type="text/plain" id="glb">url:tribe.glb</script>
+<div id="tour"><div class="tt"><b id="tT"></b><span id="tN"></span></div><p id="tX"></p><div class="tb"><button id="tPrev" class="sec">הקודם</button><button id="tPlay" class="sec">⏸ השהה</button><button id="tNext">הבא</button><button id="tEnd" class="sec">✕ סיום הסיור</button></div></div><section id="hkT" hidden aria-label="סיור חנוכיון 2026"><div class="hktop"><div class="hktxt"><div class="hkk"></div><h2 class="hkt"></h2><p class="hkx" aria-live="polite"></p></div><button type="button" class="hkph" hidden><img alt=""><span>ככה זה נראה באמת</span></button></div><div class="hkbar"></div><div class="hkb"><button type="button" class="hkprev">הקודם</button><button type="button" class="hkplay">השהה</button><button type="button" class="hknext">הבא</button><button type="button" class="hkmus" aria-label="מוזיקה" title="מוזיקה">🔊</button><button type="button" class="hkend">סיום הסיור</button></div><div class="hkbig" hidden><img alt=""><p>צילום אמיתי מהחנוכיון. לחיצה סוגרת.</p></div></section><div id="hint"></div><div id="cross" hidden></div><div id="joy"><i></i></div><button id="bExit" class="sec">✕ יציאה</button><script type="text/plain" id="glb">url:tribe.glb</script>
 <script type="text/plain" id="hdr">url:sky.hdr</script>
-<script type="text/plain" id="hamiel">url:hamiel.glb</script>
-<script type="application/json" id="walls">[{"x":-33.5,"y":-32.86,"z0":-0.0,"h":1.83,"w":1.97,"nx":1.0,"ny":0.0,"id":"w-335_-329_9_0"},{"x":-33.5,"y":-32.86,"z0":-0.0,"h":1.83,"w":1.97,"nx":-1.0,"ny":-0.0,"id":"w-335_-329_-9_0"},{"x":-32.55,"y":-33.84,"z0":-0.0,"h":1.87,"w":1.89,"nx":0.0,"ny":1.0,"id":"w-326_-338_0_9"},{"x":-32.55,"y":-33.84,"z0":-0.0,"h":1.87,"w":1.89,"nx":-0.0,"ny":-1.0,"id":"w-326_-338_0_-9"},{"x":-33.4,"y":19.83,"z0":0.0,"h":2.6,"w":6.0,"nx":1.0,"ny":0.0,"id":"w-334_198_9_0"},{"x":-33.4,"y":19.83,"z0":0.0,"h":2.6,"w":6.0,"nx":-1.0,"ny":-0.0,"id":"w-334_198_-9_0"},{"x":-33.33,"y":28.63,"z0":-0.0,"h":2.4,"w":6.0,"nx":1.0,"ny":0.0,"id":"w-333_286_9_0"},{"x":-32.93,"y":33.18,"z0":-0.0,"h":2.4,"w":2.4,"nx":1.0,"ny":0.0,"id":"w-329_332_9_0"},{"x":-32.93,"y":33.18,"z0":-0.0,"h":2.4,"w":2.4,"nx":-1.0,"ny":-0.0,"id":"w-329_332_-9_0"},{"x":-31.61,"y":-31.47,"z0":-0.0,"h":1.87,"w":4.74,"nx":1.0,"ny":0.0,"id":"w-316_-315_9_0"},{"x":-31.61,"y":-31.47,"z0":-0.0,"h":1.87,"w":4.74,"nx":-1.0,"ny":-0.0,"id":"w-316_-315_-9_0"},{"x":-32.18,"y":16.82,"z0":0.0,"h":2.6,"w":2.5,"nx":-0.0,"ny":-1.0,"id":"w-322_168_0_-9"},{"x":-32.18,"y":22.84,"z0":0.0,"h":2.6,"w":2.5,"nx":0.0,"ny":1.0,"id":"w-322_228_0_9"},{"x":-32.18,"y":22.77,"z0":0.0,"h":2.6,"w":2.5,"nx":-0.0,"ny":-1.0,"id":"w-322_228_0_-9"},{"x":-32.13,"y":25.64,"z0":-0.0,"h":2.4,"w":2.4,"nx":0.0,"ny":1.0,"id":"w-321_256_0_9"},{"x":-32.13,"y":31.63,"z0":-0.0,"h":2.4,"w":2.4,"nx":-0.0,"ny":-1.0,"id":"w-321_316_0_-9"},{"x":-30.58,"y":-25.14,"z0":-0.0,"h":4.4,"w":1.44,"nx":0.0,"ny":1.0,"id":"w-306_-251_0_9"},{"x":-30.58,"y":-25.14,"z0":-0.0,"h":4.4,"w":1.44,"nx":-0.0,"ny":-1.0,"id":"w-306_-251_0_-9"},{"x":-31.3,"y":-11.55,"z0":-0.0,"h":4.4,"w":27.2,"nx":1.0,"ny":0.0,"id":"w-313_-116_9_0"},{"x":-31.3,"y":-11.55,"z0":-0.0,"h":4.4,"w":27.2,"nx":-1.0,"ny":-0.0,"id":"w-313_-116_-9_0"},{"x":-30.96,"y":19.83,"z0":0.0,"h":2.6,"w":6.0,"nx":-1.0,"ny":-0.0,"id":"w-310_198_-9_0"},{"x":-30.93,"y":28.28,"z0":-0.0,"h":2.4,"w":6.7,"nx":1.0,"ny":0.0,"id":"w-309_283_9_0"},{"x":-30.93,"y":28.28,"z0":-0.0,"h":2.4,"w":6.7,"nx":-1.0,"ny":-0.0,"id":"w-309_283_-9_0"},{"x":-29.5,"y":-33.2,"z0":0.0,"h":2.3,"w":3.6,"nx":1.0,"ny":0.0,"id":"w-295_-332_9_0"},{"x":-29.7,"y":-33.2,"z0":0.0,"h":2.3,"w":3.6,"nx":-1.0,"ny":-0.0,"id":"w-297_-332_-9_0"},{"x":-29.93,"y":31.98,"z0":-0.0,"h":2.4,"w":6.1,"nx":0.0,"ny":1.0,"id":"w-299_320_0_9"},{"x":-29.93,"y":34.37,"z0":-0.0,"h":2.4,"w":6.1,"nx":-0.0,"ny":-1.0,"id":"w-299_344_0_-9"},{"x":-29.1,"y":1.96,"z0":-0.0,"h":2.0,"w":2.07,"nx":0.0,"ny":1.0,"id":"w-291_20_0_9"},{"x":-29.1,"y":1.96,"z0":-0.0,"h":2.0,"w":2.07,"nx":-0.0,"ny":-1.0,"id":"w-291_20_0_-9"},{"x":-29.44,"y":1.96,"z0":-0.0,"h":4.4,"w":3.43,"nx":0.0,"ny":1.0,"id":"w-294_20_0_9"},{"x":-29.44,"y":1.96,"z0":-0.0,"h":4.4,"w":3.43,"nx":-0.0,"ny":-1.0,"id":"w-294_20_0_-9"},{"x":-27.5,"y":-35.0,"z0":0.0,"h":2.3,"w":4.4,"nx":-0.0,"ny":-1.0,"id":"w-275_-350_0_-9"},{"x":-26.93,"y":33.18,"z0":-0.0,"h":2.4,"w":2.4,"nx":1.0,"ny":0.0,"id":"w-269_332_9_0"},{"x":-26.93,"y":33.18,"z0":-0.0,"h":2.4,"w":2.4,"nx":-1.0,"ny":-0.0,"id":"w-269_332_-9_0"},{"x":-25.5,"y":-33.2,"z0":0.0,"h":2.3,"w":3.6,"nx":-1.0,"ny":-0.0,"id":"w-255_-332_-9_0"},{"x":-25.99,"y":1.96,"z0":0.1,"h":4.3,"w":3.16,"nx":-0.0,"ny":-1.0,"id":"w-260_20_0_-9"},{"x":-25.3,"y":-33.2,"z0":0.0,"h":2.3,"w":3.6,"nx":1.0,"ny":0.0,"id":"w-253_-332_9_0"},{"x":-25.38,"y":-25.14,"z0":-0.0,"h":4.4,"w":8.96,"nx":0.0,"ny":1.0,"id":"w-254_-251_0_9"},{"x":-25.38,"y":-25.14,"z0":-0.0,"h":4.4,"w":8.96,"nx":-0.0,"ny":-1.0,"id":"w-254_-251_0_-9"},{"x":-25.2,"y":-2.0,"z0":0.0,"h":3.05,"w":5.26,"nx":-1.0,"ny":-0.0,"id":"w-252_-20_-9_0"},{"x":-24.31,"y":1.96,"z0":-0.0,"h":4.4,"w":6.82,"nx":-0.0,"ny":-1.0,"id":"w-243_20_0_-9"},{"x":-23.08,"y":-4.6,"z0":0.0,"h":3.05,"w":4.31,"nx":0.0,"ny":1.0,"id":"w-231_-46_0_9"},{"x":-23.08,"y":0.6,"z0":0.0,"h":3.05,"w":4.31,"nx":0.0,"ny":1.0,"id":"w-231_6_0_9"},{"x":-23.08,"y":0.6,"z0":0.0,"h":3.05,"w":4.31,"nx":-0.0,"ny":-1.0,"id":"w-231_6_0_-9"},{"x":-20.9,"y":-24.1,"z0":0.1,"h":4.3,"w":1.8,"nx":1.0,"ny":0.0,"id":"w-209_-241_9_0"},{"x":-20.9,"y":-24.1,"z0":0.1,"h":4.3,"w":1.8,"nx":-1.0,"ny":-0.0,"id":"w-209_-241_-9_0"},{"x":-20.9,"y":-21.24,"z0":-0.0,"h":4.4,"w":3.6,"nx":1.0,"ny":0.0,"id":"w-209_-212_9_0"},{"x":-20.9,"y":-21.24,"z0":-0.0,"h":4.4,"w":3.6,"nx":-1.0,"ny":-0.0,"id":"w-209_-212_-9_0"},{"x":-20.9,"y":-20.44,"z0":0.08,"h":2.0,"w":2.0,"nx":1.0,"ny":0.0,"id":"w-209_-204_9_0"},{"x":-20.9,"y":-20.44,"z0":0.08,"h":2.0,"w":2.0,"nx":-1.0,"ny":-0.0,"id":"w-209_-204_-9_0"},{"x":-20.9,"y":-17.32,"z0":-0.0,"h":4.4,"w":3.94,"nx":1.0,"ny":0.0,"id":"w-209_-173_9_0"},{"x":-20.9,"y":-17.32,"z0":-0.0,"h":4.4,"w":3.94,"nx":-1.0,"ny":-0.0,"id":"w-209_-173_-9_0"},{"x":-20.9,"y":-11.02,"z0":-0.0,"h":4.4,"w":8.38,"nx":1.0,"ny":0.0,"id":"w-209_-110_9_0"},{"x":-20.9,"y":-11.02,"z0":-0.0,"h":4.4,"w":8.38,"nx":-1.0,"ny":-0.0,"id":"w-209_-110_-9_0"},{"x":-20.86,"y":-10.5,"z0":0.3,"h":2.2,"w":3.2,"nx":1.0,"ny":0.0,"id":"w-209_-105_9_0"},{"x":-20.86,"y":-10.5,"z0":0.3,"h":2.2,"w":3.2,"nx":-1.0,"ny":-0.0,"id":"w-209_-105_-9_0"},{"x":-20.9,"y":-5.07,"z0":-0.0,"h":4.4,"w":3.22,"nx":1.0,"ny":0.0,"id":"w-209_-51_9_0"},{"x":-20.9,"y":-5.07,"z0":-0.0,"h":4.4,"w":3.22,"nx":-1.0,"ny":-0.0,"id":"w-209_-51_-9_0"},{"x":-20.94,"y":-2.0,"z0":0.0,"h":3.05,"w":5.26,"nx":-1.0,"ny":-0.0,"id":"w-209_-20_-9_0"},{"x":-20.9,"y":-2.01,"z0":-0.0,"h":4.4,"w":2.6,"nx":1.0,"ny":0.0,"id":"w-209_-20_9_0"},{"x":-20.9,"y":-2.01,"z0":-0.0,"h":4.4,"w":2.6,"nx":-1.0,"ny":-0.0,"id":"w-209_-20_-9_0"},{"x":-17.17,"y":35.19,"z0":-0.0,"h":1.5,"w":11.3,"nx":-0.0,"ny":-1.0,"id":"w-172_352_0_-9"},{"x":-12.75,"y":-26.93,"z0":0.1,"h":2.7,"w":5.02,"nx":1.0,"ny":0.0,"id":"w-128_-269_9_0"},{"x":-12.75,"y":-7.28,"z0":-0.0,"h":2.8,"w":5.15,"nx":1.0,"ny":0.0,"id":"w-128_-73_9_0"},{"x":-12.75,"y":-7.28,"z0":-0.0,"h":2.8,"w":5.15,"nx":-1.0,"ny":-0.0,"id":"w-128_-73_-9_0"},{"x":-11.18,"y":-24.42,"z0":0.15,"h":2.65,"w":3.15,"nx":0.0,"ny":1.0,"id":"w-112_-244_0_9"},{"x":-11.18,"y":-24.42,"z0":0.15,"h":2.65,"w":3.15,"nx":-0.0,"ny":-1.0,"id":"w-112_-244_0_-9"},{"x":-11.18,"y":-9.85,"z0":0.15,"h":2.65,"w":3.15,"nx":0.0,"ny":1.0,"id":"w-112_-98_0_9"},{"x":-11.18,"y":-9.85,"z0":0.15,"h":2.65,"w":3.15,"nx":-0.0,"ny":-1.0,"id":"w-112_-98_0_-9"},{"x":-9.6,"y":-21.91,"z0":0.15,"h":2.65,"w":5.04,"nx":1.0,"ny":0.0,"id":"w-96_-219_9_0"},{"x":-9.6,"y":-21.91,"z0":0.15,"h":2.65,"w":5.04,"nx":-1.0,"ny":-0.0,"id":"w-96_-219_-9_0"},{"x":-9.6,"y":-17.7,"z0":0.15,"h":2.65,"w":3.37,"nx":1.0,"ny":0.0,"id":"w-96_-177_9_0"},{"x":-9.6,"y":-17.7,"z0":0.15,"h":2.65,"w":3.37,"nx":-1.0,"ny":-0.0,"id":"w-96_-177_-9_0"},{"x":-9.6,"y":-13.16,"z0":0.15,"h":2.65,"w":6.62,"nx":1.0,"ny":0.0,"id":"w-96_-132_9_0"},{"x":-9.6,"y":-13.16,"z0":0.15,"h":2.65,"w":6.62,"nx":-1.0,"ny":-0.0,"id":"w-96_-132_-9_0"},{"x":-7.63,"y":-29.44,"z0":0.1,"h":2.7,"w":10.25,"nx":0.0,"ny":1.0,"id":"w-76_-294_0_9"},{"x":-7.63,"y":-29.44,"z0":0.1,"h":2.7,"w":10.25,"nx":-0.0,"ny":-1.0,"id":"w-76_-294_0_-9"},{"x":-7.63,"y":-4.72,"z0":-0.0,"h":2.8,"w":10.25,"nx":0.0,"ny":1.0,"id":"w-76_-47_0_9"},{"x":-7.63,"y":-4.72,"z0":-0.0,"h":2.8,"w":10.25,"nx":-0.0,"ny":-1.0,"id":"w-76_-47_0_-9"},{"x":-2.5,"y":-17.07,"z0":-0.0,"h":2.8,"w":24.74,"nx":-1.0,"ny":-0.0,"id":"w-25_-171_-9_0"},{"x":0.0,"y":35.28,"z0":0.0,"h":2.5,"w":68.0,"nx":0.0,"ny":1.0,"id":"w0_353_0_9"},{"x":3.32,"y":35.19,"z0":-0.0,"h":1.5,"w":29.68,"nx":-0.0,"ny":-1.0,"id":"w33_352_0_-9"},{"x":15.4,"y":-11.41,"z0":-0.0,"h":2.4,"w":6.2,"nx":1.0,"ny":0.0,"id":"w154_-114_9_0"},{"x":14.66,"y":32.94,"z0":-0.0,"h":1.5,"w":4.5,"nx":1.0,"ny":0.0,"id":"w147_329_9_0"},{"x":14.66,"y":32.94,"z0":-0.0,"h":1.5,"w":4.5,"nx":-1.0,"ny":-0.0,"id":"w147_329_-9_0"},{"x":16.13,"y":-13.47,"z0":0.15,"h":1.85,"w":1.3,"nx":-0.0,"ny":-1.0,"id":"w161_-135_0_-9"},{"x":16.13,"y":-12.49,"z0":0.15,"h":1.85,"w":1.3,"nx":0.0,"ny":1.0,"id":"w161_-125_0_9"},{"x":16.13,"y":-10.44,"z0":0.15,"h":1.85,"w":1.3,"nx":-0.0,"ny":-1.0,"id":"w161_-104_0_-9"},{"x":16.13,"y":-9.47,"z0":0.15,"h":1.85,"w":1.3,"nx":0.0,"ny":1.0,"id":"w161_-95_0_9"},{"x":16.65,"y":-14.47,"z0":-0.0,"h":2.4,"w":2.5,"nx":0.0,"ny":1.0,"id":"w166_-145_0_9"},{"x":16.65,"y":-14.47,"z0":-0.0,"h":2.4,"w":2.5,"nx":-0.0,"ny":-1.0,"id":"w166_-145_0_-9"},{"x":16.65,"y":-11.52,"z0":0.0,"h":2.38,"w":2.34,"nx":-0.0,"ny":-1.0,"id":"w166_-115_0_-9"},{"x":16.65,"y":-11.41,"z0":0.0,"h":2.38,"w":2.34,"nx":0.0,"ny":1.0,"id":"w166_-114_0_9"},{"x":17.9,"y":-13.54,"z0":0.0,"h":2.4,"w":1.95,"nx":1.0,"ny":0.0,"id":"w179_-135_9_0"},{"x":17.9,"y":-11.41,"z0":-0.0,"h":2.4,"w":6.2,"nx":-1.0,"ny":-0.0,"id":"w179_-114_-9_0"},{"x":17.9,"y":-9.39,"z0":0.0,"h":2.4,"w":1.95,"nx":1.0,"ny":0.0,"id":"w179_-94_9_0"},{"x":18.48,"y":-8.34,"z0":-0.0,"h":1.5,"w":6.16,"nx":-0.0,"ny":-1.0,"id":"w185_-83_0_-9"},{"x":18.16,"y":32.14,"z0":-0.0,"h":2.4,"w":6.1,"nx":1.0,"ny":0.0,"id":"w182_321_9_0"},{"x":18.16,"y":32.14,"z0":-0.0,"h":2.4,"w":6.1,"nx":-1.0,"ny":-0.0,"id":"w182_321_-9_0"},{"x":19.36,"y":35.14,"z0":-0.0,"h":2.4,"w":2.4,"nx":-0.0,"ny":-1.0,"id":"w194_351_0_-9"},{"x":20.56,"y":32.14,"z0":-0.0,"h":2.4,"w":6.1,"nx":1.0,"ny":0.0,"id":"w206_321_9_0"},{"x":20.56,"y":32.14,"z0":-0.0,"h":2.4,"w":6.1,"nx":-1.0,"ny":-0.0,"id":"w206_321_-9_0"},{"x":21.56,"y":-11.91,"z0":-0.0,"h":1.5,"w":7.19,"nx":1.0,"ny":0.0,"id":"w216_-119_9_0"},{"x":21.56,"y":-11.91,"z0":-0.0,"h":1.5,"w":7.2,"nx":1.0,"ny":0.0,"id":"w216_-119_9_0"},{"x":25.81,"y":35.19,"z0":-0.0,"h":1.5,"w":15.3,"nx":-0.0,"ny":-1.0,"id":"w258_352_0_-9"},{"x":26.67,"y":33.69,"z0":-0.0,"h":1.5,"w":3.0,"nx":1.0,"ny":0.0,"id":"w267_337_9_0"},{"x":26.67,"y":33.69,"z0":-0.0,"h":1.5,"w":3.0,"nx":-1.0,"ny":-0.0,"id":"w267_337_-9_0"},{"x":30.97,"y":32.15,"z0":-0.0,"h":2.4,"w":6.0,"nx":1.0,"ny":0.0,"id":"w310_322_9_0"},{"x":30.97,"y":32.15,"z0":-0.0,"h":2.4,"w":6.0,"nx":-1.0,"ny":-0.0,"id":"w310_322_-9_0"},{"x":32.17,"y":29.15,"z0":-0.0,"h":2.4,"w":2.4,"nx":0.0,"ny":1.0,"id":"w322_292_0_9"},{"x":32.17,"y":29.15,"z0":-0.0,"h":2.4,"w":2.4,"nx":-0.0,"ny":-1.0,"id":"w322_292_0_-9"},{"x":32.17,"y":35.15,"z0":-0.0,"h":2.4,"w":2.4,"nx":-0.0,"ny":-1.0,"id":"w322_352_0_-9"},{"x":33.46,"y":0.74,"z0":-0.0,"h":5.0,"w":68.92,"nx":1.0,"ny":0.0,"id":"w335_7_9_0"},{"x":33.46,"y":0.74,"z0":-0.0,"h":5.0,"w":68.92,"nx":-1.0,"ny":-0.0,"id":"w335_7_-9_0"},{"x":33.37,"y":32.15,"z0":-0.0,"h":2.4,"w":6.0,"nx":-1.0,"ny":-0.0,"id":"w334_322_-9_0"}]</script>
-<script type="application/json" id="baked">[{"oldId": "w67", "file": "w67.jpg", "fit": "fill", "text": "", "wall": {"x": -9.6, "y": -21.91, "z0": 0.15, "h": 2.6, "w": 5, "nx": -1, "ny": 0}}, {"oldId": "w61", "file": "w61.jpg", "fit": "fill", "text": "", "wall": {"x": -12.75, "y": -7.28, "z0": 0, "h": 2.8, "w": 5.2, "nx": -1, "ny": 0}}, {"oldId": "c1797090332428", "file": "c1797090332428.jpg", "fit": "fill", "text": "", "zone": "הדברים האדומים מדרום לויצמן", "wall": {"x": -12.75, "y": -27.65, "z0": 0.1, "h": 2.7, "w": 3.59, "nx": -1, "ny": 0, "id": "w-128_-277_-9_0"}}, {"oldId": "w-76_-47_0_9", "file": "w-76_-47_0_9.jpg", "fit": "fill", "text": "", "zone": "הבניין האמצעי – המעקה האדום", "wall": {"x": -7.63, "y": -4.72, "z0": 0, "h": 2.8, "w": 10.3, "nx": 0, "ny": 1, "id": "w-76_-47_0_9"}}, {"oldId": "w-25_-270_9_0", "file": "w-25_-270_9_0.jpg", "fit": "fill", "text": "", "zone": "הרצועה הדרומית", "wall": {"x": -2.5, "y": -27.245, "z0": 0, "h": 2.8, "w": 4.39, "nx": 1, "ny": 0, "id": "w-25_-270_9_0"}}, {"oldId": "w-25_-72_9_0", "file": "w-25_-72_9_0.jpg", "fit": "fill", "text": "", "zone": "הבניין האמצעי – הצד שליד המגרש", "wall": {"x": -2.5, "y": -7.17, "z0": 0, "h": 2.8, "w": 4.94, "nx": 1, "ny": 0, "id": "w-25_-72_9_0"}}, {"oldId": "w-25_-121_9_0", "file": "w-25_-121_9_0.jpg", "fit": "fill", "text": "", "zone": "הבניין האמצעי – הקיר לכיוון הדשאים", "wall": {"x": -2.5, "y": -12.12, "z0": 0, "h": 2.8, "w": 4.94, "nx": 1, "ny": 0, "id": "w-25_-121_9_0"}}, {"oldId": "w-25_-171_9_0", "file": "w-25_-171_9_0.jpg", "fit": "fill", "text": "", "zone": "הבניין האמצעי – הקיר לכיוון הדשאים", "wall": {"x": -2.5, "y": -17.07, "z0": 0, "h": 2.8, "w": 4.94, "nx": 1, "ny": 0, "id": "w-25_-171_9_0"}}, {"oldId": "w-25_-220_9_0", "file": "w-25_-220_9_0.jpg", "fit": "fill", "text": "", "zone": "הבניין האמצעי – הקיר לכיוון הדשאים", "wall": {"x": -2.5, "y": -21.75, "z0": 0, "h": 2.8, "w": 4.4, "nx": 1, "ny": 0, "id": "w-25_-220_9_0"}}, {"oldId": "w-76_-294_0_-9", "file": "w-76_-294_0_-9.jpg", "fit": "fill", "text": "", "zone": "הבניין האמצעי – הצד הדרומי", "wall": {"x": -7.63, "y": -29.44, "z0": 0.1, "h": 2.7, "w": 10.3, "nx": 0, "ny": -1, "id": "w-76_-294_0_-9"}}, {"oldId": "w-310_198_9_0", "file": "w-310_198_9_0.jpg", "fit": "fill", "text": "", "zone": "הצריף הלבן (צפון־מערב)", "wall": {"x": -30.96, "y": 19.83, "z0": 0, "h": 2.6, "w": 6, "nx": 1, "ny": 0, "id": "w-310_198_9_0"}, "off": 0.09, "grid": {"wu": [0, 0.317, 0.683, 1], "iu": [0, 0.206, 0.792, 1], "wv": [0, 0.385, 0.788, 1], "iv": [0, 0.334, 0.737, 1], "hole": [1, 1]}}, {"oldId": "w-254_-251_0_-9", "file": "w-254_-251_0_-9.jpg", "fit": "fill", "text": "", "zone": "הבניין האדום – הקצה הדרומי", "wall": {"x": -25.38, "y": -25.14, "z0": 0, "h": 4.4, "w": 9, "nx": 0, "ny": -1, "id": "w-254_-251_0_-9"}}, {"oldId": "w179_-94_9_0", "file": "w179_-94_9_0.jpg", "fit": "fill", "text": "", "zone": "השירותים והשוקת", "wall": {"x": 17.9, "y": -9.39, "z0": 0, "h": 2.4, "w": 1.95, "nx": 1, "ny": 0, "id": "w179_-94_9_0"}}, {"oldId": "w179_-135_9_0", "file": "w179_-135_9_0.jpg", "fit": "fill", "text": "", "zone": "השירותים והשוקת", "wall": {"x": 17.9, "y": -13.54, "z0": 0, "h": 2.4, "w": 1.95, "nx": 1, "ny": 0, "id": "w179_-135_9_0"}}, {"oldId": "w-260_20_0_9", "file": "w-260_20_0_9.jpg", "fit": "fill", "text": "", "zone": "הבניין האדום – הקצה הצפוני", "wall": {"x": -23.65, "y": 2.06, "z0": 0.15, "h": 3.9, "w": 4.41, "nx": 0, "ny": 1, "id": "w-260_20_0_9"}}, {"oldId": "w-209_-20_9_0", "file": "w-209_7_9_0.jpg", "fit": "fill", "text": "", "zone": "המחסן – מימין לדלת", "wall": {"x": -20.9, "y": 0.7, "z0": 0.0, "h": 2.12, "w": 2.52, "nx": 1, "ny": 0, "id": "w-209_7_9_0"}}]</script>
+<script type="text/plain" id="gao">url:ground_ao.jpg</script>
+<script type="application/json" id="walls">[{"x":-33.5,"y":-32.86,"z0":-0.0,"h":1.83,"w":1.97,"nx":1.0,"ny":0.0,"id":"w-335_-329_9_0"},{"x":-33.5,"y":-32.86,"z0":-0.0,"h":1.83,"w":1.97,"nx":-1.0,"ny":-0.0,"id":"w-335_-329_-9_0"},{"x":-32.55,"y":-33.84,"z0":-0.0,"h":1.87,"w":1.89,"nx":0.0,"ny":1.0,"id":"w-326_-338_0_9"},{"x":-32.55,"y":-33.84,"z0":-0.0,"h":1.87,"w":1.89,"nx":-0.0,"ny":-1.0,"id":"w-326_-338_0_-9"},{"x":-33.4,"y":19.83,"z0":0.0,"h":2.6,"w":6.0,"nx":1.0,"ny":0.0,"id":"w-334_198_9_0"},{"x":-33.4,"y":19.83,"z0":0.0,"h":2.6,"w":6.0,"nx":-1.0,"ny":-0.0,"id":"w-334_198_-9_0"},{"x":-33.33,"y":28.63,"z0":-0.0,"h":2.4,"w":6.0,"nx":1.0,"ny":0.0,"id":"w-333_286_9_0"},{"x":-32.93,"y":33.18,"z0":-0.0,"h":2.4,"w":2.4,"nx":1.0,"ny":0.0,"id":"w-329_332_9_0"},{"x":-32.93,"y":33.18,"z0":-0.0,"h":2.4,"w":2.4,"nx":-1.0,"ny":-0.0,"id":"w-329_332_-9_0"},{"x":-31.61,"y":-31.47,"z0":-0.0,"h":1.87,"w":4.74,"nx":1.0,"ny":0.0,"id":"w-316_-315_9_0"},{"x":-31.61,"y":-31.47,"z0":-0.0,"h":1.87,"w":4.74,"nx":-1.0,"ny":-0.0,"id":"w-316_-315_-9_0"},{"x":-32.18,"y":16.82,"z0":0.0,"h":2.6,"w":2.5,"nx":-0.0,"ny":-1.0,"id":"w-322_168_0_-9"},{"x":-32.18,"y":22.84,"z0":0.0,"h":2.6,"w":2.5,"nx":0.0,"ny":1.0,"id":"w-322_228_0_9"},{"x":-32.18,"y":22.77,"z0":0.0,"h":2.6,"w":2.5,"nx":-0.0,"ny":-1.0,"id":"w-322_228_0_-9"},{"x":-32.13,"y":25.64,"z0":-0.0,"h":2.4,"w":2.4,"nx":0.0,"ny":1.0,"id":"w-321_256_0_9"},{"x":-32.13,"y":31.63,"z0":-0.0,"h":2.4,"w":2.4,"nx":-0.0,"ny":-1.0,"id":"w-321_316_0_-9"},{"x":-30.58,"y":-25.14,"z0":-0.0,"h":4.4,"w":1.44,"nx":0.0,"ny":1.0,"id":"w-306_-251_0_9"},{"x":-30.58,"y":-25.14,"z0":-0.0,"h":4.4,"w":1.44,"nx":-0.0,"ny":-1.0,"id":"w-306_-251_0_-9"},{"x":-31.3,"y":-11.55,"z0":-0.0,"h":4.4,"w":27.2,"nx":1.0,"ny":0.0,"id":"w-313_-116_9_0"},{"x":-31.3,"y":-11.55,"z0":-0.0,"h":4.4,"w":27.2,"nx":-1.0,"ny":-0.0,"id":"w-313_-116_-9_0"},{"x":-30.96,"y":19.83,"z0":0.0,"h":2.6,"w":6.0,"nx":-1.0,"ny":-0.0,"id":"w-310_198_-9_0"},{"x":-30.93,"y":28.28,"z0":-0.0,"h":2.4,"w":6.7,"nx":1.0,"ny":0.0,"id":"w-309_283_9_0"},{"x":-30.93,"y":28.28,"z0":-0.0,"h":2.4,"w":6.7,"nx":-1.0,"ny":-0.0,"id":"w-309_283_-9_0"},{"x":-29.5,"y":-33.2,"z0":0.0,"h":2.3,"w":3.6,"nx":1.0,"ny":0.0,"id":"w-295_-332_9_0"},{"x":-29.7,"y":-33.2,"z0":0.0,"h":2.3,"w":3.6,"nx":-1.0,"ny":-0.0,"id":"w-297_-332_-9_0"},{"x":-29.93,"y":31.98,"z0":-0.0,"h":2.4,"w":6.1,"nx":0.0,"ny":1.0,"id":"w-299_320_0_9"},{"x":-29.93,"y":34.37,"z0":-0.0,"h":2.4,"w":6.1,"nx":-0.0,"ny":-1.0,"id":"w-299_344_0_-9"},{"x":-29.1,"y":1.96,"z0":-0.0,"h":2.0,"w":2.07,"nx":0.0,"ny":1.0,"id":"w-291_20_0_9"},{"x":-29.1,"y":1.96,"z0":-0.0,"h":2.0,"w":2.07,"nx":-0.0,"ny":-1.0,"id":"w-291_20_0_-9"},{"x":-29.44,"y":1.96,"z0":-0.0,"h":4.4,"w":3.43,"nx":-0.0,"ny":-1.0,"id":"w-294_20_0_-9"},{"x":-27.5,"y":-35.0,"z0":0.0,"h":2.3,"w":4.4,"nx":-0.0,"ny":-1.0,"id":"w-275_-350_0_-9"},{"x":-26.93,"y":33.18,"z0":-0.0,"h":2.4,"w":2.4,"nx":1.0,"ny":0.0,"id":"w-269_332_9_0"},{"x":-26.93,"y":33.18,"z0":-0.0,"h":2.4,"w":2.4,"nx":-1.0,"ny":-0.0,"id":"w-269_332_-9_0"},{"x":-25.5,"y":-33.2,"z0":0.0,"h":2.3,"w":3.6,"nx":-1.0,"ny":-0.0,"id":"w-255_-332_-9_0"},{"x":-25.99,"y":1.96,"z0":0.1,"h":4.3,"w":3.16,"nx":-0.0,"ny":-1.0,"id":"w-260_20_0_-9"},{"x":-25.3,"y":-33.2,"z0":0.0,"h":2.3,"w":3.6,"nx":1.0,"ny":0.0,"id":"w-253_-332_9_0"},{"x":-25.38,"y":-25.14,"z0":-0.0,"h":4.4,"w":8.96,"nx":0.0,"ny":1.0,"id":"w-254_-251_0_9"},{"x":-25.38,"y":-25.14,"z0":-0.0,"h":4.4,"w":8.96,"nx":-0.0,"ny":-1.0,"id":"w-254_-251_0_-9"},{"x":-25.2,"y":-2.0,"z0":0.0,"h":3.05,"w":5.26,"nx":-1.0,"ny":-0.0,"id":"w-252_-20_-9_0"},{"x":-24.31,"y":1.96,"z0":-0.0,"h":4.4,"w":6.82,"nx":-0.0,"ny":-1.0,"id":"w-243_20_0_-9"},{"x":-23.08,"y":-4.6,"z0":0.0,"h":3.05,"w":4.31,"nx":0.0,"ny":1.0,"id":"w-231_-46_0_9"},{"x":-23.08,"y":0.6,"z0":0.0,"h":3.05,"w":4.31,"nx":0.0,"ny":1.0,"id":"w-231_6_0_9"},{"x":-23.08,"y":0.6,"z0":0.0,"h":3.05,"w":4.31,"nx":-0.0,"ny":-1.0,"id":"w-231_6_0_-9"},{"x":-20.9,"y":-24.1,"z0":0.1,"h":4.3,"w":1.8,"nx":1.0,"ny":0.0,"id":"w-209_-241_9_0"},{"x":-20.9,"y":-24.1,"z0":0.1,"h":4.3,"w":1.8,"nx":-1.0,"ny":-0.0,"id":"w-209_-241_-9_0"},{"x":-20.9,"y":-21.24,"z0":-0.0,"h":4.4,"w":3.6,"nx":1.0,"ny":0.0,"id":"w-209_-212_9_0"},{"x":-20.9,"y":-21.24,"z0":-0.0,"h":4.4,"w":3.6,"nx":-1.0,"ny":-0.0,"id":"w-209_-212_-9_0"},{"x":-20.9,"y":-20.44,"z0":0.08,"h":2.0,"w":2.0,"nx":1.0,"ny":0.0,"id":"w-209_-204_9_0"},{"x":-20.9,"y":-20.44,"z0":0.08,"h":2.0,"w":2.0,"nx":-1.0,"ny":-0.0,"id":"w-209_-204_-9_0"},{"x":-20.9,"y":-17.32,"z0":-0.0,"h":4.4,"w":3.94,"nx":1.0,"ny":0.0,"id":"w-209_-173_9_0"},{"x":-20.9,"y":-17.32,"z0":-0.0,"h":4.4,"w":3.94,"nx":-1.0,"ny":-0.0,"id":"w-209_-173_-9_0"},{"x":-20.9,"y":-11.02,"z0":-0.0,"h":4.4,"w":8.38,"nx":1.0,"ny":0.0,"id":"w-209_-110_9_0"},{"x":-20.9,"y":-11.02,"z0":-0.0,"h":4.4,"w":8.38,"nx":-1.0,"ny":-0.0,"id":"w-209_-110_-9_0"},{"x":-20.9,"y":-5.07,"z0":-0.0,"h":4.4,"w":3.22,"nx":1.0,"ny":0.0,"id":"w-209_-51_9_0"},{"x":-20.9,"y":-5.07,"z0":-0.0,"h":4.4,"w":3.22,"nx":-1.0,"ny":-0.0,"id":"w-209_-51_-9_0"},{"x":-20.94,"y":-2.0,"z0":0.0,"h":3.05,"w":5.26,"nx":-1.0,"ny":-0.0,"id":"w-209_-20_-9_0"},{"x":-20.9,"y":-2.01,"z0":-0.0,"h":4.4,"w":2.6,"nx":1.0,"ny":0.0,"id":"w-209_-20_9_0"},{"x":-20.9,"y":-2.01,"z0":-0.0,"h":4.4,"w":2.6,"nx":-1.0,"ny":-0.0,"id":"w-209_-20_-9_0"},{"x":-17.17,"y":35.19,"z0":-0.0,"h":1.5,"w":11.3,"nx":-0.0,"ny":-1.0,"id":"w-172_352_0_-9"},{"x":-12.75,"y":-26.93,"z0":0.1,"h":2.7,"w":5.02,"nx":1.0,"ny":0.0,"id":"w-128_-269_9_0"},{"x":-12.75,"y":-7.28,"z0":-0.0,"h":2.8,"w":5.15,"nx":1.0,"ny":0.0,"id":"w-128_-73_9_0"},{"x":-12.75,"y":-7.28,"z0":-0.0,"h":2.8,"w":5.15,"nx":-1.0,"ny":-0.0,"id":"w-128_-73_-9_0"},{"x":-11.18,"y":-24.42,"z0":0.15,"h":2.65,"w":3.15,"nx":0.0,"ny":1.0,"id":"w-112_-244_0_9"},{"x":-11.18,"y":-24.42,"z0":0.15,"h":2.65,"w":3.15,"nx":-0.0,"ny":-1.0,"id":"w-112_-244_0_-9"},{"x":-11.18,"y":-9.85,"z0":0.15,"h":2.65,"w":3.15,"nx":0.0,"ny":1.0,"id":"w-112_-98_0_9"},{"x":-11.18,"y":-9.85,"z0":0.15,"h":2.65,"w":3.15,"nx":-0.0,"ny":-1.0,"id":"w-112_-98_0_-9"},{"x":-9.6,"y":-21.91,"z0":0.15,"h":2.65,"w":5.04,"nx":1.0,"ny":0.0,"id":"w-96_-219_9_0"},{"x":-9.6,"y":-21.91,"z0":0.15,"h":2.65,"w":5.04,"nx":-1.0,"ny":-0.0,"id":"w-96_-219_-9_0"},{"x":-9.6,"y":-17.7,"z0":0.15,"h":2.65,"w":3.37,"nx":1.0,"ny":0.0,"id":"w-96_-177_9_0"},{"x":-9.6,"y":-17.7,"z0":0.15,"h":2.65,"w":3.37,"nx":-1.0,"ny":-0.0,"id":"w-96_-177_-9_0"},{"x":-9.6,"y":-13.16,"z0":0.15,"h":2.65,"w":6.62,"nx":1.0,"ny":0.0,"id":"w-96_-132_9_0"},{"x":-9.6,"y":-13.16,"z0":0.15,"h":2.65,"w":6.62,"nx":-1.0,"ny":-0.0,"id":"w-96_-132_-9_0"},{"x":-7.63,"y":-29.44,"z0":0.1,"h":2.7,"w":10.25,"nx":0.0,"ny":1.0,"id":"w-76_-294_0_9"},{"x":-7.63,"y":-29.44,"z0":0.1,"h":2.7,"w":10.25,"nx":-0.0,"ny":-1.0,"id":"w-76_-294_0_-9"},{"x":-7.63,"y":-4.72,"z0":-0.0,"h":2.8,"w":10.25,"nx":0.0,"ny":1.0,"id":"w-76_-47_0_9"},{"x":-7.63,"y":-4.72,"z0":-0.0,"h":2.8,"w":10.25,"nx":-0.0,"ny":-1.0,"id":"w-76_-47_0_-9"},{"x":-2.5,"y":-17.07,"z0":-0.0,"h":2.8,"w":24.74,"nx":-1.0,"ny":-0.0,"id":"w-25_-171_-9_0"},{"x":0.0,"y":35.28,"z0":0.0,"h":2.5,"w":68.0,"nx":0.0,"ny":1.0,"id":"w0_353_0_9"},{"x":3.32,"y":35.19,"z0":-0.0,"h":1.5,"w":29.68,"nx":-0.0,"ny":-1.0,"id":"w33_352_0_-9"},{"x":15.4,"y":-11.41,"z0":-0.0,"h":2.4,"w":6.2,"nx":1.0,"ny":0.0,"id":"w154_-114_9_0"},{"x":14.66,"y":32.94,"z0":-0.0,"h":1.5,"w":4.5,"nx":1.0,"ny":0.0,"id":"w147_329_9_0"},{"x":14.66,"y":32.94,"z0":-0.0,"h":1.5,"w":4.5,"nx":-1.0,"ny":-0.0,"id":"w147_329_-9_0"},{"x":16.13,"y":-13.47,"z0":0.15,"h":1.85,"w":1.3,"nx":-0.0,"ny":-1.0,"id":"w161_-135_0_-9"},{"x":16.13,"y":-12.49,"z0":0.15,"h":1.85,"w":1.3,"nx":0.0,"ny":1.0,"id":"w161_-125_0_9"},{"x":16.13,"y":-10.44,"z0":0.15,"h":1.85,"w":1.3,"nx":-0.0,"ny":-1.0,"id":"w161_-104_0_-9"},{"x":16.13,"y":-9.47,"z0":0.15,"h":1.85,"w":1.3,"nx":0.0,"ny":1.0,"id":"w161_-95_0_9"},{"x":16.65,"y":-14.47,"z0":-0.0,"h":2.4,"w":2.5,"nx":0.0,"ny":1.0,"id":"w166_-145_0_9"},{"x":16.65,"y":-14.47,"z0":-0.0,"h":2.4,"w":2.5,"nx":-0.0,"ny":-1.0,"id":"w166_-145_0_-9"},{"x":16.65,"y":-11.52,"z0":0.0,"h":2.38,"w":2.34,"nx":-0.0,"ny":-1.0,"id":"w166_-115_0_-9"},{"x":16.65,"y":-11.41,"z0":0.0,"h":2.38,"w":2.34,"nx":0.0,"ny":1.0,"id":"w166_-114_0_9"},{"x":17.9,"y":-13.54,"z0":0.0,"h":2.4,"w":1.95,"nx":1.0,"ny":0.0,"id":"w179_-135_9_0"},{"x":17.9,"y":-11.41,"z0":-0.0,"h":2.4,"w":6.2,"nx":-1.0,"ny":-0.0,"id":"w179_-114_-9_0"},{"x":17.9,"y":-9.39,"z0":0.0,"h":2.4,"w":1.95,"nx":1.0,"ny":0.0,"id":"w179_-94_9_0"},{"x":18.48,"y":-8.34,"z0":-0.0,"h":1.5,"w":6.16,"nx":-0.0,"ny":-1.0,"id":"w185_-83_0_-9"},{"x":18.16,"y":32.14,"z0":-0.0,"h":2.4,"w":6.1,"nx":1.0,"ny":0.0,"id":"w182_321_9_0"},{"x":18.16,"y":32.14,"z0":-0.0,"h":2.4,"w":6.1,"nx":-1.0,"ny":-0.0,"id":"w182_321_-9_0"},{"x":19.36,"y":29.15,"z0":-0.0,"h":2.4,"w":2.4,"nx":0.0,"ny":1.0,"id":"w194_292_0_9"},{"x":19.36,"y":29.15,"z0":-0.0,"h":2.4,"w":2.4,"nx":-0.0,"ny":-1.0,"id":"w194_292_0_-9"},{"x":19.36,"y":35.14,"z0":-0.0,"h":2.4,"w":2.4,"nx":-0.0,"ny":-1.0,"id":"w194_351_0_-9"},{"x":20.56,"y":32.14,"z0":-0.0,"h":2.4,"w":6.1,"nx":1.0,"ny":0.0,"id":"w206_321_9_0"},{"x":20.56,"y":32.14,"z0":-0.0,"h":2.4,"w":6.1,"nx":-1.0,"ny":-0.0,"id":"w206_321_-9_0"},{"x":21.56,"y":-11.91,"z0":-0.0,"h":1.5,"w":7.19,"nx":1.0,"ny":0.0,"id":"w216_-119_9_0"},{"x":21.56,"y":-11.91,"z0":-0.0,"h":1.5,"w":7.2,"nx":1.0,"ny":0.0,"id":"w216_-119_9_0"},{"x":25.81,"y":35.19,"z0":-0.0,"h":1.5,"w":15.3,"nx":-0.0,"ny":-1.0,"id":"w258_352_0_-9"},{"x":26.67,"y":33.69,"z0":-0.0,"h":1.5,"w":3.0,"nx":1.0,"ny":0.0,"id":"w267_337_9_0"},{"x":26.67,"y":33.69,"z0":-0.0,"h":1.5,"w":3.0,"nx":-1.0,"ny":-0.0,"id":"w267_337_-9_0"},{"x":30.97,"y":32.15,"z0":-0.0,"h":2.4,"w":6.0,"nx":1.0,"ny":0.0,"id":"w310_322_9_0"},{"x":30.97,"y":32.15,"z0":-0.0,"h":2.4,"w":6.0,"nx":-1.0,"ny":-0.0,"id":"w310_322_-9_0"},{"x":32.17,"y":29.15,"z0":-0.0,"h":2.4,"w":2.4,"nx":0.0,"ny":1.0,"id":"w322_292_0_9"},{"x":32.17,"y":29.15,"z0":-0.0,"h":2.4,"w":2.4,"nx":-0.0,"ny":-1.0,"id":"w322_292_0_-9"},{"x":32.17,"y":35.15,"z0":-0.0,"h":2.4,"w":2.4,"nx":-0.0,"ny":-1.0,"id":"w322_352_0_-9"},{"x":33.46,"y":0.74,"z0":-0.0,"h":5.0,"w":68.92,"nx":1.0,"ny":0.0,"id":"w335_7_9_0"},{"x":33.46,"y":0.74,"z0":-0.0,"h":5.0,"w":68.92,"nx":-1.0,"ny":-0.0,"id":"w335_7_-9_0"},{"x":33.37,"y":32.15,"z0":-0.0,"h":2.4,"w":6.0,"nx":-1.0,"ny":-0.0,"id":"w334_322_-9_0"}]</script>
+<script type="application/json" id="baked">[
+ {
+  "oldId": "w67",
+  "file": "w67.jpg",
+  "fit": "fill",
+  "text": "",
+  "wall": {
+   "x": -9.6,
+   "y": -21.91,
+   "z0": 0.15,
+   "h": 2.6,
+   "w": 5,
+   "nx": -1,
+   "ny": 0
+  }
+ },
+ {
+  "oldId": "w61",
+  "file": "w61.jpg",
+  "fit": "fill",
+  "text": "",
+  "wall": {
+   "x": -12.75,
+   "y": -7.28,
+   "z0": 0,
+   "h": 2.8,
+   "w": 5.2,
+   "nx": -1,
+   "ny": 0
+  }
+ },
+ {
+  "oldId": "c1797090332428",
+  "file": "c1797090332428.jpg",
+  "fit": "fill",
+  "text": "",
+  "zone": "הדברים האדומים מדרום לויצמן",
+  "wall": {
+   "x": -12.75,
+   "y": -27.65,
+   "z0": 0.1,
+   "h": 2.7,
+   "w": 3.59,
+   "nx": -1,
+   "ny": 0,
+   "id": "w-128_-277_-9_0"
+  }
+ },
+ {
+  "oldId": "w-76_-47_0_9",
+  "file": "w-76_-47_0_9.jpg",
+  "fit": "fill",
+  "text": "",
+  "zone": "הבניין האמצעי – המעקה האדום",
+  "wall": {
+   "x": -7.63,
+   "y": -4.72,
+   "z0": 0,
+   "h": 2.8,
+   "w": 10.3,
+   "nx": 0,
+   "ny": 1,
+   "id": "w-76_-47_0_9"
+  }
+ },
+ {
+  "oldId": "w-25_-270_9_0",
+  "file": "w-25_-270_9_0.jpg",
+  "fit": "fill",
+  "text": "",
+  "zone": "הרצועה הדרומית",
+  "wall": {
+   "x": -2.5,
+   "y": -27.245,
+   "z0": 0,
+   "h": 2.8,
+   "w": 4.39,
+   "nx": 1,
+   "ny": 0,
+   "id": "w-25_-270_9_0"
+  }
+ },
+ {
+  "oldId": "w-25_-72_9_0",
+  "file": "w-25_-72_9_0.jpg",
+  "fit": "fill",
+  "text": "",
+  "zone": "הבניין האמצעי – הצד שליד המגרש",
+  "wall": {
+   "x": -2.5,
+   "y": -7.17,
+   "z0": 0,
+   "h": 2.8,
+   "w": 4.94,
+   "nx": 1,
+   "ny": 0,
+   "id": "w-25_-72_9_0"
+  }
+ },
+ {
+  "oldId": "w-25_-121_9_0",
+  "file": "w-25_-121_9_0.jpg",
+  "fit": "fill",
+  "text": "",
+  "zone": "הבניין האמצעי – הקיר לכיוון הדשאים",
+  "wall": {
+   "x": -2.5,
+   "y": -12.12,
+   "z0": 0,
+   "h": 2.8,
+   "w": 4.94,
+   "nx": 1,
+   "ny": 0,
+   "id": "w-25_-121_9_0"
+  }
+ },
+ {
+  "oldId": "w-25_-171_9_0",
+  "file": "w-25_-171_9_0.jpg",
+  "fit": "fill",
+  "text": "",
+  "zone": "הבניין האמצעי – הקיר לכיוון הדשאים",
+  "wall": {
+   "x": -2.5,
+   "y": -17.07,
+   "z0": 0,
+   "h": 2.8,
+   "w": 4.94,
+   "nx": 1,
+   "ny": 0,
+   "id": "w-25_-171_9_0"
+  }
+ },
+ {
+  "oldId": "w-25_-220_9_0",
+  "file": "w-25_-220_9_0.jpg",
+  "fit": "fill",
+  "text": "",
+  "zone": "הבניין האמצעי – הקיר לכיוון הדשאים",
+  "wall": {
+   "x": -2.5,
+   "y": -21.75,
+   "z0": 0,
+   "h": 2.8,
+   "w": 4.4,
+   "nx": 1,
+   "ny": 0,
+   "id": "w-25_-220_9_0"
+  }
+ },
+ {
+  "oldId": "w-76_-294_0_-9",
+  "file": "w-76_-294_0_-9.jpg",
+  "fit": "fill",
+  "text": "",
+  "zone": "הבניין האמצעי – הצד הדרומי",
+  "wall": {
+   "x": -7.63,
+   "y": -29.44,
+   "z0": 0.1,
+   "h": 2.7,
+   "w": 10.3,
+   "nx": 0,
+   "ny": -1,
+   "id": "w-76_-294_0_-9"
+  }
+ },
+ {
+  "oldId": "w-310_198_9_0",
+  "file": "w-310_198_9_0.jpg",
+  "fit": "fill",
+  "text": "",
+  "zone": "הצריף הלבן (צפון־מערב)",
+  "wall": {
+   "x": -30.96,
+   "y": 19.83,
+   "z0": 0,
+   "h": 2.6,
+   "w": 6,
+   "nx": 1,
+   "ny": 0,
+   "id": "w-310_198_9_0"
+  },
+  "off": 0.09,
+  "grid": {
+   "wu": [
+    0,
+    0.317,
+    0.683,
+    1
+   ],
+   "iu": [
+    0,
+    0.206,
+    0.792,
+    1
+   ],
+   "wv": [
+    0,
+    0.385,
+    0.788,
+    1
+   ],
+   "iv": [
+    0,
+    0.334,
+    0.737,
+    1
+   ],
+   "hole": [
+    1,
+    1
+   ]
+  }
+ },
+ {
+  "oldId": "w179_-94_9_0",
+  "file": "w179_-94_9_0.jpg",
+  "fit": "fill",
+  "text": "",
+  "zone": "השירותים והשוקת",
+  "wall": {
+   "x": 17.9,
+   "y": -9.39,
+   "z0": 0,
+   "h": 2.4,
+   "w": 1.95,
+   "nx": 1,
+   "ny": 0,
+   "id": "w179_-94_9_0"
+  }
+ },
+ {
+  "oldId": "w179_-135_9_0",
+  "file": "w179_-135_9_0.jpg",
+  "fit": "fill",
+  "text": "",
+  "zone": "השירותים והשוקת",
+  "wall": {
+   "x": 17.9,
+   "y": -13.54,
+   "z0": 0,
+   "h": 2.4,
+   "w": 1.95,
+   "nx": 1,
+   "ny": 0,
+   "id": "w179_-135_9_0"
+  }
+ },
+ {
+  "oldId": "w-260_20_0_9",
+  "file": "w-260_20_0_9.jpg",
+  "fit": "fill",
+  "text": "",
+  "zone": "הבניין האדום – הקצה הצפוני",
+  "wall": {
+   "x": -23.65,
+   "y": 2.06,
+   "z0": 0.15,
+   "h": 3.9,
+   "w": 4.41,
+   "nx": 0,
+   "ny": 1,
+   "id": "w-260_20_0_9"
+  }
+ },
+ {
+  "oldId": "w-209_-20_9_0",
+  "file": "w-209_7_9_0.jpg",
+  "fit": "fill",
+  "text": "",
+  "zone": "המחסן – מימין לדלת",
+  "wall": {
+   "x": -20.9,
+   "y": 0.7,
+   "z0": 0.0,
+   "h": 2.12,
+   "w": 2.52,
+   "nx": 1,
+   "ny": 0,
+   "id": "w-209_7_9_0"
+  }
+ },
+ {
+  "oldId": "w-209_-204_9_0",
+  "file": "w-209_-212_9_0.jpg",
+  "fit": "fill",
+  "text": "הלהקה – על כל הקיר (במקום I Came)",
+  "wall": {
+   "x": -20.9,
+   "y": -21.24,
+   "z0": -0.0,
+   "h": 4.4,
+   "w": 3.6,
+   "nx": 1.0,
+   "ny": 0.0,
+   "id": "w-209_-212_9_0"
+  }
+ },
+ {
+  "oldId": "w-209_-173_9_0",
+  "file": "w-209_-173_9_0.jpg",
+  "fit": "fill",
+  "text": "NA-C EMPIRE באנר",
+  "wall": {
+   "x": -20.9,
+   "y": -17.32,
+   "z0": 1.25,
+   "h": 1.97,
+   "w": 3.94,
+   "nx": 1.0,
+   "ny": 0.0,
+   "id": "w-209_-173_9_0"
+  }
+ },
+ {
+  "oldId": "w-209_-105_9_0",
+  "file": "w-209_-110_9_0.jpg",
+  "fit": "fill",
+  "text": "הנשיא זה הכי אח׳ – על כל הקיר",
+  "wall": {
+   "x": -20.9,
+   "y": -11.02,
+   "z0": -0.0,
+   "h": 4.4,
+   "w": 8.38,
+   "nx": 1.0,
+   "ny": 0.0,
+   "id": "w-209_-110_9_0"
+  }
+ },
+ {
+  "oldId": "w-254_-251_0_-9",
+  "file": "w-254_-251_0_-9.jpg",
+  "fit": "fill",
+  "text": "נשיא אימפריה – דרקון",
+  "wall": {
+   "x": -25.38,
+   "y": -25.14,
+   "z0": -0.0,
+   "h": 4.4,
+   "w": 8.96,
+   "nx": -0.0,
+   "ny": -1.0,
+   "id": "w-254_-251_0_-9"
+  }
+ },
+ {
+  "oldId": "w-96_-132_-9_0",
+  "file": "w-96_-132_-9_0.jpg",
+  "fit": "fill",
+  "text": "האדם תמיד הרים התחיל בלסחוב אבנים קטנות",
+  "wall": {
+   "x": -9.6,
+   "y": -13.16,
+   "z0": 0.15,
+   "h": 2.65,
+   "w": 6.62,
+   "nx": -1.0,
+   "ny": -0.0,
+   "id": "w-96_-132_-9_0"
+  }
+ },
+ {
+  "oldId": "w-112_-98_0_-9",
+  "file": "w-112_-98_0_-9.jpg",
+  "fit": "fill",
+  "text": "מפת השבט",
+  "wall": {
+   "x": -11.18,
+   "y": -9.85,
+   "z0": 0.15,
+   "h": 2.65,
+   "w": 3.15,
+   "nx": -0.0,
+   "ny": -1.0,
+   "id": "w-112_-98_0_-9"
+  }
+ }
+]</script>
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
+import * as real from './realism.js';               // 2026-12-23: scanned surfaces, baked sky light, wide sun shadow, grass, sky
+import { findTrees } from './foliage.js';
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree; THREE.Mesh.prototype.raycast = acceleratedRaycast;   // fast walls/ground checks (phones)
-const gltfL = new GLTFLoader(); { const dr = new DRACOLoader(); dr.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/'); gltfL.setDRACOLoader(dr); }
+const gltfL = new GLTFLoader(); { const dr = new DRACOLoader(); dr.setDecoderPath(new URL('./draco/', location.href).href); gltfL.setDRACOLoader(dr); }
 // assets are either embedded (base64, local file) or 'url:<file>' next to the page (published site: smaller and lighter on phones)
 async function asset(id, onp) {
   const t = document.getElementById(id).textContent.trim();
@@ -114,22 +520,43 @@ async function asset(id, onp) {
   const out = new Uint8Array(got); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } onp(1);
   return out.buffer;
 }
-if (document.getElementById('glb').textContent.trim().startsWith('url:')) document.getElementById('back').style.display = 'inline-block';
+if (document.getElementById('glb').textContent.trim().startsWith('url:')) ;
 
 const touch = matchMedia('(pointer:coarse)').matches;
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'low-power', preserveDrawingBuffer: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25)); renderer.setSize(innerWidth, innerHeight);
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: false, stencil: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1)); renderer.setSize(innerWidth, innerHeight);
+window.__renderer = renderer;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
+// 2026-12-20 perf: nothing that casts into the sun's shadow map moves (cars and people have their own soft shadows), so the map is drawn only when something changes
+const shadowDirty = window.__shadowDirty = () => { renderer.shadowMap.needsUpdate = true; };
 renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
 document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog('#c8d5e2', 260, 900);
+scene.fog = new THREE.Fog('#c8d5e2', 600, 900);
+// 2026-12-20 atmosphere: real air haze grows smoothly with distance (exponential, like a hazy Tel Aviv day), and still closes fully at the world's edge (900 m)
+THREE.ShaderChunk.fog_fragment = `#ifdef USE_FOG
+  #ifdef FOG_EXP2
+    float fogFactor = 1.0 - exp( - fogDensity * fogDensity * vFogDepth * vFogDepth );
+  #else
+    float fogFactor = max( 1.0 - exp( - max( vFogDepth - 70.0, 0.0 ) * 0.00062 ), smoothstep( fogNear, fogFar, vFogDepth ) );
+  #endif
+  gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor );
+#endif`;
+// gentle colour grade after the neutral tone map: a little contrast and colour, like a camera photo (not a filter look)
+THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 NeutralToneMapping( vec3 color ) {', 'vec3 NeutralToneMapping0( vec3 color ) {') + `
+vec3 NeutralToneMapping( vec3 color ) {      // 2026-12-23: film-like curve (soft shoulder, gentle toe): bright walls and red paint keep detail, shade is not black
+  vec3 x = max( color, vec3( 0.0 ) ) * 0.90;
+  float p0 = max( x.r, max( x.g, x.b ) );
+  x = mix( x, vec3( dot( x, vec3( 0.2126, 0.7152, 0.0722 ) ) ), 0.06 + 0.22 * smoothstep( 0.8, 5.0, p0 ) );
+  vec3 c = ( x * ( 2.51 * x * 0.62 + 0.03 ) ) / ( x * ( 2.43 * x * 0.62 + 0.59 * 0.80 ) + 0.10 );
+  return clamp( c, 0.0, 1.0 );
+}`;
 const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 2000); window.__scene = scene;
 camera.position.set(-60, 55, 60); window.__cam = camera;
 // ---- realistic lighting: real sky (HDRI) lights the scene, sun placed where the HDRI's sun is ----
 const sky = {};   // (old sky dome removed; kept as a name for the note raycast filter)
-const hemi = new THREE.HemisphereLight('#e4f0ff', '#8a7560', .25); scene.add(hemi);
-const sun = new THREE.DirectionalLight('#fff2df', 2.15); sun.castShadow = true;
+const hemi = new THREE.HemisphereLight('#e4f0ff', '#8a7560', .10); scene.add(hemi);
+const sun = new THREE.DirectionalLight('#fff0da', 3.75); sun.castShadow = true;
 sun.shadow.mapSize.set(touch ? 2048 : 4096, touch ? 2048 : 4096);
 Object.assign(sun.shadow.camera, { left: -58, right: 58, top: 58, bottom: -58, near: 10, far: 420 }); sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.05; sun.shadow.radius = 3;
 sun.position.set(-60, 90, 50); scene.add(sun); scene.add(sun.target);
@@ -150,17 +577,43 @@ asset('hdr').then(hb => {
   const lon = (u - .5) * 2 * Math.PI;
   sun.position.set(Math.cos(lon) * Math.cos(lat), Math.sin(lat), Math.sin(lon) * Math.cos(lat)).multiplyScalar(150);
   const pm = new THREE.PMREMGenerator(renderer);
-  scene.environment = pm.fromEquirectangular(tex).texture; scene.background = tex;
-  scene.environmentIntensity = .92; scene.backgroundIntensity = 1.0;
+  scene.environment = pm.fromEquirectangular(tex).texture; scene.background = tex; shadowDirty();
+  scene.environmentIntensity = window.__envK || .80; scene.backgroundIntensity = 1.0; real.U.rSun.value.copy(sun.position).normalize(); real.skyDome(scene);
 }).catch(e => console.warn('sky', e));
 
 // ---- quality toggle: sharper image + finer shadows on strong PCs ----
-let hq = !touch;
-function applyQuality() { renderer.setPixelRatio(Math.min(devicePixelRatio * (hq ? 1.5 : 1), hq ? 2 : 1.25)); renderer.setSize(innerWidth, innerHeight);
-  const sz = hq ? 4096 : 2048; if (sun.shadow.mapSize.x !== sz) { sun.shadow.mapSize.set(sz, sz); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } } }
-window.__setHQ = v => { hq = v; applyQuality(); };
+let hq = false, lvl = 1, res = Math.min(devicePixelRatio, touch ? .86 : 1); /* phones start one step lower */ const setLvl = window.__setLvl = v => { lvl = v; window.__lvl = v; }; setLvl(1);
+function applyQuality() { renderer.setPixelRatio(res); renderer.setSize(innerWidth, innerHeight); }
+function setShadowSize() { const sz = hq ? 3072 : 2048; if (sun.shadow.mapSize.x !== sz) { sun.shadow.mapSize.set(sz, sz); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } shadowDirty(); } }
+const AD = window.__adapt = { ms: [], t: 0, skip: 2, good: 0, share: 1, c: 0, top: 9, up: null, m0: 0, off: false };
+const setShare = v => { AD.share = v; if (window.__people) __people.share(v * (touch ? .42 : 1)); };
+function adapt(raw) {      // looks at the median frame time about once a second: resolution first, then detail and number of people
+  if (AD.off || raw > 250 || raw <= 0) { AD.ms.length = 0; AD.t = 0; return; } AD.ms.push(raw); AD.t += raw; if (AD.t < 900 || AD.ms.length < 12) return;
+  const q = AD.ms.sort((a, b) => a - b), m = q[q.length >> 1], h = q[Math.floor(q.length * .85)], cap = Math.min(devicePixelRatio, hq ? 1.5 : 1.25), set = v => { res = v; applyQuality(); }; AD.ms = []; AD.t = 0; AD.med = m; if (AD.skip-- > 0) return; AD.skip = 0;
+  const crowd = d => { const L = [[1, 1], [.6, 1], [.6, 0], [.4, 0]], k = Math.max(0, Math.min(3, AD.c + d)); if (hq && !k) { AD.c = 0; setShare(1); setLvl(2); return; } AD.c = k; setShare(L[k][0]); setLvl(L[k][1]); };
+  if (m > 20) { AD.good = 0; if (!AD.m0) AD.m0 = m;
+    if (AD.up) { if (AD.up === 'res') { AD.top = AD.was; set(AD.was); } else { AD.lock = true; crowd(1); } AD.up = null; AD.skip = 1; }      // the last step up was too much: back, and not again
+    else if (res > .61) { set(res > .86 ? .86 : res > .73 ? .73 : .6); AD.skip = 1; } else if (AD.c < 3) { crowd(1); AD.skip = 1; }
+    else if (m > AD.m0 * .92) { AD.off = true; set(Math.min(devicePixelRatio, 1)); AD.c = 0; crowd(0); }      // nothing helps: the screen itself is slow (battery saver), so keep the good picture
+  } else if (m < 17.7 && h < 20) { if (++AD.good < 4) return; AD.good = 0; AD.up = null; const top = Math.min(cap, AD.top);
+    if (res < top - .01) { AD.was = res; AD.up = 'res'; set(Math.min(top, res + (res < .95 ? .13 : .1))); AD.skip = 1; } else if (AD.c && !AD.lock) { AD.up = 'c'; crowd(-1); AD.skip = 1; }
+  } else AD.good = 0;
+}
+const envFar = window.__envFar = []; const _v = new THREE.Vector3();
+const texP = Promise.all([real.loadLight(), real.loadDetail(touch)]); real.initGrass({ scene, camera, touch }).then(g => { window.__grass = g; }).catch(e => console.warn('grass', e));
+window.__realU = real.U;
 const orbit = new OrbitControls(camera, renderer.domElement); window.__orbit = orbit;
 orbit.target.set(0, 0, 0); orbit.enableDamping = true; orbit.maxPolarAngle = Math.PI * 0.49; orbit.minDistance = 4; orbit.maxDistance = 320;
+
+// ---- baked shade on the ground (ambient occlusion from Blender, top-down, world XY) + darker wall bottoms ----
+const GAO = { tex: null, p: new THREE.Vector3(-110.0, -110.0, 220.0) };
+const GROUND = /^(env_ground|env_road|rail_bed|asphalt|city|key_red|dirt|grass|gravel|paving|sidewalk|concrete|curb|curb_red|villa_deck|school_base|school_yard_m|school_front_m|line_red|line_black|tribe_emblem|store_floor|star_tile|kiosk_floor|wc_tile|stone_light|dimgray)(\.\d+)?$/;
+const gaoU = { gaoMap: { value: null }, gaoP: { value: GAO.p } }; window.__gao = gaoU;
+const aoPatch = real.patch;   // 2026-12-23: the ground shade moved into realism.js together with the new surface look
+asset('gao').then(buf => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = URL.createObjectURL(new Blob([buf], { type: 'image/jpeg' })); })).then(im => {
+  const t = new THREE.Texture(im); t.colorSpace = THREE.NoColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.needsUpdate = true;
+  gaoU.gaoMap.value = t; real.U.gaoMap.value = t; if (tribeRoot) tribeRoot.traverse(o => { if (o.isMesh) [].concat(o.material).forEach(m => { m.needsUpdate = true; }); });
+}).catch(e => console.warn('gao', e));
 
 // load embedded model
 const loadT = document.getElementById('loadT'), loadB = document.getElementById('loadB');
@@ -169,189 +622,192 @@ asset('glb', p => { loadB.style.width = Math.round(p * 100) + '%'; loadT.textCon
   g.scene.traverse(o => {
     if (o.isMesh) {
       o.castShadow = true; o.receiveShadow = true;
+      if (/^env_(leaf|bark).*__-?\d+_-?\d+$/.test(o.name)) envFar.push(o);
+      if (/^env_/.test(o.name)) {     // real neighbourhood tiles: only the ones near the tribe cast shadows (shadow map covers +-58 m anyway)
+        o.geometry.computeBoundingSphere(); const c = o.geometry.boundingSphere.center.clone().applyMatrix4(o.matrixWorld);
+        if (Math.hypot(c.x, c.z) - o.geometry.boundingSphere.radius > 290) o.castShadow = false;   // (was 60: the wide shadow map now covers the neighbourhood; both maps are drawn only once)
+        
+      }
       const ms = Array.isArray(o.material) ? o.material : [o.material];
-      ms.forEach(m => { m.side = THREE.DoubleSide; if (m.map) m.map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      ms.forEach(m => { aoPatch(m); real.tune(o, m, renderer.capabilities.getMaxAnisotropy()); m.side = THREE.DoubleSide; if (m.map) m.map.anisotropy = renderer.capabilities.getMaxAnisotropy();
         if (/glass|nb_windows|villa_win/.test(m.name)) { m.roughness = .06; m.metalness = .1; m.envMapIntensity = 1.8; }
         else if (/pool/.test(m.name)) { m.roughness = .05; m.envMapIntensity = 1.5; }
+        else if (/^bike_path/.test(m.name)) { m.color.setRGB(.75, 2.7, 1.25); }   // bike path on the sidewalk across the gate: green asphalt with white lines (user)
+        else if (/^chainlink/.test(m.name)) {   // 2026-12-20: wire-mesh fence across the gate: see-through diamond mesh (the export has no alpha, so the mask loads here)
+          if (!window.__chainTex) { window.__chainTex = new THREE.TextureLoader().load('chainlink.png'); __chainTex.wrapS = __chainTex.wrapT = THREE.RepeatWrapping; __chainTex.anisotropy = 8; __chainTex.colorSpace = THREE.NoColorSpace; }
+          m.alphaMap = __chainTex; m.transparent = true; m.depthWrite = false; m.metalness = .55; m.roughness = .45; o.castShadow = false; o.renderOrder = 2; m.needsUpdate = true; }
         else if (/^leaf/.test(m.name)) { m.roughness = .85; m.envMapIntensity = .6; }
         else if (/planks|red_paint|key_red|wood_red|roof/.test(m.name)) { m.roughness = Math.max(m.roughness, .88); m.envMapIntensity = .35; }   // no sky sheen turning reds pink at grazing angles
         else if (/paint|steel|pole|frame|wire|bench|stool|cable/.test(m.name)) { m.roughness = Math.min(m.roughness, .5); }
       });
     }
   });
-  scene.add(g.scene); tribeRoot = g.scene; document.getElementById('load').remove(); loadHamiel(); if (window.gtag) gtag('event', 't3d_loaded', { secs: Math.round(performance.now() / 1000) });
-  { const ms = []; g.scene.traverse(o => { if (o.isMesh) ms.push(o); }); const step = () => { const t = performance.now(); while (ms.length && performance.now() - t < 12) { const o = ms.pop(); try { o.geometry.computeBoundsTree(); } catch (e) {} } if (ms.length) setTimeout(step, 0); }; setTimeout(step, 300); }
+  const found = findTrees(g.scene);               // every crown blob -> a real tree in the same place (foliage.js); the blobs stay, invisible, for flying / clicking
+  staticBatch(g.scene);
+  scene.add(g.scene); tribeRoot = g.scene; shadowDirty(); for (const ms of [800, 3000, 8000]) setTimeout(shadowDirty, ms); 
+  const say = t => { loadT.textContent = t; }, T0 = performance.now(), prog = { f: 0, n: 8 }, tick = () => { prog.f++; loadB.style.width = Math.round(100 * prog.f / prog.n) + '%'; }; say('שותל את העצים…'); loadB.style.width = '4%';
+  const job = p => p.catch(e => { console.warn('load', e); return null; }).finally(tick), imp = (f, k) => job(import(f).then(k));
+  const navP = import('./walk.js').then(async W => { const nav = window.__nav = await W.loadNav(); walkUI(W, nav); return nav; });
+  const jobs = [ job(texP),
+    imp('./life.js', m => m.initLife({ scene, camera, renderer, sun, hemi, touch, root: g.scene }).then(L => { window.__life = L; lifeUI(L, m); })),
+    imp('./foliage.js', m => m.initFoliage({ root: g.scene, scene, camera, renderer, touch, found }).then(f => { window.__foliage = f; say('בונה את מתקני החנוכיון…'); })).then(() => { if (!window.__foliage) g.scene.traverse(o => { if (o.userData.hq) o.visible = true; }); }),
+    imp('./hk.js', m => m.initHK({ scene, camera, renderer, touch }).then(H => { window.__hk = H; hkUI(H, m); say('מזמין את החניכים וההורים…'); })).then(() => { if (!window.__hk) document.getElementById('bHK').style.display = document.getElementById('bHKs').style.display = 'none'; }),
+    imp('./town.js', m => m.initTown({ scene, camera, touch }).then(t => { window.__town = t; })),
+    imp('./cars.js', m => m.initCars({ scene, camera, renderer, touch }).then(t => { window.__traffic = t; })),
+    imp('./people.js', async m => { const [nav, c] = await Promise.all([navP, fetch('hk/crowd.json').then(r => r.json())]); const P = await m.initPeople({ scene, camera, touch, nav, renderer, list: m.crowdList(c) }); window.__people = P; setShare(1); if (window.__hk && !__hk.on) P.set(false); }),
+    job(new Promise(res => { const ms = []; g.scene.traverse(o => { if (o.isMesh) ms.push(o); }); const step = () => { const t = performance.now(); while (ms.length && performance.now() - t < 24) { const o = ms.pop(); try { o.geometry.computeBoundsTree(); } catch (e) {} } if (ms.length) setTimeout(step, 0); else res(); }; setTimeout(step, 100); })) ];
+  const open_ = async () => { if (!loading) return; say('עוד שנייה…'); await new Promise(r => setTimeout(r, 30)); try { await warm(); } catch (e) { console.warn('warm', e); } loading = false; const L = document.getElementById('load'); if (L) L.remove(); console.log('ready', Math.round(performance.now() - T0), 'ms'); };
+  Promise.all(jobs).then(open_); setTimeout(open_, 90000); if (window.gtag) gtag('event', 't3d_loaded', { secs: Math.round(performance.now() / 1000) });
 }, e => { loadT.textContent = 'שגיאה בטעינה: ' + e.message; }); })
 .catch(e => { loadT.textContent = 'לא הצלחנו לטעון את השבט. בדקו את החיבור ונסו שוב.'; console.warn(e); });
 
-let tribeRoot = null;
-// ================= FLY WITH HAMIEL (the tribe's devil mascot) =================
-let flying = false, mixer = null, hAct = null, idleAct = null, flyAct = null; const hGroup = new THREE.Group(); hGroup.visible = false; scene.add(hGroup);
-const HOME = new THREE.Vector3(-8, 13, 8);          // where he hovers when nobody is flying him (over the plaza)
-window.__hd = () => ({ w: hv.wFly, sp: hv.speed, fw: flyAct && flyAct.getEffectiveWeight(), iw: idleAct && idleAct.getEffectiveWeight() });
-const hv = { pos: HOME.clone(), yaw: Math.PI * .75, speed: 0, vy: 0, bank: 0, pitch: 0, ground: 0, t: 0 };
-function loadHamiel() { if (document.getElementById('hamiel').textContent.trim().length < 5) return;
-asset('hamiel').then(hbin => gltfL.parse(hbin, '', g => {
-  const HS = .62;   // ~1.6 m tall, like a person next to the tribe's buildings
-  const m = g.scene; m.scale.setScalar(HS); m.position.y = -.9 * HS;      // pivot near his chest, so he banks around his centre
-  // comic (cel) shading like the drawing: three flat tones + the black ink outline
-  const grad = new THREE.DataTexture(new Uint8Array([105, 105, 105, 255, 185, 185, 185, 255, 255, 255, 255, 255]), 3, 1); grad.minFilter = grad.magFilter = THREE.NearestFilter; grad.needsUpdate = true;
-  const conv = mm => { if (mm.name === 'ink') return new THREE.MeshBasicMaterial({ color: 0x000000 });
-    const t = new THREE.MeshToonMaterial({ color: mm.color, map: mm.map, gradientMap: grad }); t.name = mm.name; return t; };
-  m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; o.material = Array.isArray(o.material) ? o.material.map(conv) : conv(o.material); } });
-  hGroup.add(m); hGroup.visible = true;
-  mixer = new THREE.AnimationMixer(m);
-  const clip = n => g.animations.find(a => a.name === n);
-  if (clip('idle')) { idleAct = mixer.clipAction(clip('idle')); idleAct.play(); }
-  if (clip('fly')) { flyAct = mixer.clipAction(clip('fly')); flyAct.play(); flyAct.setEffectiveWeight(0); }
-  hAct = idleAct;
-})).catch(e => console.warn('hamiel', e)); }
-const hRay = new THREE.Raycaster(); hRay.firstHitOnly = true; const DOWN = new THREE.Vector3(0, -1, 0); let rayN = 0;
-const flyPad = document.getElementById('flyPad'); const padHold = { up: false, dn: false };
-for (const [id, k] of [['fUp', 'up'], ['fDn', 'dn']]) { const b = document.getElementById(id);
-  b.addEventListener('pointerdown', e => { padHold[k] = true; e.preventDefault(); }); for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, () => padHold[k] = false); }
-function startFly() {
-  if (!hGroup.children.length) { setHint('חמיאל עוד בדרך… נסו שוב עוד רגע'); setTimeout(() => { if (!flying) setHint(''); }, 2500); return; }
-  document.body.classList.add('moving'); if (window.gtag) gtag('event', 't3d_fly');
-  if (walking) stopWalk(); if (document.activeElement) document.activeElement.blur(); flying = true; orbit.enabled = false;
-  hv.speed = 0; hv.vy = 0;
-  camera.position.copy(hv.pos).add(new THREE.Vector3(-Math.sin(hv.yaw) * 8, 3, -Math.cos(hv.yaw) * 8));
-  if (touch) { flyPad.style.display = 'flex'; setHint('אצבע בצד שמאל: לטוס ולפנות · ⬆⬇ לעלות ולרדת'); }
-  else setHint('W/S קדימה-אחורה · A/D לפנות · רווח לעלות · Shift לרדת (אפשר עד הקרקע) · Esc ליציאה');
+let tribeRoot = null, loading = true;
+// everything is sent to the graphics card once, while the loading screen is still up: nothing hitches later when a tree, a person or a lamp comes into view for the first time
+async function warm() {
+  const back = [], eye = camera.position.clone(); scene.traverse(o => { const v = o.visible, f = o.frustumCulled; if (o.name === 'people' || o.isPoints || (o.isMesh && [].concat(o.material)[0].blending === THREE.AdditiveBlending)) { o.visible = true; } if (o.isMesh || o.isPoints) o.frustumCulled = false; if (v !== o.visible || f !== o.frustumCulled) back.push([o, v, f]); });
+  if (window.__foliage) __foliage.update(0); if (window.__traffic) for (let i = 0; i < 3; i++) __traffic.update(.02); real.captureFar({ renderer, scene, camera, sun, touch }); shadowDirty(); try { await Promise.race([renderer.compileAsync(scene, camera), new Promise(r => setTimeout(r, 15000))]); } catch (e) {}
+  renderer.render(scene, camera); for (const [o, v, f] of back) { o.visible = v; o.frustumCulled = f; }
+  for (const [p, t] of [[[-15.7, 1.9, 38], [-15.6, 2, 0]], [[-5, 2.6, -4], [-5, 3, -20]]]) { camera.position.set(...p); camera.lookAt(...t); camera.updateMatrixWorld(); for (const k of ['__foliage', '__people', '__hk']) if (window[k]) window[k].update(.01); if (window.__grass) __grass.update(); renderer.render(scene, camera); await new Promise(r => setTimeout(r, 0)); }
+  // how fast is this computer? measured now, so the first second is already smooth
+  { const gl = renderer.getContext(), b = new Uint8Array(4), tm = () => { const t = performance.now(); renderer.render(scene, camera); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); return performance.now() - t; }; tm(); const ms = Math.min(tm(), tm(), tm()); AD.first = ms;
+    const pick = ms < 12 ? [1, 0] : ms < 15 ? [.86, 0] : ms < 20 ? [.73, 0] : ms < 28 ? [.6, 1] : ms < 45 ? [.6, 2] : [.6, 3]; res = Math.min(devicePixelRatio, pick[0]); applyQuality(); AD.c = pick[1]; setShare([1, .6, .6, .4][AD.c]); setLvl(AD.c > 1 ? 0 : 1); console.log('frame', ms.toFixed(1), 'ms, start at', pick.join(' ')); }
+  camera.position.copy(eye); orbit.update();
 }
-function stopFly() { flying = false; flyPad.style.display = 'none'; setHint(''); if (!walking) document.body.classList.remove('moving'); joyOff(); }
-document.getElementById('bFly').onclick = startFly;
-addEventListener('keydown', e => { if (!flying) return; if (e.code === 'Escape') { stopFly(); stopWalk(); } if (e.code === 'Space' && e.target.tagName !== 'TEXTAREA') e.preventDefault(); });
-function updateHamiel(dt) {
-  if (!hGroup.children.length) return;
-  hv.t += dt;
-  if (flying) {
-    let mx = 0, mz = 0, up = 0;
-    if (keys.KeyW || keys.ArrowUp) mz += 1; if (keys.KeyS || keys.ArrowDown) mz -= 1;
-    if (keys.KeyD || keys.ArrowRight) mx += 1; if (keys.KeyA || keys.ArrowLeft) mx -= 1;
-    if (keys.Space || padHold.up) up += 1; if (keys.ShiftLeft || keys.ShiftRight || keys.KeyC || padHold.dn) up -= 1;
-    for (const id in tp) { const p = tp[id]; if (p.left) { mx += Math.max(-1, Math.min(1, (p.x - p.sx) / 70)); mz += Math.max(-1, Math.min(1, -(p.y - p.sy) / 70)); } }
-    hv.speed += ((mz > 0 ? 15 : mz < 0 ? -5 : 0) * Math.abs(mz) - hv.speed) * (1 - Math.exp(-2.2 * dt));
-    hv.vy += (up * 7 - hv.vy) * (1 - Math.exp(-4 * dt));
-    hv.yaw -= mx * 1.7 * dt;
-    // move, but don't fly through walls: look ahead along the motion and stop at a wall
-    const step = new THREE.Vector3(Math.sin(hv.yaw) * hv.speed * dt, 0, Math.cos(hv.yaw) * hv.speed * dt);
-    if (tribeRoot && step.lengthSq() > 1e-8) {
-      const dir = step.clone().normalize(); let blocked = false;
-      for (const hy of [-.3, .25]) {           // at his feet level and chest level
-        hRay.set(new THREE.Vector3(hv.pos.x, hv.pos.y + hy, hv.pos.z), dir); hRay.far = step.length() + .6;
-        if (hRay.intersectObject(tribeRoot, true).length) blocked = true;
-      }
-      if (blocked) hv.speed *= .2; else hv.pos.add(step);
-    } else hv.pos.add(step);
-    hv.pos.y += hv.vy * dt;
-    if ((rayN++ % 3) === 0 && tribeRoot) {        // what is right under him (from his own height, so he can fly under the canopy and trees)
-      hRay.set(new THREE.Vector3(hv.pos.x, hv.pos.y + .3, hv.pos.z), DOWN); hRay.far = 200;
-      const h = hRay.intersectObject(tribeRoot, true)[0]; hv.ground = h ? h.point.y : 0;
-      hRay.set(new THREE.Vector3(hv.pos.x, hv.pos.y, hv.pos.z), new THREE.Vector3(0, 1, 0)); hRay.far = 1.0;   // ceiling above him
-      hv.ceil = hRay.intersectObject(tribeRoot, true).length ? hv.pos.y : null;
-    }
-    if (hv.ceil !== null && hv.ceil !== undefined && hv.vy > 0) hv.pos.y = Math.min(hv.pos.y, hv.ceil);
-    hv.pos.y = Math.min(90, Math.max(hv.ground + .62, hv.pos.y));     // low enough to cruise just above the ground
-    hv.pos.x = Math.max(-170, Math.min(170, hv.pos.x)); hv.pos.z = Math.max(-170, Math.min(170, hv.pos.z));
-    hv.bank += (-mx * .55 * Math.min(1, .3 + Math.abs(hv.speed) / 15) - hv.bank) * (1 - Math.exp(-4 * dt));
-    hv.pitch += (-hv.vy * .05 - hv.pitch) * (1 - Math.exp(-3 * dt));   // the 'fly' animation already lays him flat
-    hGroup.position.copy(hv.pos);
-    // chase camera behind and a little above him
-    const back = new THREE.Vector3(-Math.sin(hv.yaw), 0, -Math.cos(hv.yaw));
-    const alt = hv.pos.y - hv.ground;                 // lower and closer camera when he flies low between the buildings
-    const want = hv.pos.clone().addScaledVector(back, (alt < 3 ? 3.0 : 4.6) + Math.abs(hv.speed) * .07).add(new THREE.Vector3(0, Math.min(2.6 + hv.wFly * .6, .9 + alt * .6), 0));
-    if (tribeRoot) {                                    // keep the camera out of walls and roofs: pull it in front of whatever is between
-      const from = new THREE.Vector3(hv.pos.x, hv.pos.y + .5, hv.pos.z), d = want.clone().sub(from), L = d.length();
-      hRay.set(from, d.normalize()); hRay.far = L; const hit = hRay.intersectObject(tribeRoot, true)[0];
-      if (hit) want.copy(from).addScaledVector(d, Math.max(.6, hit.distance - .35));
-    }
-    camera.position.lerp(want, 1 - Math.exp(-6 * dt)); camera.position.y = Math.max(camera.position.y, hv.ground + .5);
-    camera.lookAt(hv.pos.x, hv.pos.y + .5, hv.pos.z);
-    hv.wFly = (hv.wFly || 0) + (Math.min(1, Math.abs(hv.speed) / 5) - (hv.wFly || 0)) * (1 - Math.exp(-3 * dt));
-    if (flyAct) { flyAct.setEffectiveWeight(hv.wFly); idleAct.setEffectiveWeight(1 - hv.wFly); flyAct.timeScale = .8 + Math.abs(hv.speed) * .03; }
-  } else {
-    // idle: hover over the plaza, turning slowly
-    hv.pos.lerp(HOME, 1 - Math.exp(-1.5 * dt)); hv.bank *= .95; hv.pitch *= .95;
-    hGroup.position.set(hv.pos.x, hv.pos.y + Math.sin(hv.t * 1.3) * .25, hv.pos.z);
-    hv.yaw += dt * .25; hv.wFly = (hv.wFly || 0) * .95; if (flyAct) { flyAct.setEffectiveWeight(hv.wFly); idleAct.setEffectiveWeight(1 - hv.wFly); }
+// 2026-12-20 static batching: the model came as ~700 separate meshes -> ~590 draw calls a frame, 14 ms of CPU just to issue them on a laptop (35 fps whatever the resolution).
+// Meshes that never move and share a material (and shadow flags) are merged per 90 m cell into one mesh, once at load. Looks identical; cells keep frustum culling.
+function staticBatch(root) {
+  const BCELL = +(new URLSearchParams(location.search).get('cell') || 90); if (BCELL <= 0) return;
+  const t0 = performance.now(); root.updateMatrixWorld(true);
+  const uses = new Map(); root.traverse(o => { if (o.isMesh) uses.set(o.geometry, (uses.get(o.geometry) || 0) + 1); });
+  const groups = new Map(); let n0 = 0;
+  root.traverse(o => {
+    if (!o.isMesh) return; n0++;
+    if (o.isSkinnedMesh || o.isInstancedMesh || o.morphTargetInfluences || Array.isArray(o.material) || o.renderOrder || o.material.transparent || !o.visible) return;
+    const geo = o.geometry, at = geo.attributes; if (!at.position || !(at.position.array instanceof Float32Array)) return;
+    if (Object.values(at).some(a => a.isInterleavedBufferAttribute) || Object.keys(geo.morphAttributes).length) return;
+    if (!geo.boundingSphere) geo.computeBoundingSphere(); const c = geo.boundingSphere.center.clone().applyMatrix4(o.matrixWorld);
+    const sig = Object.keys(at).sort().map(k => k + at[k].itemSize + (at[k].normalized ? 'n' : '') + at[k].array.constructor.name).join('|') + (geo.index ? 'I' : 'N');
+    const key = o.material.uuid + '|' + (+o.castShadow) + (+o.receiveShadow) + '|' + Math.floor(c.x / BCELL) + ',' + Math.floor(c.z / BCELL) + '|' + sig;
+    let L = groups.get(key); if (!L) groups.set(key, L = []); L.push(o);
+  });
+  let merged = 0, made = 0;
+  for (const L of groups.values()) {
+    if (L.length < 2) continue;
+    const geos = L.map(o => { const gg = o.geometry.clone(); gg.applyMatrix4(o.matrixWorld); return gg; });
+    let mg = null; try { mg = mergeGeometries(geos, false); } catch (e) { mg = null; }
+    geos.forEach(x => x.dispose()); if (!mg) continue;
+    mg.computeBoundingSphere(); mg.computeBoundingBox();
+    const m = new THREE.Mesh(mg, L[0].material); m.castShadow = L[0].castShadow; m.receiveShadow = L[0].receiveShadow;
+    m.name = L[0].name.replace(/__-?\d+_-?\d+$/, '') + '__batch' + made; m.userData.batched = L.length; root.add(m); made++;
+    for (const o of L) { o.parent.remove(o); if (uses.get(o.geometry) === 1) o.geometry.dispose(); merged++; }
   }
-  hGroup.rotation.set(hv.pitch, hv.yaw, hv.bank, 'YXZ');
-  if (mixer) mixer.update(dt);
+  envFar.length = 0; root.traverse(o => { if (o.isMesh && /^env_(leaf|bark)/.test(o.name)) envFar.push(o); });
+  console.log(`static batching: ${n0} meshes -> ${n0 - merged + made} (${merged} merged into ${made}), ${Math.round(performance.now() - t0)} ms`);
 }
-// walk mode
-let walking = false; const keys = {}; let yaw = 0, pitch = 0;
-const hint = document.getElementById('hint'), cross = document.getElementById('cross');
-function setHint(t) { hint.textContent = t; hint.style.display = t ? 'block' : 'none'; }
-function startWalk() {
-  if (flying) stopFly();
-  walking = true; orbit.enabled = false; document.body.classList.add('moving');
-  camera.position.set(-18.6, 1.7, 33);
-  yaw = Math.atan2(-(-18.2 + 18.6), -(6 - 33)); pitch = 0;
-  if (touch) { setHint('אצבע בצד שמאל: ללכת · גרירה בצד ימין: להסתכל'); setTimeout(() => { if (walking) setHint(''); }, 7000); }
-  else { document.body.requestPointerLock(); setHint('W A S D או החיצים ללכת · שיפט לרוץ · Esc ליציאה'); cross.style.display = 'block'; }
+// ================= PLAYSTATION / ANY GAMEPAD (2026-12-20) =================
+// Chrome sees a PS4 / PS5 controller over USB or Bluetooth (standard mapping). Polled once per frame, before the flight step.
+// left stick: walk · right stick: look · R1: run · X: start walking · O: stop
+const GP = { on: false, lx: 0, ly: 0, rx: 0, ry: 0, l2: 0, r2: 0, r1: 0, prev: [], camYaw: 0, camUp: 0 };
+function padStick(x, y) {            // radial dead zone (no drift) + soft curve: small pushes = fine control, full push = full speed
+  const m = Math.hypot(x, y), d = .13; if (m < d) return [0, 0];
+  const k = Math.min(1, (m - d) / (1 - d)), c = .6 * k + .4 * k * k; return [x / m * c, y / m * c];
 }
-function stopWalk() {
-  walking = false; orbit.enabled = true; cross.style.display = 'none'; setHint(''); if (!flying) document.body.classList.remove('moving'); joyOff();
-  camera.position.set(-60, 55, 60); orbit.target.set(0, 0, 0); orbit.update();
+function pollPad() {
+  const ps = navigator.getGamepads ? navigator.getGamepads() : []; let g = null;
+  for (const p of ps) if (p && p.connected && (!g || p.mapping === 'standard')) g = p;
+  if (!g) { if (GP.on) { GP.on = false; GP.lx = GP.ly = GP.rx = GP.ry = GP.l2 = GP.r2 = GP.r1 = 0; } return; }
+  if (!GP.on) { GP.on = true; if (!walking) { setHint('🎮 השלט מחובר: X כדי ללכת בשבט'); setTimeout(() => { if (!walking) setHint(''); }, 5000); } if (window.gtag) gtag('event', 't3d_gamepad'); }
+  const a = g.axes, bv = i => { const b = g.buttons[i]; return b ? (b.value || (b.pressed ? 1 : 0)) : 0; };
+  [GP.lx, GP.ly] = padStick(a[0] || 0, a[1] || 0); [GP.rx, GP.ry] = padStick(a[2] || 0, a[3] || 0);
+  const trig = v => Math.max(0, (v - .05) / .95);
+  GP.l2 = trig(bv(6)); GP.r2 = trig(bv(7)); GP.r1 = bv(5) > .5 ? 1 : 0;
+  const down = i => bv(i) > .5 && !GP.prev[i];
+  if (down(0) && !walking && !document.body.classList.contains('touring')) startWalk();
+  if ((down(1) || down(8)) && walking) stopWalk();
+  GP.prev = g.buttons.map(b => b.pressed || b.value > .5);
 }
+addEventListener('gamepadconnected', () => pollPad());
+// ================= TIME OF DAY, SOUND, TOUR (life.js) =================
+function lifeUI(L, m) {
+  const bT = document.getElementById('bTime'), bS = document.getElementById('bSnd'), NM = { day: '☀️ יום (לחץ לשקיעה)', eve: '🌇 שקיעה (לחץ ללילה)', night: '🌙 לילה (לחץ ליום)' };
+  L.onmode = k => { bT.textContent = NM[k]; }; L.onmode('day'); L.setTime('eve', true);   /* the user wants it at sunset */ bT.onclick = () => { L.next(); if (window.gtag) gtag('event', 't3d_time'); };
+  const lab = () => { bS.textContent = L.sound.on ? '🔊 צלילים: פועלים' : '🔇 צלילים: כבויים'; }; bS.onclick = () => { L.sound.set(!L.sound.on); lab(); }; lab();
+  const tb = document.getElementById('bTour'); tb.onclick = async () => {
+    if (!L.tour) { try { const stops = await fetch('tour.json').then(r => r.json()); L.tour = m.makeTour({ camera, orbit, stops, el: document.getElementById('tour'), onEnd: () => { if (L.hkBack && window.__hk) { L.hkBack = 0; __hk.show(true); } orbit.enabled = true; camera.position.set(-60, 55, 60); orbit.target.set(0, 0, 0); orbit.update(); } }); } catch (e) { console.warn('tour', e); return; } }
+    if (walking) stopWalk(); if (document.activeElement) document.activeElement.blur(); { const was = window.__hk && __hk.on; if (was) { __hk.show(false); L.hkBack = 1; } } L.tour.start(); if (window.gtag) gtag('event', 't3d_tour'); };
+  addEventListener('keydown', e => { if (!L.tour || !L.tour.on) return; if (e.code === 'Escape') L.tour.stop(); if (e.code === 'ArrowLeft') L.tour.go(L.tour.i + 1); if (e.code === 'ArrowRight') L.tour.go(L.tour.i - 1); });
+}
+// ================= HANUKKAH 2026 STRUCTURES AND THEIR TOUR (hk.js) =================
+function hkUI(H, m) {
+  const far = () => { shadowDirty(); real.captureFar({ renderer, scene, camera, sun, touch }); }, b = document.getElementById('bHK'), bs = document.getElementById('bHKs'); far();
+  const show = H.show = v => { if (H.on === v) return; H.set(v); if (window.__people) __people.set(v); if (window.__nav) __nav.hk = v; bs.textContent = v ? 'מתקנים ואנשים: מוצגים' : 'מתקנים ואנשים: מוסתרים'; bs.setAttribute('aria-pressed', v); far(); }; bs.onclick = () => show(!H.on);
+  b.onclick = async () => {
+    if (!window.__life) { setHint('עוד רגע, הסיור נטען…'); setTimeout(() => setHint(''), 2000); return; }
+    if (!H.tour) { try { const stops = await fetch('hk/hk_tour.json').then(r => r.json()); H.tour = m.makeHKTour({ camera, orbit, dom: renderer.domElement, el: document.getElementById('hkT'), stops, music: H.music, setTime: t => window.__life && __life.setTime(t),
+      onStart: () => { show(true); }, onEnd: () => { orbit.enabled = true; camera.position.set(8, 13, -9); orbit.target.set(-5, 2, -21); orbit.update(); } }); } catch (e) { console.warn('hk tour', e); return; } }
+    if (__life.tour && __life.tour.on) __life.tour.stop(); if (walking) stopWalk(); if (document.activeElement) document.activeElement.blur(); H.tour.start(); if (window.gtag) gtag('event', 't3d_hanukkah'); };
+}
+// ================= WALKING (walk.js) =================
+let walking = false, walker = null; const keys = {}, hint = document.getElementById('hint'); function setHint(t) { hint.textContent = t; hint.style.display = t ? 'block' : 'none'; }
+function walkUI(W, nav) { if (window.__hk) nav.hk = __hk.on;
+  walker = window.__walk = W.makeWalk({ camera, dom: renderer.domElement, nav, touch, keys, pad: GP, joy: document.getElementById('joy'), hint: setHint,
+    onStart: () => { walking = true; orbit.enabled = false; document.body.classList.add('moving'); if (document.activeElement) document.activeElement.blur(); if (window.gtag) gtag('event', 't3d_walk'); },
+    onEnd: p => { walking = false; document.body.classList.remove('moving'); orbit.enabled = true; camera.position.set(p.x + Math.sin(p.yaw) * 14, 19, p.z + Math.cos(p.yaw) * 14); orbit.target.set(p.x - Math.sin(p.yaw) * 3, 1, p.z - Math.cos(p.yaw) * 3); orbit.update(); } }); }
+function startWalk() { if (!walker) return; if (window.__life && __life.tour && __life.tour.on) __life.tour.stop(); if (window.__hk && __hk.tour && __hk.tour.on) __hk.tour.stop(); walker.start(); }
+function stopWalk() { if (walker) walker.stop(); }
 document.getElementById('bWalk').onclick = startWalk;
-const bHQ = document.getElementById('bHQ'); const setHQ = v => { hq = v; applyQuality(); bHQ.textContent = v ? '✨ איכות גבוהה: פועלת (לחץ לכיבוי)' : '✨ איכות גבוהה: כבויה (מחשב חלש)'; }; setHQ(hq); bHQ.onclick = () => setHQ(!hq);
-document.getElementById('bExit').onclick = () => { stopFly(); stopWalk(); };
-document.getElementById('bTop').onclick = () => { if (document.pointerLockElement) document.exitPointerLock(); stopFly(); stopWalk(); };
-document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && walking && !touch) stopWalk(); });
-document.addEventListener('mousemove', e => {
-  if (!walking || !document.pointerLockElement) return;
-  const mx = e.movementX || 0, my = e.movementY || 0;
-  if (Math.abs(mx) > 120 || Math.abs(my) > 120) return;   // ignore Chrome's jump right after locking
-  yaw -= mx * 0.0022; pitch = Math.max(-1.2, Math.min(1.2, pitch - my * 0.0022));
-});
+const bHQ = document.getElementById('bHQ'); const setHQ = window.__setHQ = v => { hq = v; setLvl(v ? 2 : 1); Object.assign(AD, { off: false, c: 0, top: 9, lock: false, up: null, m0: 0, skip: 2, good: 0 }); setShare(1); res = Math.min(devicePixelRatio, v ? 1.35 : 1); applyQuality(); setShadowSize(); bHQ.textContent = v ? '✨ איכות גבוהה: פועלת (למחשב חזק)' : '✨ איכות גבוהה: כבויה'; }; setHQ(false); bHQ.onclick = () => setHQ(!hq);
+document.getElementById('bExit').onclick = stopWalk;
+document.getElementById('bTop').onclick = () => { stopWalk(); camera.position.set(-60, 55, 60); orbit.target.set(0, 0, 0); orbit.update(); };
 addEventListener('keydown', e => { if (e.target.tagName !== 'TEXTAREA') keys[e.code] = true; }); addEventListener('keyup', e => keys[e.code] = false);
-// touch walking: left half = move stick, right half = look
-const tp = {};
-const joy = document.getElementById('joy'), knob = joy.querySelector('i'); let joyId = null;
-function joyOff() { joy.style.display = 'none'; joyId = null; }
-renderer.domElement.addEventListener('touchstart', e => { if (!walking && !flying) return; for (const t of e.changedTouches) { const left = t.clientX < innerWidth / 2; tp[t.identifier] = { x: t.clientX, y: t.clientY, sx: t.clientX, sy: t.clientY, left };
-  if (left && joyId === null) { joyId = t.identifier; joy.style.left = t.clientX + 'px'; joy.style.top = t.clientY + 'px'; knob.style.transform = ''; joy.style.display = 'block'; } } }, { passive: true });
-renderer.domElement.addEventListener('touchmove', e => { if (!walking && !flying) return; for (const t of e.changedTouches) { const p = tp[t.identifier]; if (!p) continue;
-  if (!p.left && walking) { yaw -= (t.clientX - p.x) * 0.006; pitch = Math.max(-1.2, Math.min(1.2, pitch - (t.clientY - p.y) * 0.006)); }
-  p.x = t.clientX; p.y = t.clientY;
-  if (t.identifier === joyId) { let dx = p.x - p.sx, dy = p.y - p.sy; const L = Math.hypot(dx, dy), M = 34; if (L > M) { dx *= M / L; dy *= M / L; } knob.style.transform = `translate(${dx}px,${dy}px)`; } } }, { passive: true });
-for (const ev of ['touchend', 'touchcancel']) renderer.domElement.addEventListener(ev, e => { for (const t of e.changedTouches) { delete tp[t.identifier]; if (t.identifier === joyId) joyOff(); } }, { passive: true });
-
-const clock = new THREE.Clock(); const fwd = new THREE.Vector3(), right = new THREE.Vector3();
-function loop() {
-  const dt = Math.min(clock.getDelta(), 0.05);
-  if (walking) {
-    let mx = 0, mz = 0;
-    if (keys.KeyW || keys.ArrowUp) mz += 1; if (keys.KeyS || keys.ArrowDown) mz -= 1;
-    if (keys.KeyD || keys.ArrowRight) mx += 1; if (keys.KeyA || keys.ArrowLeft) mx -= 1;
-    for (const id in tp) { const p = tp[id]; if (p.left) { mx += Math.max(-1, Math.min(1, (p.x - p.sx) / 60)); mz += Math.max(-1, Math.min(1, -(p.y - p.sy) / 60)); } }
-    camera.rotation.set(pitch, yaw, 0, 'YXZ');
-    camera.getWorldDirection(fwd); fwd.y = 0; fwd.normalize(); right.crossVectors(fwd, camera.up).normalize();
-    const sp = (keys.ShiftLeft || keys.ShiftRight ? 9 : 4) * dt;
-    camera.position.addScaledVector(fwd, mz * sp).addScaledVector(right, mx * sp); camera.position.y = 1.7;
-  } else if (!flying) orbit.update();
-  updateHamiel(dt);
+const clock = new THREE.Clock();
+let lastTs = 0;
+function loop(ts) { if (loading) { lastTs = 0; requestAnimationFrame(loop); return; }   // dt from the vsync time stamp of the frame (not the moment the code runs): even steps on screen, no micro-stutter
+  let dt = ts && lastTs ? (ts - lastTs) / 1000 : clock.getDelta(); if (ts) { lastTs = ts; clock.getDelta(); }
+  adapt(dt * 1000); dt = Math.min(Math.max(dt, 0), 0.05); pollPad();
+  if (walking) walker.update(dt);
+  else if (!(window.__life && __life.tour && __life.tour.on) && !(window.__hk && __hk.tour && __hk.tour.on)) orbit.update();
+  if (window.__traffic) window.__traffic.update(dt);
+  if (window.__foliage) window.__foliage.update(dt);
+  if (window.__grass) window.__grass.update();
+  if (window.__hk) window.__hk.update(dt);
+  if (window.__people) window.__people.update(dt);
+  if (window.__life) window.__life.update(dt); if (window.__town) window.__town.update();
+  window.__fc = (window.__fc || 0) + 1;
+  if (window.__fc % 20 === 0) for (const o of envFar) { if (o.userData.hq) continue;     // far tree tiles: not drawn once deep in the fog
+    if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
+    _v.copy(o.geometry.boundingSphere.center).applyMatrix4(o.matrixWorld); o.visible = _v.distanceTo(camera.position) - o.geometry.boundingSphere.radius < 620;
+  }
+  if (window.__fc % 8 === 0) farCull();
   renderer.render(scene, camera); placeOverlays(); requestAnimationFrame(loop);
+}
+// 2026-12-27 smoothness (most visitors are on phones): while the camera is low (walking, close views), detailed meshes far away are not drawn.
+// Done with layers, so it never fights the other code that sets .visible (people, trees, the far tiles).
+let FAR = null;
+function farCull() {
+  if (!FAR) { if (!tribeRoot || !window.__hk || !window.__hk.group) return; FAR = []; const s = new THREE.Vector3();
+    for (const r of [tribeRoot, __hk.group]) r.traverse(o => { if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh) return; const g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); o.updateWorldMatrix(true, false); o.matrixWorld.decompose(_v, new THREE.Quaternion(), s);
+      const R = g.boundingSphere.radius * Math.max(s.x, s.y, s.z), n = (g.index ? g.index.count : g.attributes.position.count) / 3; if (R < (r === tribeRoot ? 26 : 40) && n > 1200) { o.layers.enable(1); FAR.push([o, g.boundingSphere.center.clone().applyMatrix4(o.matrixWorld), R]); } }); sun.shadow.camera.layers.enable(1); }   // layer 1: they still cast shadows when the map is redrawn
+  const p = camera.position, high = p.y > 14, D = touch ? 50 : 85;
+  for (const [o, c, R] of FAR) { const on = high || c.distanceTo(p) - R < D; if (on) o.layers.enable(0); else o.layers.disable(0); }
 }
 
 // ================= NOTES =================
 // zones in Blender coords (x, y); three = (x, z, -y)
 const ZONES = [   // [name, x, y, height] in Blender coords; every corner of the tribe gets a note spot
   // הבניין האדום הארוך
-  ['הבניין האדום – החזית לויצמן', -20.9, -12, 2.2], ['הבניין האדום – גרפיטי "הנשיא"', -20.9, -6, 2.8], ['הבניין האדום – גרפיטי EMPIRE', -20.9, -15, 2.2],
-  ['הבניין האדום – גרפיטי I Came', -20.9, -20.5, 3], ['הבניין האדום – הקצה הצפוני', -25, 1.6, 2], ['הבניין האדום – הקצה הדרומי', -25, -25.5, 2],
+  ['הבניין האדום – החזית לויצמן', -20.9, -12, 2.2], ['הבניין האדום – גרפיטי "הנשיא"', -20.9, -5.1, 2.8], ['הבניין האדום – ציור "הנשיא זה הכי אח׳"', -20.9, -11, 2.4], ['הבניין האדום – ציור NA-C EMPIRE', -20.9, -17.3, 2.2],
+  ['הבניין האדום – ציור הלהקה', -20.9, -21.2, 3], ['הבניין האדום – הקצה הצפוני', -25, 1.6, 2], ['הבניין האדום – הקצה הדרומי', -25, -25.5, 2],
   ['הבניין האדום – הגג', -25, -12, 4.8], ['הבניין האדום – הצד המערבי (לרחוב)', -29.5, -12, 2],
   // הויצמן
   ['הויצמן – הכניסה הצפונית', -17, -0.5, 1], ['הויצמן – הספסלים', -19.6, -10, 1], ['הויצמן – העץ באמצע', -16.7, -12, 3],
   ['הויצמן – הריצוף', -16.5, -19, .5], ['הויצמן – הקצה הדרומי', -17, -27, 1],
   // הבניין האמצעי
   ['הבניין האמצעי – המרפסת והעמודים', -12.6, -14.7, 2.2], ['הבניין האמצעי – גרפיטי "הנשיא"', -12.3, -12.5, 2], ['הבניין האמצעי – הצד שליד המגרש', -6, -5, 1.6],
-  ['הבניין האמצעי – המעקה האדום', -7.2, -5.4, 1.2], ['הבניין האמצעי – הקיר לכיוון הדשאים', -1.3, -16, 2], ['הבניין האמצעי – הצד הדרומי', -7, -28.5, 2],
+  ['הבניין האמצעי – הקיר לכיוון הדשאים', -1.3, -16, 2], ['הבניין האמצעי – הצד הדרומי', -7, -28.5, 2],
   ['הבניין האמצעי – הגג', -7, -16, 5],
   // מגרש כדורסל
-  ['מגרש כדורסל – האמצע', -5.2, 5.8, .5], ['מגרש כדורסל – הסל המערבי', -16.6, 5.8, 3.2], ['מגרש כדורסל – הסל המזרחי', 6.2, 5.8, 3.2],
+  ['מגרש כדורסל – הסל המערבי', -16.6, 5.8, 3.2], ['מגרש כדורסל – הסל המזרחי', 6.2, 5.8, 3.2],
   ['מגרש כדורסל – הגגון', -5, 5.75, 8.7], ['מגרש כדורסל – העמודים הלבנים', -17.6, 12.4, 3], ['מגרש כדורסל – הגדר האדומה', 13.9, 5.75, 1.3],
   ['מגרש כדורסל – הקו הצפוני', -5.2, 12.8, .5], ['מגרש כדורסל – הקו הדרומי', -5.2, -1.2, .5],
   // מגרש כדורגל
@@ -360,24 +816,27 @@ const ZONES = [   // [name, x, y, height] in Blender coords; every corner of the
   // הפינה של דן
   ['הפינה של דן – האבן וחצאי המעגל', -22.3, 8.5, 1.2], ['הפינה של דן – שורת השיחים', -19.15, 3, 1.4], ['הפינה של דן – החצץ', -25.5, 13.5, .5],
   ['הפינה של דן – החול', -27, 5, .5], ['הפינה של דן – השולחן', -24, 4.5, 1], ['הפינה של דן – העץ', -30.5, 4, 3],
-  ['הריצוף ליד מגרש הכדורגל', -22, 21, .5], ['הצריף הלבן (צפון־מערב)', -31.5, 19, 2.2], ['המכולה האדומה (צפון־מערב)', -31.3, 27.5, 2.2],
+  ['הריצוף ליד מגרש הכדורגל', -22, 21, .5], ['המזנון', -31.5, 19, 2.2], ['המכולה האדומה (צפון־מערב)', -31.3, 27.5, 2.2],
   ['הצריף בפינה הצפונית־מערבית', -29, 32, 2],
   // האנדרטה
   ['האנדרטה – האבן', 11.6, -22.8, 1.2], ['האנדרטה – השביל לאבן', 5, -21.8, .5], ['האנדרטה – הדשא הצפוני', 5.5, -17, .5],
   ['האנדרטה – הדשא הדרומי', 5.5, -25.5, .5], ['האנדרטה – אזור החצץ', 5.5, -9, .5], ['האנדרטה – הספסלים', 4.7, -12.2, 1], ['האנדרטה – שולחן הפיקניק', 10.8, -7.5, 1],
   ['האנדרטה – השולחן הדרומי', 8.5, -30, 1], ['האנדרטה – גדר הרשת והענפים', 13.55, -10, 1.6], ['היציאה לשירותים', 14.5, -18.5, 1.5],
-  ['הפתח ליד מגרש הכדורסל', 13.6, -2.8, 1.2], ['השער הדרומי', 13.5, -33.8, 1.5], ['הרצועה הדרומית', -3, -30.5, .5],
+  ['הפתח ליד מגרש הכדורסל', 13.6, -2.8, 1.2], ['הרצועה הדרומית', -3, -30.5, .5],
   ['הדברים האדומים מדרום לויצמן', -15.5, -28.5, 1],
   // הפינה של חי
   ['השירותים והשוקת', 17.2, -10.7, 3], ['הפינה של חי – שולחנות הפיקניק', 24, 8, 1], ['הפינה של חי – האקליפטוסים', 27, 13, 4],
   ['הפינה של חי – העמוד הירוק', 26, 6, 3], ['הפינה של חי – האורן הגדול', 23.5, -23.5, 4], ['הפינה של חי – שני האורנים הקטנים', 29.8, -32.6, 3], ['הפינה של חי – החול ליד הגדר', 19, -18, .5],
-  ['הפינה של חי – האמצע', 23, -3, .5], ['מערום סנדות', 17.5, 28, 1.6], ['הצינור הכחול', 18, 28, 1.6],
+  ['הפינה של חי – האמצע', 23, -3, .5], ['מערום סנדות', -17.5, 32.4, 1.6],
   ['המכולה הכהה (צפון)', 18.5, 31, 2.2], ['המכולה האדומה (צפון־מזרח)', 30.5, 30.8, 2.2], ['עגלת התנור', 26, 31.5, 1.4], ['הדיונה מעל החומה – מזרח', 22, 40, 7.4],
+  // שמות מהמפה המצוירת של השבט (2026-12-20)
+  ['מחסן הנשיא', -21.3, -2, 1.6], ['השקמה', -27, -2, 4.6], ['אולם גדול', -25, -15, 4.6], ['אולם קטן – הדלת במרפסת', -9.8, -17.7, 2.2],
+  ['המרפסת', -11.2, -20, 1.4], ['מגרש כדורסל – הסמל באמצע', -5.2, 5.9, .4], ['שער אחורי', 13.5, -33.8, 1.5],
   // הגבולות
   ['החומה הצפונית', 0, 34.8, 1.5], ['הדיונה מעל החומה – מערב', -18, 40, 7.4], ['הגדר האפורה על הדיונה', 0, 45, 7.6], ['החומה המזרחית', 33.3, 0, 1.5], ['הגדר המערבית (לרחוב)', -33.3, -5, 1.5], ['הגבול הדרומי', 0, -35, 1.5], ['המדרכה מחוץ לשער', 0, -37.3, .6], ['הכיכר', -15.5, -46.5, 1], ['הכביש הדרומי', 15, -44, .5], ['חדר האשפה והפחים', -27.5, -33.2, 2.6], ['מתקני האופניים', -3, -34.45, 1.1], ['וילות – שורה ראשונה', 41.5, 0, 7], ['וילות – שורה שנייה', 57, 0, 7], ['וילות – הדרך ביניהן', 49, -14, .5]
 ];
 const zoneOf = (x, y) => { let b = null, d = 1e9; for (const z of ZONES) { const dd = (z[1] - x) ** 2 + (z[2] - y) ** 2; if (dd < d) { d = dd; b = z; } } return b[0]; };
-const KEY = 'tribe3d:notes:v4';   // v1 notes (2026-12-12 10:59) were applied
+const KEY = 'tribe3d:notes:v5';   // v1 notes (2026-12-12 10:59) were applied
 let notes = JSON.parse(localStorage.getItem(KEY) || '[]'), notesOn = false, editing = null;
 const save = () => localStorage.setItem(KEY, JSON.stringify(notes));
 const $ = id => document.getElementById(id);
