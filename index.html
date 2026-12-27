@@ -13373,7 +13373,7 @@ html.yw #ywView:not([hidden]){display:grid}
       <span class="tag">מקום 1 · חנוכיון 2026</span>
       <h2 class="yw-h" id="ywH">השער<span>ניצח!</span></h2>
       <p>היטי, השער של חנוכיון 2026, לקח את המקום הראשון בהצבעת הקהל. כל הכבוד לצוות השער, ולכל מי שבנה את הלדים והתורן. היה חנוכיון ענק.</p>
-      <div class="btns"><button class="b1" type="button" id="ywAgain">לראות את המבזק שוב</button><a class="b2" href="#ywPod">התוצאות</a></div>
+      <div class="btns"><a class="b1" href="yeti/" onclick="try{gtag('event','yeti_open',{place:'stage',transport_type:'beacon'})}catch(e){}">לשחק: הקפיצה של היטי</a><button class="b2" type="button" id="ywAgain">לראות את המבזק שוב</button><a class="b2" href="#ywPod">התוצאות</a></div>
     </div>
     <div class="yhero" id="ywHero" title="לחצו על היטי">
       <div class="tilt" id="ywTilt"><svg class="yw-crown" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 72L4 18L34 44L60 6L86 44L116 18L112 72Z" fill="#F2B33D"/><circle cx="60" cy="50" r="7" fill="#7CC4E4" stroke="#000" stroke-width="4"/></svg><img class="y" src="assets/yw/yeti-day.webp" alt="היטי, השער של חנוכיון 2026" width="681" height="560"><div class="plq">מקום 1<small>השער · היטי</small></div></div>
@@ -13414,10 +13414,10 @@ html.yw #ywView:not([hidden]){display:grid}
   const nav=d.querySelector('nav.top'),hero=$i('top'),yw=$i('yw'),tick=$i('ywTick');
   nav.parentNode.insertBefore(tick,nav.nextSibling);
   tick.parentNode.insertBefore(yw,tick.nextSibling);
-  const nl=$i('navLinks');if(nl){const a=d.createElement('a');a.className='l yw-l';a.href='#yw';a.textContent='השער ניצח';nl.insertBefore(a,nl.firstChild)}
+  const nl=$i('navLinks');if(nl){const a=d.createElement('a');a.className='l yw-l';a.href='#yw';a.textContent='השער ניצח';nl.insertBefore(a,nl.firstChild);const g=d.createElement('a');g.className='l yw-l';g.href='yeti/';g.textContent='הקפיצה של היטי';a.after(g)}
   const mt=d.querySelector('.marquee.m-text .m-track');
   if(mt){const W=['השער ניצח','היטי מקום 1','חנוכיון 2026','הנשיא נוגע בשמיים'];let i=0;mt.querySelectorAll('span:not(.dot)').forEach(s=>{s.textContent=W[i++%W.length]})}
-  const TW=['השער של היטי ניצח בחנוכיון 2026','שער 41% · לדים 32% · תורן 27%','כל הכבוד לצוות השער','תודה לכל מי שבנה, הדליק והגיע','שבט הנשיא · הנשיא נוגע בשמיים'];
+  const TW=['השער של היטי ניצח בחנוכיון 2026','חדש: הקפיצה של היטי, משחק','שער 41% · לדים 32% · תורן 27%','כל הכבוד לצוות השער','תודה לכל מי שבנה, הדליק והגיע','שבט הנשיא · הנשיא נוגע בשמיים'];
   const trk=a=>{const h=a.map(t=>`<span>${t}</span><i></i>`).join('');return h+h};
   $i('ywTT').innerHTML=trk(TW);$i('ywFT').innerHTML=trk(['השער ניצח!','היטי מקום 1','חנוכיון 2026','שבט הנשיא']);
 
