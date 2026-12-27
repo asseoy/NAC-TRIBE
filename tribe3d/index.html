@@ -523,9 +523,13 @@ async function asset(id, onp) {
 if (document.getElementById('glb').textContent.trim().startsWith('url:')) ;
 
 const touch = matchMedia('(pointer:coarse)').matches;
+const LITE = window.__lite = (touch && !/[?&]full/.test(location.search)) || /[?&]lite/.test(location.search);   // 2026-12-27: phones crashed (memory) -> light mode: no traffic, no outer-town details, images freed after upload
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: false, stencil: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1)); renderer.setSize(innerWidth, innerHeight);
-if (touch) renderer.capabilities.maxTextureSize = Math.min(renderer.capabilities.maxTextureSize, 1024);   // 2026-12-27: phones (iPhone Safari) closed the page: ~556 MB of textures; three.js shrinks every bigger image to 1024 on upload
+if (touch || LITE) renderer.capabilities.maxTextureSize = Math.min(renderer.capabilities.maxTextureSize, /[?&]tex=(\d+)/.test(location.search) ? +RegExp.$1 : LITE ? 512 : 1024);   // phones: 512 (with 1024 + all parts the iPhone still crashed)
+// light mode: once a texture is on the GPU, drop the decoded picture in JS memory (it is never uploaded again)
+window.__freeImgs = () => { if (!LITE) return 0; let n = 0; const seen = new Set(); scene.traverse(o => [].concat(o.material || []).forEach(m => { for (const k in m) { const t = m[k]; if (!t || !t.isTexture || seen.has(t)) continue; seen.add(t); const im = t.image;
+  if (t.version > 0 && im && (im instanceof HTMLImageElement || (window.ImageBitmap && im instanceof ImageBitmap) || im instanceof HTMLCanvasElement) && !t.isVideoTexture && !t.isCanvasTexture) { const w = im.width, h = im.height; if (im.close) im.close(); t.image = { width: w, height: h }; t.onUpdate = null; n++; } } })); return n; };   // 2026-12-27: phones (iPhone Safari) closed the page: ~556 MB of textures; three.js shrinks every bigger image to 1024 on upload
 window.__renderer = renderer;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
 // 2026-12-20 perf: nothing that casts into the sun's shadow map moves (cars and people have their own soft shadows), so the map is drawn only when something changes
@@ -646,18 +650,19 @@ asset('glb', p => { loadB.style.width = Math.round(p * 100) + '%'; loadT.textCon
   const found = findTrees(g.scene);               // every crown blob -> a real tree in the same place (foliage.js); the blobs stay, invisible, for flying / clicking
   staticBatch(g.scene);
   scene.add(g.scene); tribeRoot = g.scene; shadowDirty(); for (const ms of [800, 3000, 8000]) setTimeout(shadowDirty, ms); 
-  const say = t => { loadT.textContent = t; }, T0 = performance.now(), prog = { f: 0, n: 8 }, tick = () => { prog.f++; loadB.style.width = Math.round(100 * prog.f / prog.n) + '%'; }; say('שותל את העצים…'); loadB.style.width = '4%';
+  const say = t => { loadT.textContent = t; }, T0 = performance.now(), prog = { f: 0, n: LITE ? 6 : 8 }, tick = () => { prog.f++; loadB.style.width = Math.round(100 * prog.f / prog.n) + '%'; }; say('שותל את העצים…'); loadB.style.width = '4%';
   const job = p => p.catch(e => { console.warn('load', e); return null; }).finally(tick), imp = (f, k) => job(import(f).then(k));
   const navP = import('./walk.js').then(async W => { const nav = window.__nav = await W.loadNav(); walkUI(W, nav); return nav; });
+  const NO = new URLSearchParams(location.search).get('no') ?? (LITE ? 'foliage,life' : '');   // phones skip the leaf-card trees and the day/night system (memory)   // test switch: ?no=people,foliage,hk,life
   const jobs = [ job(texP),
-    imp('./life.js', m => m.initLife({ scene, camera, renderer, sun, hemi, touch, root: g.scene }).then(L => { window.__life = L; lifeUI(L, m); })),
-    imp('./foliage.js', m => m.initFoliage({ root: g.scene, scene, camera, renderer, touch, found }).then(f => { window.__foliage = f; say('בונה את מתקני החנוכיון…'); })).then(() => { if (!window.__foliage) g.scene.traverse(o => { if (o.userData.hq) o.visible = true; }); }),
-    imp('./hk.js', m => m.initHK({ scene, camera, renderer, touch }).then(H => { window.__hk = H; hkUI(H, m); say('מזמין את החניכים וההורים…'); })).then(() => { if (!window.__hk) document.getElementById('bHK').style.display = document.getElementById('bHKs').style.display = 'none'; }),
-    imp('./town.js', m => m.initTown({ scene, camera, touch }).then(t => { window.__town = t; })),
-    imp('./cars.js', m => m.initCars({ scene, camera, renderer, touch }).then(t => { window.__traffic = t; })),
-    imp('./people.js', async m => { const [nav, c] = await Promise.all([navP, fetch('hk/crowd.json').then(r => r.json())]); const P = await m.initPeople({ scene, camera, touch, nav, renderer, list: m.crowdList(c) }); window.__people = P; setShare(1); if (window.__hk && !__hk.on) P.set(false); }),
+    NO.includes('life') ? null : imp('./life.js', m => m.initLife({ scene, camera, renderer, sun, hemi, touch, root: g.scene }).then(L => { window.__life = L; lifeUI(L, m); })),
+    NO.includes('foliage') ? null : imp('./foliage.js', m => m.initFoliage({ root: g.scene, scene, camera, renderer, touch, found }).then(f => { window.__foliage = f; say('בונה את מתקני החנוכיון…'); })).then(() => { if (!window.__foliage) g.scene.traverse(o => { if (o.userData.hq) o.visible = true; }); }),
+    NO.includes('hk') ? null : imp('./hk.js', m => m.initHK({ scene, camera, renderer, touch }).then(H => { window.__hk = H; hkUI(H, m); say('מזמין את החניכים וההורים…'); })).then(() => { if (!window.__hk) document.getElementById('bHK').style.display = document.getElementById('bHKs').style.display = 'none'; }),
+    LITE ? null : imp('./town.js', m => m.initTown({ scene, camera, touch }).then(t => { window.__town = t; })),
+    LITE ? null : imp('./cars.js', m => m.initCars({ scene, camera, renderer, touch }).then(t => { window.__traffic = t; })),
+    NO.includes('people') ? null : imp('./people.js', async m => { const [nav, c] = await Promise.all([navP, fetch('hk/crowd.json').then(r => r.json())]); const P = await m.initPeople({ scene, camera, touch, nav, renderer, list: m.crowdList(c) }); window.__people = P; setShare(1); if (window.__hk && !__hk.on) P.set(false); }),
     job(new Promise(res => { const ms = []; g.scene.traverse(o => { if (o.isMesh) ms.push(o); }); const step = () => { const t = performance.now(); while (ms.length && performance.now() - t < 24) { const o = ms.pop(); try { o.geometry.computeBoundsTree(); } catch (e) {} } if (ms.length) setTimeout(step, 0); else res(); }; setTimeout(step, 100); })) ];
-  const open_ = async () => { if (!loading) return; say('עוד שנייה…'); await new Promise(r => setTimeout(r, 30)); try { await warm(); } catch (e) { console.warn('warm', e); } loading = false; const L = document.getElementById('load'); if (L) L.remove(); console.log('ready', Math.round(performance.now() - T0), 'ms'); };
+  const open_ = async () => { if (!loading) return; say('עוד שנייה…'); await new Promise(r => setTimeout(r, 30)); try { await warm(); } catch (e) { console.warn('warm', e); } loading = false; const L = document.getElementById('load'); if (L) L.remove(); console.log('ready', Math.round(performance.now() - T0), 'ms'); for (const ms of [0, 4000, 12000, 30000]) setTimeout(() => { const n = window.__freeImgs(); if (n) console.log('freed images', n); }, ms); };
   Promise.all(jobs).then(open_); setTimeout(open_, 90000); if (window.gtag) gtag('event', 't3d_loaded', { secs: Math.round(performance.now() / 1000) });
 }, e => { loadT.textContent = 'שגיאה בטעינה: ' + e.message; }); })
 .catch(e => { loadT.textContent = 'לא הצלחנו לטעון את השבט. בדקו את החיבור ונסו שוב.'; console.warn(e); });
