@@ -1569,7 +1569,7 @@ html.egg-shake .hero,html.egg-shake main{animation:eggshake .45s 4!important}
 <body>
 <script>
 /* intro splash: put it up before anything else paints, so phones never flash the site first */
-(()=>{try{const yq=location.search;if(!/[?&]yw=0/.test(yq)&&(/[?&]yw=1/.test(yq)||(Date.now()>=Date.parse('2026-12-26T19:00:00+02:00')&&Date.now()<Date.parse('2027-01-11T00:00:00+02:00'))))return;if(sessionStorage.getItem('introSeen')||/^#(shesh|chess|poker)-\d{4}$/.test(location.hash))return}catch(e){return}
+(()=>{try{const yq=location.search;if(!/[?&]yw=0/.test(yq)&&(/[?&]yw=1/.test(yq)||(Date.now()>=Date.parse('2026-12-26T19:00:00+02:00')&&Date.now()<Date.parse('2027-01-11T00:00:00+02:00')))){document.documentElement.classList.add('yw');return}if(sessionStorage.getItem('introSeen')||/^#(shesh|chess|poker)-\d{4}$/.test(location.hash))return}catch(e){return}
   const i=document.createElement('div');i.className='intro';i.setAttribute('aria-hidden','true');
   i.innerHTML='<div class="intro-nac"></div><div class="intro-sub">שבט הנשיא · מחנאות מעל שפיות</div>';
   document.body.appendChild(i);
@@ -10423,7 +10423,7 @@ const RUN={tower:leveled(towerPlay),year:leveled(yearPlay),dle:leveled(dlePlay),
   const $$=(q,r=document)=>[...r.querySelectorAll(q)];
   const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
   // intro: once per visit, tap to skip; then replay the hero entrance so it isn't missed
-  if(!ss.get('introSeen')){
+  if(!ss.get('introSeen')&&!document.documentElement.classList.contains('yw')){
     ss.set('introSeen','1');
     let intro=document.querySelector('.intro');
     if(!intro){intro=document.createElement('div');intro.className='intro';intro.setAttribute('aria-hidden','true');
@@ -13467,11 +13467,22 @@ html.yw #ywView:not([hidden]){display:grid}
     F.classList.add('shake');setTimeout(()=>F.classList.remove('shake'),400);
     burst(W/2,H*.45,RM?0:90,true);
   }
+  const ready=()=>{
+    // wait for the yeti image and for the page to stop loading (max 3.5 s), then two calm frames
+    const img=F.querySelector('.f-yeti img');
+    const dec=img.decode?img.decode().catch(()=>{}):Promise.resolve();
+    const load=d.readyState==='complete'?Promise.resolve():new Promise(r=>addEventListener('load',r,{once:true}));
+    return Promise.race([Promise.all([dec,load]),new Promise(r=>setTimeout(r,3500))]).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,120)))));
+  };
+  let gen=0;
   function openFlash(){
     if(!F.hidden)return;
-    timers.forEach(clearTimeout);timers=[];
+    timers.forEach(clearTimeout);timers=[];const my=++gen;
     F.hidden=false;F.className='';buildIce();d.body.style.overflow='hidden';cv.classList.add('top');
     F.querySelectorAll('.f-res .bar i').forEach(i=>i.style.width='0');
+    ready().then(()=>{if(my!==gen||F.hidden||F.classList.contains('out'))return;run()});
+  }
+  function run(){
     void F.offsetWidth;F.classList.add('run');sting();
     T(shatter,1350);T(()=>ice.style.display='none',2600);
     T(()=>{F.classList.add('shake');setTimeout(()=>F.classList.remove('shake'),400);burst(W/2,H*.3,40,true)},2050+5*110);
@@ -13480,7 +13491,7 @@ html.yw #ywView:not([hidden]){display:grid}
     T(()=>F.classList.add('ready'),4600);
     T(()=>{for(let k=0;k<3;k++)setTimeout(()=>burst(Math.random()*W,Math.random()*H*.6,35,true),k*350)},4700);
   }
-  function closeFlash(){if(F.hidden||F.classList.contains('out'))return;timers.forEach(clearTimeout);F.classList.add('out');cv.classList.remove('top');setTimeout(()=>{F.hidden=true;F.className='';d.body.style.overflow=''},560)}
+  function closeFlash(){if(F.hidden||F.classList.contains('out'))return;gen++;timers.forEach(clearTimeout);F.classList.add('out');cv.classList.remove('top');setTimeout(()=>{F.hidden=true;F.className='';d.body.style.overflow=''},560)}
   $i('ywGo').onclick=e=>{e.stopPropagation();closeFlash()};
   $i('ywX').onclick=e=>{e.stopPropagation();closeFlash()};
   F.addEventListener('click',()=>{if(F.classList.contains('ready'))closeFlash()});
@@ -13488,7 +13499,7 @@ html.yw #ywView:not([hidden]){display:grid}
   $i('ywAgain').onclick=()=>{openFlash();try{gtag('event','yw_flash',{how:'again'})}catch(e){}};
   let seen=false;try{seen=sessionStorage.getItem('ywSeen')==='1';sessionStorage.setItem('ywSeen','1');sessionStorage.setItem('introSeen','1')}catch(e){}
   if((!seen||q.get('yw')==='1')&&!/^#(shesh|chess|poker)-\d{4}$/.test(location.hash)){
-    if(RM){/* calm version: straight to the result */openFlash();ice.style.display='none';F.classList.add('ready');F.querySelectorAll('.f-res .bar i').forEach(i=>i.style.width=i.dataset.p*100/41+'%')}else openFlash();
+    if(RM){/* calm version: straight to the result */openFlash();gen++;ice.style.display='none';F.classList.add('run','ready');F.querySelectorAll('.f-res .bar i').forEach(i=>i.style.width=i.dataset.p*100/41+'%')}else openFlash();
     try{gtag('event','yw_flash',{how:'auto'})}catch(e){}
   }
 
