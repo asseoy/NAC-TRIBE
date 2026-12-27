@@ -1569,7 +1569,7 @@ html.egg-shake .hero,html.egg-shake main{animation:eggshake .45s 4!important}
 <body>
 <script>
 /* intro splash: put it up before anything else paints, so phones never flash the site first */
-(()=>{try{if(sessionStorage.getItem('introSeen')||/^#(shesh|chess|poker)-\d{4}$/.test(location.hash))return}catch(e){return}
+(()=>{try{const yq=location.search;if(!/[?&]yw=0/.test(yq)&&(/[?&]yw=1/.test(yq)||(Date.now()>=Date.parse('2026-12-26T19:00:00+02:00')&&Date.now()<Date.parse('2027-01-11T00:00:00+02:00'))))return;if(sessionStorage.getItem('introSeen')||/^#(shesh|chess|poker)-\d{4}$/.test(location.hash))return}catch(e){return}
   const i=document.createElement('div');i.className='intro';i.setAttribute('aria-hidden','true');
   i.innerHTML='<div class="intro-nac"></div><div class="intro-sub">שבט הנשיא · מחנאות מעל שפיות</div>';
   document.body.appendChild(i);
@@ -11899,7 +11899,8 @@ button,a{-webkit-tap-highlight-color:transparent}
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
   const nav=document.querySelector('#navLinks a[href^="locker/"]');
   if(nav){const a=document.createElement('a');a.className='l';a.href='#';a.id='nvNav';a.textContent='המבזק';nav.insertAdjacentElement('afterend',a);a.addEventListener('click',e=>{e.preventDefault();open(false)})}
-  if(ls.get()!=='1')open(true);
+  const ywNow=!/[?&]yw=0/.test(location.search)&&(/[?&]yw=1/.test(location.search)||(Date.now()>=Date.parse('2026-12-26T19:00:00+02:00')&&Date.now()<Date.parse('2027-01-11T00:00:00+02:00')));
+  if(ls.get()!=='1'&&!ywNow)open(true);
 })();
 </script>
 <script>(()=>{const op=()=>{const d=document.getElementById('pcgames');if(d&&location.hash==='#pcgames'){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),50)}};addEventListener('hashchange',op);addEventListener('load',op);document.addEventListener('click',e=>{const a=e.target.closest('a[href="#pcgames"]');if(a){const d=document.getElementById('pcgames');if(d)d.open=true}})})();</script>
@@ -13185,5 +13186,336 @@ html.hk #hkGuard,html.hk #hkSelfie{display:block}
 </script>
 <!-- HANUKKIYON-2026 END -->
 <script>/* add-to-home card goes right after the first screen (Hanukkah top), above the hero; the Hanukkah sections had pushed it to the bottom */(()=>{const c=document.getElementById('a2hsCard'),h=document.getElementById('top'),t=document.getElementById('t3d');if(c&&h)h.before(c);if(t&&h){h.after(t);t.querySelector('a').addEventListener('click',()=>{try{gtag('event','t3d_open',{place:'card',transport_type:'beacon'})}catch(e){}});if('IntersectionObserver' in window)new IntersectionObserver(es=>document.body.classList.toggle('t3d-vis',es.some(x=>x.isIntersecting)),{threshold:.15}).observe(t)}})()   /* the 3D tribe card right under the hero */</script>
+<!-- YETI-WIN-2026 START -->
+<style>
+/* ===== השער ניצח: Yeti takeover after the Hanukkiyon. Active while html.yw is set (26.12 19:00 → 10.1.2027, or ?yw=1) ===== */
+#yw,#ywFlash,.yw-tick,.yw-peek,#ywSnow,#ywView{display:none}
+html.yw #yw{display:block}
+html.yw .yw-tick{display:flex}
+html.yw .yw-peek{display:block}
+html.yw #ywSnow{display:block}
+html.yw #hk,html.yw #hkVote,html.yw #hkTicket,html.yw .hk-peek{display:none!important}
+html.yw{--ice:#BFE6F5;--ice2:#7CC4E4;--plum:#5B2A6E;--deep:#1A0E2B;--gold:#F2B33D}
+html.yw nav.top{border-bottom:3px solid var(--ice2)}
+html.yw nav.top a.yw-l{color:var(--ice);opacity:1}
+html.yw section .wrap>h2::after{content:"";display:inline-block;width:.32em;height:.32em;margin-inline-start:.18em;vertical-align:.38em;background:var(--ice2);clip-path:polygon(50% 0,58% 38%,100% 50%,58% 62%,50% 100%,42% 62%,0 50%,42% 38%);animation:ywSpin 6s linear infinite}
+@keyframes ywSpin{to{transform:rotate(360deg)}}
+
+/* ---------- breaking-news ticker under the nav ---------- */
+.yw-tick{position:relative;z-index:29;background:var(--deep);color:#fff;align-items:stretch;height:38px;overflow:hidden;border-bottom:2px solid #000}
+.yw-tick b{flex:none;display:flex;align-items:center;background:#FD1D1D;color:#fff;font-family:var(--display);font-size:1.45rem;padding:0 .9rem;position:relative;z-index:1;animation:ywBlink 1.2s steps(2) infinite}
+.yw-tick b::after{content:"";position:absolute;inset:0 -14px 0 auto;width:14px;background:#FD1D1D;clip-path:polygon(0 0,100% 50%,0 100%)}
+@keyframes ywBlink{50%{background:#A8121B}}
+.yw-tick .trk{display:flex;align-items:center;gap:2.4rem;white-space:nowrap;padding-inline-start:2rem;font-family:var(--display);font-size:1.35rem;animation:ywTrk 26s linear infinite}
+.yw-tick .trk i{display:inline-block;width:10px;height:10px;background:var(--ice2);transform:rotate(45deg)}
+@keyframes ywTrk{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* ---------- the flash ---------- */
+html.yw #ywFlash:not([hidden]){display:block}
+#ywFlash{position:fixed;inset:0;z-index:10050;overflow:hidden;background:var(--deep);color:#fff;cursor:pointer;font-family:var(--display)}
+#ywFlash .f-bg{position:absolute;inset:-20%;background:repeating-linear-gradient(115deg,#1A0E2B 0 60px,#24123A 60px 120px);animation:ywBg 6s linear infinite}
+@keyframes ywBg{to{transform:translateX(-131px)}}
+#ywFlash .f-sun{position:absolute;left:50%;top:58%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;background:repeating-conic-gradient(rgba(124,196,228,.16) 0 7deg,transparent 7deg 15deg);opacity:0;animation:ywRot 30s linear infinite}
+#ywFlash.run .f-sun{animation:ywRot 30s linear infinite,ywIn .6s 1.5s both}
+@keyframes ywRot{to{transform:rotate(360deg)}}
+@keyframes ywIn{from{opacity:0}to{opacity:1}}
+/* the ice sheet that cracks and breaks */
+#ywFlash .f-ice{position:absolute;inset:0;z-index:5}
+#ywFlash .sh{position:absolute;inset:0;background:linear-gradient(160deg,#E4F5FC,#9FD3EA 60%,#7CC4E4);will-change:transform,opacity}
+#ywFlash .f-ice svg{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+#ywFlash .f-ice svg path{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
+#ywFlash.run .f-ice svg path{animation:ywCrack .5s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes ywCrack{to{stroke-dashoffset:0}}
+#ywFlash .f-ice .ice-tx{position:absolute;inset:0;display:grid;place-items:center;z-index:1;color:#1A0E2B;font-size:clamp(3rem,12vw,7rem);line-height:.9;text-align:center}
+#ywFlash .f-ice .ice-tx small{display:block;font-size:.4em;color:#5B2A6E}
+/* the red bar */
+#ywFlash .f-bar{position:absolute;top:max(14px,env(safe-area-inset-top));right:0;z-index:8;display:flex;align-items:stretch;transform:translateX(110%);animation:ywBar .45s .15s cubic-bezier(.2,1.2,.4,1) forwards}
+@keyframes ywBar{to{transform:none}}
+#ywFlash .f-bar b{background:#FD1D1D;font-size:clamp(2.2rem,7vw,3.6rem);line-height:1;padding:.15em .5em .2em;animation:ywBlink 1.2s steps(2) infinite}
+#ywFlash .f-bar span{background:#000;font-size:clamp(1.1rem,3.6vw,1.7rem);display:flex;align-items:center;padding:0 .8em}
+#ywFlash .f-bar i{font-style:normal;background:#fff;color:#000;display:flex;align-items:center;padding:0 .6em;font-size:clamp(1rem,3vw,1.4rem)}
+#ywFlash .f-bar i::before{content:"";width:.5em;height:.5em;border-radius:50%;background:#FD1D1D;margin-left:.35em;animation:ywBlink 1s steps(2) infinite}
+/* headline */
+#ywFlash .f-h{position:absolute;z-index:4;top:calc(max(14px,env(safe-area-inset-top)) + 4.6rem);left:0;right:0;margin:0;text-align:center;line-height:.78;font-weight:700}
+#ywFlash .f-h .w1{display:block;font-size:clamp(4rem,17vw,10rem);color:var(--ice);opacity:0}
+#ywFlash .f-h .w2{display:block;font-size:clamp(5.5rem,27vw,16rem);color:#fff;text-shadow:6px 6px 0 #FD1D1D}
+#ywFlash .f-h .w2 span{display:inline-block;opacity:0}
+#ywFlash.run .f-h .w1{animation:ywDrop .5s 1.55s cubic-bezier(.2,1.4,.4,1) both}
+#ywFlash.run .f-h .w2 span{animation:ywStamp .42s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes ywDrop{from{opacity:0;transform:translateY(-60px) scale(1.4)}to{opacity:1;transform:none}}
+@keyframes ywStamp{0%{opacity:0;transform:scale(3.2) rotate(-12deg)}100%{opacity:1;transform:none}}
+#ywFlash.shake{animation:ywShake .35s}
+@keyframes ywShake{20%{transform:translate(-8px,5px)}40%{transform:translate(7px,-6px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,4px)}}
+/* the yeti rises */
+#ywFlash .f-yeti{position:absolute;z-index:3;left:50%;bottom:112px;width:min(94vw,620px,calc((100svh - 340px)*1.22));transform:translate(-50%,120%)}
+#ywFlash.run .f-yeti{animation:ywRise .9s 1.7s cubic-bezier(.2,1.3,.35,1) forwards}
+@keyframes ywRise{to{transform:translate(-50%,0)}}
+#ywFlash .f-yeti img{display:block;width:100%;height:auto;animation:ywBreathe 2.6s 2.6s ease-in-out infinite}
+@keyframes ywBreathe{50%{transform:scale(1.035) rotate(-1deg)}}
+.yw-crown{position:absolute;left:66%;top:-9%;width:25%;transform:translate(-50%,-400%) rotate(-30deg);z-index:2}
+#ywFlash.run .yw-crown{animation:ywCrown .7s 2.9s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes ywCrown{to{transform:translate(-50%,0) rotate(8deg)}}
+.yw-crown path{stroke:#000;stroke-width:5;stroke-linejoin:round}
+/* results */
+#ywFlash .f-res{position:absolute;z-index:6;left:50%;bottom:66px;width:min(94vw,560px);transform:translateX(-50%);display:grid;gap:5px}
+#ywFlash .f-res .r{display:grid;grid-template-columns:4.2em 1fr 3.4em;align-items:center;gap:.5em;background:rgba(0,0,0,.78);border:2px solid #2a2a2a;padding:3px 8px;font-size:clamp(1.15rem,4vw,1.55rem);opacity:0;transform:translateX(40px)}
+#ywFlash.run .f-res .r{animation:ywRow .4s cubic-bezier(.2,1.2,.4,1) forwards}
+#ywFlash.run .f-res .r:nth-child(1){animation-delay:3.5s}#ywFlash.run .f-res .r:nth-child(2){animation-delay:3.65s}#ywFlash.run .f-res .r:nth-child(3){animation-delay:3.8s}
+@keyframes ywRow{to{opacity:1;transform:none}}
+#ywFlash .f-res .bar{height:14px;background:#2a2a2a;position:relative}
+#ywFlash .f-res .bar i{position:absolute;inset:0 0 0 auto;width:0;background:#8b8b8b;transition:width 1.1s cubic-bezier(.2,.9,.3,1)}
+#ywFlash .f-res .r.win{border-color:var(--gold)}
+#ywFlash .f-res .r.win .bar i{background:var(--ice2)}
+#ywFlash .f-res .r.win b{color:var(--gold)}
+#ywFlash .f-res em{font-style:normal;text-align:left}
+/* bottom ticker + buttons */
+#ywFlash .f-tick{position:absolute;z-index:7;left:0;right:0;bottom:0;height:52px;background:#FD1D1D;display:flex;align-items:center;overflow:hidden;padding-bottom:env(safe-area-inset-bottom)}
+#ywFlash .f-tick .trk{display:flex;gap:2.2rem;white-space:nowrap;font-size:1.7rem;animation:ywTrk 18s linear infinite;padding-inline-start:1rem}
+#ywFlash .f-go{position:absolute;z-index:9;left:50%;bottom:64px;transform:translate(-50%,30px);opacity:0;pointer-events:none;font:inherit;font-size:1.7rem;background:var(--gold);color:#000;border:3px solid #000;padding:.15em 1.2em .25em;box-shadow:5px 5px 0 #000;cursor:pointer}
+#ywFlash.ready .f-res{bottom:128px}
+#ywFlash .f-yeti,#ywFlash .f-res{transition:bottom .4s}
+#ywFlash.ready .f-go{opacity:1;pointer-events:auto;transform:translate(-50%,0);transition:.35s cubic-bezier(.2,1.4,.4,1)}
+#ywFlash .f-x{position:absolute;z-index:9;left:12px;top:max(14px,env(safe-area-inset-top));font:inherit;font-size:1.2rem;background:rgba(0,0,0,.55);color:#fff;border:1px solid #555;padding:.1em .7em .2em;cursor:pointer}
+#ywFlash.out{animation:ywOut .55s cubic-bezier(.6,0,.8,.4) forwards}
+@keyframes ywOut{to{transform:translateY(-100%)}}
+@media (max-height:640px){#ywFlash .f-yeti{width:min(70vw,420px)}#ywFlash .f-h .w2{font-size:clamp(4rem,20vw,9rem)}}
+@media (min-width:900px) and (min-aspect-ratio:1/1){#ywFlash .f-h{top:22%;right:5vw;left:auto;width:42vw}#ywFlash .f-yeti{left:31%;bottom:90px;width:min(46vw,calc((100vh - 170px)*1.22))}#ywFlash .f-res,#ywFlash.ready .f-res{left:auto;right:6vw;transform:none;width:min(36vw,520px);bottom:22%}#ywFlash .f-go{left:auto;right:calc(6vw + min(18vw,260px));transform:translate(50%,30px)}#ywFlash.ready .f-go{transform:translate(50%,0);bottom:calc(22% - 70px)}}
+
+/* ---------- the stage ---------- */
+#yw{position:relative;overflow:hidden;background:var(--deep);color:#fff;padding:2.2rem 1.1rem 2.6rem;scroll-margin-top:52px;isolation:isolate}
+#yw .giant{position:absolute;inset:0;z-index:-1;display:flex;flex-direction:column;justify-content:space-around;pointer-events:none;overflow:hidden}
+#yw .giant div{display:flex;white-space:nowrap;font-family:var(--display);font-size:clamp(9rem,30vw,22rem);line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(124,196,228,.22);animation:ywTrk 40s linear infinite}
+#yw .giant div:nth-child(2){animation-direction:reverse;-webkit-text-stroke-color:rgba(242,179,61,.16)}
+#yw .giant span{padding:0 .25em}
+#yw .in{max-width:1150px;margin:0 auto;display:grid;gap:1rem 2.5rem;align-items:center}
+@media (min-width:900px){#yw .in{grid-template-columns:1fr 1.15fr}#yw{padding:3.5rem 2rem 3rem}}
+#yw .tag{display:inline-flex;gap:.5em;align-items:center;font-family:var(--display);font-size:1.4rem;background:var(--gold);color:#000;padding:.05rem .7rem .15rem}
+#yw h2.yw-h{font-family:var(--display);font-weight:700;margin:.4rem 0 .3rem;line-height:.78;font-size:clamp(6rem,26vw,13rem);color:#fff;text-shadow:5px 5px 0 var(--plum)}
+#yw h2.yw-h span{display:block;color:var(--ice)}
+#yw h2.yw-h::after{display:none}
+#yw p{font-size:1.12rem;line-height:1.6;max-width:34em;color:#E5DDF0;margin:.6rem 0 1rem}
+#yw .btns{display:flex;gap:.6rem;flex-wrap:wrap}
+#yw .btns button,#yw .btns a{font-family:var(--display);font-size:1.4rem;border:3px solid #000;padding:.1em 1em .2em;cursor:pointer;text-decoration:none;box-shadow:4px 4px 0 #000;transition:transform .12s}
+#yw .btns button:active,#yw .btns a:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+#yw .b1{background:#FD1D1D;color:#fff}#yw .b2{background:var(--ice);color:#000}
+#yw .yhero{position:relative;max-width:560px;width:100%;margin:0 auto;perspective:900px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#yw .yhero .tilt{position:relative;transform-style:preserve-3d;transition:transform .15s ease-out}
+#yw .yhero img.y{display:block;width:100%;height:auto;animation:ywBreathe 3s ease-in-out infinite;filter:drop-shadow(10px 14px 0 rgba(0,0,0,.45))}
+#yw .yhero .yw-crown{transform:translate(-50%,0) rotate(8deg);animation:ywBob 2.2s ease-in-out infinite}
+@keyframes ywBob{50%{transform:translate(-50%,-10px) rotate(4deg)}}
+#yw .yhero .plq{position:absolute;bottom:4%;right:-2%;transform:rotate(-6deg);background:#000;border:3px solid var(--gold);color:var(--gold);font-family:var(--display);font-size:clamp(1.6rem,5vw,2.4rem);line-height:.9;padding:.2em .5em .3em;text-align:center}
+#yw .yhero .plq small{display:block;color:#fff;font-size:.55em}
+#yw .yhero.roar img.y{animation:ywRoar .5s}
+@keyframes ywRoar{30%{transform:scale(1.12) rotate(-3deg)}60%{transform:scale(.97) rotate(2deg)}}
+/* podium */
+#yw .pod{max-width:900px;margin:2.2rem auto 0;display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:end;gap:.6rem}
+#yw .pod h3{grid-column:1/-1;font-family:var(--display);font-size:2.1rem;margin:0 0 .4rem;text-align:center;color:var(--ice);font-weight:700}
+#yw .col{display:flex;flex-direction:column;align-items:center}
+#yw .col img{width:88%;height:auto;margin-bottom:-6px;position:relative;z-index:1;transform:translateY(30px);opacity:0;transition:transform .7s cubic-bezier(.2,1.4,.4,1),opacity .4s}
+#yw .col .blk{width:100%;height:0;background:#2a2a2a;border:3px solid #000;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:.3rem;font-family:var(--display);transition:height 1.2s cubic-bezier(.2,.9,.3,1)}
+#yw .col .blk b{font-size:clamp(2rem,7vw,3.4rem);line-height:1}
+#yw .col .blk small{font-size:1.15rem;color:#ccc}
+#yw .col.c1 .blk{background:linear-gradient(180deg,var(--ice2),var(--plum));border-color:var(--gold)}
+#yw .col.c1 .blk b{color:#fff;text-shadow:3px 3px 0 #000}
+#yw .col .pl{font-family:var(--display);font-size:1.3rem;margin-top:.25rem;color:#bbb}
+#yw .col.c1 .pl{color:var(--gold)}
+#yw .pod.on .col img{transform:none;opacity:1}
+#yw .pod.on .col.c1 img{transition-delay:.9s}
+#yw .note{text-align:center;color:#aa9fbd;font-size:.95rem;margin-top:.7rem}
+/* photos */
+#yw .ph{max-width:1150px;margin:2.4rem auto 0}
+#yw .ph h3{font-family:var(--display);font-size:2.1rem;margin:0 0 .6rem;color:#fff;font-weight:700}
+#yw .ph .strip{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,360px);gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem .2rem 1rem}
+#yw .ph button{scroll-snap-align:start;border:3px solid #000;background:#000;padding:0;cursor:zoom-in;box-shadow:6px 6px 0 var(--plum);transform:rotate(var(--r,0deg));transition:transform .2s}
+#yw .ph button:hover{transform:rotate(0) scale(1.02)}
+#yw .ph img{display:block;width:100%;height:240px;object-fit:cover}
+#yw .ph figcaption{font-family:var(--display);font-size:1.2rem;color:#fff;background:#000;padding:.15rem .5rem .25rem;text-align:right}
+/* viewer */
+html.yw #ywView:not([hidden]){display:grid}
+#ywView{position:fixed;inset:0;z-index:10040;background:rgba(10,5,18,.94);place-items:center;padding:1rem;cursor:zoom-out}
+#ywView img{max-width:100%;max-height:86vh;border:3px solid #000;animation:ywPop .3s cubic-bezier(.2,1.3,.4,1)}
+@keyframes ywPop{from{transform:scale(.8);opacity:0}}
+/* peeking yeti */
+.yw-peek{position:absolute;z-index:5;width:clamp(90px,22vw,150px);border:0;background:none;padding:0;cursor:pointer;transition:transform .6s cubic-bezier(.2,1.4,.4,1)}
+.yw-peek img{display:block;width:100%;height:auto}
+.yw-peek.l{left:0;transform:translateX(-100%) rotate(20deg)}.yw-peek.l.in{transform:translateX(-32%) rotate(14deg)}
+.yw-peek.r{right:0;transform:translateX(100%) rotate(-20deg) scaleX(-1)}.yw-peek.r.in{transform:translateX(32%) rotate(-14deg) scaleX(-1)}
+.yw-peek .bub{position:absolute;top:-8px;white-space:nowrap;font-family:var(--display);font-size:1.25rem;background:#fff;color:#000;border:2px solid #000;padding:0 .45em .1em;opacity:0;transition:opacity .2s}
+.yw-peek.l .bub{left:70%}.yw-peek.r .bub{right:70%;transform:scaleX(-1)}
+.yw-peek.in .bub{opacity:1;transition-delay:.5s}
+.yw-peek.hit img{animation:ywRoar .5s}
+/* snow */
+#ywSnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:28}
+#ywSnow.top{z-index:10060}
+@media (prefers-reduced-motion:reduce){#ywSnow,.yw-tick .trk,#yw .giant div{animation:none!important}#ywSnow{display:none!important}}
+</style>
+
+<div id="ywFlash" hidden role="dialog" aria-label="מבזק: השער ניצח בחנוכיון 2026">
+  <div class="f-bg"></div><div class="f-sun"></div>
+  <div class="f-bar"><b>מבזק</b><span>חנוכיון 2026</span><i>שידור חי</i></div>
+  <h1 class="f-h"><span class="w1">השער</span><span class="w2" id="ywW2">ניצח!</span></h1>
+  <div class="f-yeti"><svg class="yw-crown" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 72L4 18L34 44L60 6L86 44L116 18L112 72Z" fill="#F2B33D"/><path d="M10 60H110" fill="none"/><circle cx="60" cy="50" r="7" fill="#7CC4E4" stroke="#000" stroke-width="4"/></svg><img src="assets/yw/yeti-day.webp" alt="השער של היטי" width="681" height="560"></div>
+  <div class="f-res" id="ywRes"></div>
+  <div class="f-ice" id="ywIce"><div class="ice-tx">רגע...<small>יש תוצאות</small></div></div>
+  <button class="f-go" type="button" id="ywGo">כניסה לאתר</button>
+  <button class="f-x" type="button" id="ywX">דילוג</button>
+  <div class="f-tick"><div class="trk" id="ywFT"></div></div>
+</div>
+
+<div class="yw-tick" id="ywTick" aria-label="מבזק"><b>מבזק</b><div class="trk" id="ywTT"></div></div>
+
+<section id="yw" aria-labelledby="ywH">
+  <div class="giant" aria-hidden="true"><div><span>היטי</span><span>היטי</span><span>היטי</span><span>היטי</span><span>היטי</span><span>היטי</span></div><div><span>השער</span><span>השער</span><span>השער</span><span>השער</span><span>השער</span><span>השער</span></div></div>
+  <div class="in">
+    <div>
+      <span class="tag">מקום 1 · חנוכיון 2026</span>
+      <h2 class="yw-h" id="ywH">השער<span>ניצח!</span></h2>
+      <p>היטי, השער של חנוכיון 2026, לקח את המקום הראשון בהצבעת הקהל. כל הכבוד לצוות השער, ולכל מי שבנה את הלדים והתורן. היה חנוכיון ענק.</p>
+      <div class="btns"><button class="b1" type="button" id="ywAgain">לראות את המבזק שוב</button><a class="b2" href="#ywPod">התוצאות</a></div>
+    </div>
+    <div class="yhero" id="ywHero" title="לחצו על היטי">
+      <div class="tilt" id="ywTilt"><svg class="yw-crown" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 72L4 18L34 44L60 6L86 44L116 18L112 72Z" fill="#F2B33D"/><circle cx="60" cy="50" r="7" fill="#7CC4E4" stroke="#000" stroke-width="4"/></svg><img class="y" src="assets/yw/yeti-day.webp" alt="היטי, השער של חנוכיון 2026" width="681" height="560"><div class="plq">מקום 1<small>השער · היטי</small></div></div>
+    </div>
+  </div>
+  <div class="pod" id="ywPod">
+    <h3>הצבעת הקהל</h3>
+    <div class="col c2" data-p="32"><img src="assets/yw/nian.webp" alt="הניאן" loading="lazy"><div class="blk"><b>0%</b><small>לדים</small></div><span class="pl">מקום 2</span></div>
+    <div class="col c1" data-p="41"><img src="assets/yw/yeti-day.webp" alt="היטי" loading="lazy"><div class="blk"><b>0%</b><small>שער</small></div><span class="pl">מקום 1</span></div>
+    <div class="col c3" data-p="27"><img src="assets/yw/rhino.webp" alt="המתקרנף" loading="lazy"><div class="blk"><b>0%</b><small>תורן</small></div><span class="pl">מקום 3</span></div>
+  </div>
+  <div class="ph">
+    <h3>ככה זה נראה בחנוכיון</h3>
+    <div class="strip" id="ywStrip">
+      <button type="button" style="--r:-1.5deg" data-src="assets/yw/p-gate.webp"><img src="assets/yw/p-gate.webp" alt="השער של היטי בכניסה לשבט" loading="lazy"><figcaption>השער של היטי בכניסה</figcaption></button>
+      <button type="button" style="--r:1.2deg" data-src="assets/yw/p-night.webp"><img src="assets/yw/p-night.webp" alt="היטי בלילה" loading="lazy" style="object-position:50% 20%"><figcaption>היטי בלילה</figcaption></button>
+      <button type="button" style="--r:-1deg" data-src="assets/yw/p-all.webp"><img src="assets/yw/p-all.webp" alt="הלדים והתורן" loading="lazy"><figcaption>הלדים והתורן</figcaption></button>
+      <button type="button" style="--r:1.6deg" data-src="assets/yw/p-crowd.webp"><img src="assets/yw/p-crowd.webp" alt="השבט מלא אנשים בחנוכיון" loading="lazy"><figcaption>השבט מלא בחנוכיון</figcaption></button>
+    </div>
+  </div>
+</section>
+<div id="ywView" hidden role="dialog" aria-label="תמונה"><img alt=""></div>
+<canvas id="ywSnow" aria-hidden="true"></canvas>
+
+<script>
+(()=>{
+  const q=new URLSearchParams(location.search),d=document,$i=id=>d.getElementById(id);
+  const START=Date.parse('2026-12-26T19:00:00+02:00'),END=Date.parse('2027-01-11T00:00:00+02:00');
+  const on=q.get('yw')==='1'||(q.get('yw')!=='0'&&Date.now()>=START&&Date.now()<END);
+  if(!on)return;
+  d.documentElement.classList.add('yw');
+  const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const meta=d.querySelector('meta[name="theme-color"]');if(meta)meta.content='#1A0E2B';
+  const RES=[['שער','yeti',41],['לדים','nian',32],['תורן','rhino',27]];
+  const snd=()=>typeof soundOn!=='undefined'&&soundOn;
+
+  /* ---------- place things ---------- */
+  const nav=d.querySelector('nav.top'),hero=$i('top'),yw=$i('yw'),tick=$i('ywTick');
+  nav.parentNode.insertBefore(tick,nav.nextSibling);
+  tick.parentNode.insertBefore(yw,tick.nextSibling);
+  const nl=$i('navLinks');if(nl){const a=d.createElement('a');a.className='l yw-l';a.href='#yw';a.textContent='השער ניצח';nl.insertBefore(a,nl.firstChild)}
+  const mt=d.querySelector('.marquee.m-text .m-track');
+  if(mt){const W=['השער ניצח','היטי מקום 1','חנוכיון 2026','הנשיא נוגע בשמיים'];let i=0;mt.querySelectorAll('span:not(.dot)').forEach(s=>{s.textContent=W[i++%W.length]})}
+  const TW=['השער של היטי ניצח בחנוכיון 2026','שער 41% · לדים 32% · תורן 27%','כל הכבוד לצוות השער','תודה לכל מי שבנה, הדליק והגיע','שבט הנשיא · הנשיא נוגע בשמיים'];
+  const trk=a=>{const h=a.map(t=>`<span>${t}</span><i></i>`).join('');return h+h};
+  $i('ywTT').innerHTML=trk(TW);$i('ywFT').innerHTML=trk(['השער ניצח!','היטי מקום 1','חנוכיון 2026','שבט הנשיא']);
+
+  /* ---------- snow: one canvas for the whole site, plus bursts ---------- */
+  const cv=$i('ywSnow'),cx=cv.getContext('2d');let W=0,H=0,DPR=1;const fl=[],bu=[];
+  const size=()=>{DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)};
+  size();addEventListener('resize',size);
+  const N=W<700?55:110;
+  for(let i=0;i<N;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.3+Math.random()*1.1,w:Math.random()*6.28});
+  function burst(x,y,n,big){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=(big?6:3)+Math.random()*(big?10:4);bu.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(big?4:2),r:big?2+Math.random()*5:1.5+Math.random()*2.5,l:1,c:Math.random()<.25?'#F2B33D':Math.random()<.5?'#BFE6F5':'#fff',sq:Math.random()<.4,rot:Math.random()*6})}}
+  let last=performance.now();
+  function frame(t){const dt=Math.min(3,(t-last)/16.7);last=t;
+    if(!d.hidden){cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.85)';
+      for(const f of fl){f.y+=f.s*dt;f.w+=.02*dt;f.x+=Math.sin(f.w)*.5*dt;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.28);cx.fill()}
+      for(let i=bu.length-1;i>=0;i--){const b=bu[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=.25*dt;b.vx*=.98;b.l-=.012*dt;b.rot+=.1*dt;if(b.l<=0){bu.splice(i,1);continue}
+        cx.globalAlpha=Math.min(1,b.l*1.5);cx.fillStyle=b.c;if(b.sq){cx.save();cx.translate(b.x,b.y);cx.rotate(b.rot);cx.fillRect(-b.r,-b.r*.5,b.r*2,b.r);cx.restore()}else{cx.beginPath();cx.arc(b.x,b.y,b.r,0,6.28);cx.fill()}}
+      cx.globalAlpha=1}
+    requestAnimationFrame(frame)}
+  if(!RM)requestAnimationFrame(frame);
+  // a little puff of snow wherever you tap
+  d.addEventListener('pointerdown',e=>{if(!RM&&e.pointerType!=='mouse'||e.target.closest&&e.target.closest('#yw,.yw-peek'))burst(e.clientX,e.clientY,10,false)},{passive:true});
+
+  /* ---------- sound (only when the site's sound is on) ---------- */
+  let ac=null;const A=()=>ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  function tone(f,t0,dur,type,vol){const c=A(),o=c.createOscillator(),g=c.createGain();o.type=type||'square';o.frequency.value=f;g.gain.setValueAtTime(0,c.currentTime+t0);g.gain.linearRampToValueAtTime(vol||.12,c.currentTime+t0+.01);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t0+dur);o.connect(g).connect(c.destination);o.start(c.currentTime+t0);o.stop(c.currentTime+t0+dur+.05)}
+  function crash(t0){const c=A(),n=c.createBufferSource(),b=c.createBuffer(1,c.sampleRate*.7,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/x.length,2.5);n.buffer=b;const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=1800;const g=c.createGain();g.gain.value=.5;n.connect(f).connect(g).connect(c.destination);n.start(c.currentTime+t0)}
+  function sting(){if(!snd())return;try{[[523,0],[523,.14],[659,.28],[784,.42]].forEach(([f,t])=>tone(f,t,.18,'square',.08));crash(1.35);[[392,1.6],[523,1.75],[659,1.9],[1047,2.1]].forEach(([f,t])=>tone(f,t,f>1000?.9:.25,'sawtooth',.07))}catch(e){}}
+  function roar(){if(!snd())return;try{const c=A(),o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(140,c.currentTime);o.frequency.exponentialRampToValueAtTime(60,c.currentTime+.6);f.type='lowpass';f.frequency.value=700;g.gain.setValueAtTime(.25,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.7);o.connect(f).connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.75)}catch(e){}}
+
+  /* ---------- the flash ---------- */
+  const F=$i('ywFlash'),ice=$i('ywIce');
+  $i('ywRes').innerHTML=RES.map(([n,k,p],i)=>`<div class="r${i?'':' win'}"><b>${n}</b><div class="bar"><i data-p="${p}"></i></div><em>${p}%</em></div>`).join('');
+  const w2=$i('ywW2');w2.innerHTML=[...w2.textContent].map((ch,i)=>`<span style="animation-delay:${(2.05+i*.11).toFixed(2)}s">${ch}</span>`).join('');
+  function buildIce(){
+    // the sheet = triangles from an off-centre crack point to points on the edge
+    const P=[];const cxp=48+Math.random()*6,cyp=44+Math.random()*8;
+    const edge=[];for(let i=0;i<14;i++){const a=i/14*6.283+Math.random()*.3;let x=50+Math.cos(a)*90,y=50+Math.sin(a)*90;x=Math.max(-2,Math.min(102,x));y=Math.max(-2,Math.min(102,y));edge.push([x,y])}
+    let h='',paths='';
+    edge.forEach((p,i)=>{const n=edge[(i+1)%edge.length];h+=`<div class="sh" style="clip-path:polygon(${cxp}% ${cyp}%,${p[0]}% ${p[1]}%,${n[0]}% ${n[1]}%)" data-a="${Math.atan2((p[1]+n[1])/2-cyp,(p[0]+n[0])/2-cxp)}"></div>`;
+      paths+=`<path pathLength="1" style="animation-delay:${(.7+i*.025).toFixed(3)}s" d="M${cxp} ${cyp}L${(cxp+p[0])/2+(Math.random()*6-3)} ${(cyp+p[1])/2+(Math.random()*6-3)}L${p[0]} ${p[1]}"/>`});
+    ice.querySelectorAll('.sh,svg').forEach(e=>e.remove());
+    ice.insertAdjacentHTML('afterbegin',h+`<svg viewBox="0 0 100 100" preserveAspectRatio="none">${paths}</svg>`);
+    ice.style.display='';
+  }
+  let timers=[];const T=(f,ms)=>timers.push(setTimeout(f,ms));
+  function shatter(){
+    ice.querySelector('.ice-tx').style.opacity=0;ice.querySelector('svg').style.opacity=0;
+    ice.querySelectorAll('.sh').forEach(s=>{const a=+s.dataset.a,dist=70+Math.random()*60;s.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*dist}vw,${Math.sin(a)*dist}vh) rotate(${Math.random()*120-60}deg) scale(.8)`,opacity:0}],{duration:900+Math.random()*300,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'})});
+    F.classList.add('shake');setTimeout(()=>F.classList.remove('shake'),400);
+    burst(W/2,H*.45,RM?0:90,true);
+  }
+  function openFlash(){
+    if(!F.hidden)return;
+    timers.forEach(clearTimeout);timers=[];
+    F.hidden=false;F.className='';buildIce();d.body.style.overflow='hidden';cv.classList.add('top');
+    F.querySelectorAll('.f-res .bar i').forEach(i=>i.style.width='0');
+    void F.offsetWidth;F.classList.add('run');sting();
+    T(shatter,1350);T(()=>ice.style.display='none',2600);
+    T(()=>{F.classList.add('shake');setTimeout(()=>F.classList.remove('shake'),400);burst(W/2,H*.3,40,true)},2050+5*110);
+    T(()=>{burst(W*.55,H*.35,50,true)},3200);
+    T(()=>F.querySelectorAll('.f-res .bar i').forEach(i=>i.style.width=i.dataset.p*100/41+'%'),3700);
+    T(()=>F.classList.add('ready'),4600);
+    T(()=>{for(let k=0;k<3;k++)setTimeout(()=>burst(Math.random()*W,Math.random()*H*.6,35,true),k*350)},4700);
+  }
+  function closeFlash(){if(F.hidden||F.classList.contains('out'))return;timers.forEach(clearTimeout);F.classList.add('out');cv.classList.remove('top');setTimeout(()=>{F.hidden=true;F.className='';d.body.style.overflow=''},560)}
+  $i('ywGo').onclick=e=>{e.stopPropagation();closeFlash()};
+  $i('ywX').onclick=e=>{e.stopPropagation();closeFlash()};
+  F.addEventListener('click',()=>{if(F.classList.contains('ready'))closeFlash()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'){closeFlash();$i('ywView').hidden=true}});
+  $i('ywAgain').onclick=()=>{openFlash();try{gtag('event','yw_flash',{how:'again'})}catch(e){}};
+  let seen=false;try{seen=sessionStorage.getItem('ywSeen')==='1';sessionStorage.setItem('ywSeen','1');sessionStorage.setItem('introSeen','1')}catch(e){}
+  if((!seen||q.get('yw')==='1')&&!/^#(shesh|chess|poker)-\d{4}$/.test(location.hash)){
+    if(RM){/* calm version: straight to the result */openFlash();ice.style.display='none';F.classList.add('ready');F.querySelectorAll('.f-res .bar i').forEach(i=>i.style.width=i.dataset.p*100/41+'%')}else openFlash();
+    try{gtag('event','yw_flash',{how:'auto'})}catch(e){}
+  }
+
+  /* ---------- the stage: tilt, roar, podium, photos ---------- */
+  const hb=$i('ywHero'),tl=$i('ywTilt');
+  if(!RM&&matchMedia('(pointer:fine)').matches){hb.addEventListener('pointermove',e=>{const r=hb.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tl.style.transform=`rotateY(${x*-18}deg) rotateX(${y*14}deg)`});hb.addEventListener('pointerleave',()=>tl.style.transform='')}
+  else if(!RM&&'DeviceOrientationEvent' in window){addEventListener('deviceorientation',e=>{if(e.gamma==null)return;tl.style.transform=`rotateY(${Math.max(-15,Math.min(15,-e.gamma*.5))}deg) rotateX(${Math.max(-10,Math.min(10,(e.beta-45)*.3))}deg)`},{passive:true})}
+  hb.addEventListener('click',e=>{hb.classList.remove('roar');void hb.offsetWidth;hb.classList.add('roar');roar();const r=hb.getBoundingClientRect();burst(r.left+r.width*.55,r.top+r.height*.35,45,true)});
+  const pod=$i('ywPod');
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.disconnect();pod.classList.add('on');
+    pod.querySelectorAll('.col').forEach((c,i)=>{const p=+c.dataset.p,blk=c.querySelector('.blk'),b=blk.querySelector('b'),delay=c.classList.contains('c1')?700:i*150;
+      setTimeout(()=>{blk.style.height=(p*(innerWidth<700?3.6:5))+'px';const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(p*(1-Math.pow(1-k,3)))+'%';if(k<1)requestAnimationFrame(st);else if(c.classList.contains('c1')){const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top,70,true);roar()}};requestAnimationFrame(st)},delay)})}),{rootMargin:'0px 0px -25% 0px'});
+  io.observe(pod);
+  const view=$i('ywView');
+  $i('ywStrip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view.querySelector('img').src=b.dataset.src;view.querySelector('img').alt=b.querySelector('img').alt;view.hidden=false});
+  view.onclick=()=>view.hidden=true;
+
+  /* ---------- yeti peeks from the side of sections ---------- */
+  const PK=[['about','l','ניצחתי!'],['games','r','מי המנצח?'],['timeline','l','השער!!'],['camp','r','41%'],['trad','l','היטי היטי']];
+  PK.forEach(([id,side,txt])=>{const s=$i(id);if(!s)return;if(getComputedStyle(s).position==='static')s.style.position='relative';s.style.overflowX='clip';
+    const b=d.createElement('button');b.type='button';b.className='yw-peek '+side;b.style.top=(18+Math.random()*30)+'%';b.setAttribute('aria-label','היטי');
+    b.innerHTML=`<span class="bub">${txt}</span><img src="assets/yw/yeti-day.webp" alt="" loading="lazy">`;s.appendChild(b);
+    b.onclick=()=>{b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');roar();const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/3,40,true)};
+    new IntersectionObserver(es=>es.forEach(en=>b.classList.toggle('in',en.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'}).observe(s)});
+})();
+</script>
+<!-- YETI-WIN-2026 END -->
+
 </body>
 </html>
