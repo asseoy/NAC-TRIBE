@@ -269,13 +269,15 @@ const shown=()=>$('#v-col').classList.contains('on')?'col':'crates';
 const refresh=()=>{renderCrates();if(shown()==='col')renderCol()};
 const resetOv=()=>{const ov=$('#ovOpen');ov.hidden=false;ov.classList.remove('lit','shake');$('#reelWrap').hidden=true;$('#win').hidden=true;$('#multi').hidden=true;$('#opSkip').hidden=false;return ov};
 let opening=null;
+/* קרב השכבות: note when crates were opened; the main page turns this into points for the layer */
+function kravCrates(n){try{const k='hanasi:kravCrates',a=JSON.parse(localStorage.getItem(k))||[];for(let i=0;i<n;i++)a.push(Date.now());localStorage.setItem(k,JSON.stringify(a.slice(-60)))}catch(e){}}
 function openCrate(k,buy){
   const c=CR[k];if(opening)return;if(c.bag)return openBag(buy);
   if(buy&&c.hk&&Date.now()>=HK_END){SND.err();toast('ארגז החנוכיון כבר לא נמכר');return}
   if(buy){if(S.coins<c.price){SND.err();toast('אין מספיק אסימונים. שחקו במשחקי השבט!');return}S.coins-=c.price}
   else{if(!(S.crates[k]>0))return;S.crates[k]--}
   const it=goldHit()?GOLD:rollItem(c),x=newInst(it,k),first=!S.inv.some(z=>z.i===it.id);
-  S.inv.push(x);S.stats.opened++;if(it.gold)gotGold();save();wallet();
+  S.inv.push(x);S.stats.opened++;kravCrates(1);if(it.gold)gotGold();save();wallet();
   const ov=resetOv();ov.style.setProperty('--rc',RAR[it.r].c);
   const crate=prepCrate(k);
   const st={done:false,skip:false};opening=st;
@@ -290,7 +292,7 @@ function openBag(buy){
   const k='sak',c=CR[k];if(opening)return;
   if(buy){if(S.coins<c.price){SND.err();toast('אין מספיק אסימונים לשק');return}S.coins-=c.price}else{if(!(S.crates[k]>0))return;S.crates[k]--}
   const got=[];for(let i=0;i<3;i++){const it=i===0&&goldHit()?GOLD:rollItem(c),x=newInst(it,k);got.push({it,x,first:!S.inv.some(z=>z.i===it.id)&&!got.some(g=>g.it.id===it.id)});S.inv.push(x)}
-  S.stats.opened++;if(got.some(g=>g.it.gold))gotGold();save();wallet();
+  S.stats.opened++;kravCrates(1);if(got.some(g=>g.it.gold))gotGold();save();wallet();
   got.sort((a,b)=>b.it.r-a.it.r);
   const ov=resetOv();ov.style.setProperty('--rc',RAR[got[2].it.r].c);
   const box=$('#opCrate');box.hidden=false;box.className='op-crate op-bag';box.innerHTML=bagArt();box.style.animation='none';void box.offsetWidth;box.style.animation='';
@@ -366,7 +368,7 @@ function openFive(k){
   if(c.hk&&Date.now()>=HK_END&&own<5){SND.err();toast('ארגז החנוכיון כבר לא נמכר');return}
   if(own>=5)S.crates[k]-=5;else{if(S.coins<c.price*5){SND.err();toast('אין מספיק אסימונים לחמישה ארגזים');return}S.coins-=c.price*5}
   const got=[];for(let i=0;i<5;i++){const it=goldHit()?GOLD:rollItem(c),x=newInst(it,k);got.push({it,x,first:!S.inv.some(z=>z.i===it.id)&&!got.some(g=>g.it.id===it.id)});S.inv.push(x)}
-  S.stats.opened+=5;if(got.some(g=>g.it.gold))gotGold();save();wallet();
+  S.stats.opened+=5;kravCrates(5);if(got.some(g=>g.it.gold))gotGold();save();wallet();
   got.sort((a,b)=>b.it.r-a.it.r);const best=got[got.length-1].it.r;
   const ov=resetOv();ov.style.setProperty('--rc',RAR[best].c);
   const crate=prepCrate(k),st={done:false,skip:false,multi:1};opening=st;

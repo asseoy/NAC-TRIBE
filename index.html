@@ -1569,7 +1569,7 @@ html.egg-shake .hero,html.egg-shake main{animation:eggshake .45s 4!important}
 <body>
 <script>
 /* intro splash: put it up before anything else paints, so phones never flash the site first */
-(()=>{try{const yq=location.search;if(!/[?&]yw=0/.test(yq)&&(/[?&]yw=1/.test(yq)||(Date.now()>=Date.parse('2026-12-26T19:00:00+02:00')&&Date.now()<Date.parse('2027-01-11T00:00:00+02:00')))){document.documentElement.classList.add('yw');return}if(sessionStorage.getItem('introSeen')||/^#(shesh|chess|poker)-\d{4}$/.test(location.hash))return}catch(e){return}
+(()=>{try{if(sessionStorage.getItem('introSeen')||/^#(shesh|chess|poker)-\d{4}$/.test(location.hash))return}catch(e){return}
   const i=document.createElement('div');i.className='intro';i.setAttribute('aria-hidden','true');
   i.innerHTML='<div class="intro-nac"></div><div class="intro-sub">שבט הנשיא · מחנאות מעל שפיות</div>';
   document.body.appendChild(i);
@@ -1628,7 +1628,7 @@ html.egg-shake .hero,html.egg-shake main{animation:eggshake .45s 4!important}
   <a class="t3d-in" href="https://asseoy.github.io/hanukion-2026/">
     <img src="tribe3d/preview.jpg" alt="השבט בתלת־ממד מלמעלה" width="960" height="540" loading="lazy">
     <div class="t3d-tx"><small class="a2c-k">חדש · עובד גם בטלפון</small><h2 id="t3dT">השבט בתלת־ממד</h2>
-    <p>הולכים ברגל בשבט בשקיעה, בין החניכים, שער היטי, הניאן והמתקרנף של חנוכיון 2026.</p><span class="t3d-go">ללכת בחנוכיון ←</span></div>
+    <p>הולכים ברגל בשבט בשקיעה, בין החניכים והמתקנים של חנוכיון 2026.</p><span class="t3d-go">ללכת בחנוכיון ←</span></div>
   </a>
 </section>
 <section class="a2c" id="a2hsCard" hidden aria-labelledby="a2cT">
@@ -10423,7 +10423,7 @@ const RUN={tower:leveled(towerPlay),year:leveled(yearPlay),dle:leveled(dlePlay),
   const $$=(q,r=document)=>[...r.querySelectorAll(q)];
   const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
   // intro: once per visit, tap to skip; then replay the hero entrance so it isn't missed
-  if(!ss.get('introSeen')&&!document.documentElement.classList.contains('yw')){
+  if(!ss.get('introSeen')){
     ss.set('introSeen','1');
     let intro=document.querySelector('.intro');
     if(!intro){intro=document.createElement('div');intro.className='intro';intro.setAttribute('aria-hidden','true');
@@ -11899,8 +11899,6 @@ button,a{-webkit-tap-highlight-color:transparent}
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
   const nav=document.querySelector('#navLinks a[href^="locker/"]');
   if(nav){const a=document.createElement('a');a.className='l';a.href='#';a.id='nvNav';a.textContent='המבזק';nav.insertAdjacentElement('afterend',a);a.addEventListener('click',e=>{e.preventDefault();open(false)})}
-  const ywNow=!/[?&]yw=0/.test(location.search)&&(/[?&]yw=1/.test(location.search)||(Date.now()>=Date.parse('2026-12-26T19:00:00+02:00')&&Date.now()<Date.parse('2027-01-11T00:00:00+02:00')));
-  if(ls.get()!=='1'&&!ywNow)open(true);
 })();
 </script>
 <script>(()=>{const op=()=>{const d=document.getElementById('pcgames');if(d&&location.hash==='#pcgames'){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),50)}};addEventListener('hashchange',op);addEventListener('load',op);document.addEventListener('click',e=>{const a=e.target.closest('a[href="#pcgames"]');if(a){const d=document.getElementById('pcgames');if(d)d.open=true}})})();</script>
@@ -13186,376 +13184,236 @@ html.hk #hkGuard,html.hk #hkSelfie{display:block}
 </script>
 <!-- HANUKKIYON-2026 END -->
 <script>/* add-to-home card goes right after the first screen (Hanukkah top), above the hero; the Hanukkah sections had pushed it to the bottom */(()=>{const c=document.getElementById('a2hsCard'),h=document.getElementById('top'),t=document.getElementById('t3d');if(c&&h)h.before(c);if(t&&h){h.after(t);t.querySelector('a').addEventListener('click',()=>{try{gtag('event','t3d_open',{place:'card',transport_type:'beacon'})}catch(e){}});if('IntersectionObserver' in window)new IntersectionObserver(es=>document.body.classList.toggle('t3d-vis',es.some(x=>x.isIntersecting)),{threshold:.15}).observe(t)}})()   /* the 3D tribe card right under the hero */</script>
-<!-- YETI-WIN-2026 START -->
+<!-- KRAV-SHCHAVOT START -->
 <style>
-/* ===== השער ניצח: Yeti takeover after the Hanukkiyon. Active while html.yw is set (26.12 19:00 → 10.1.2027, or ?yw=1) ===== */
-#yw,#ywFlash,.yw-tick,.yw-peek,#ywSnow,#ywView{display:none}
-html.yw #yw{display:block}
-html.yw .yw-tick{display:flex}
-html.yw .yw-peek{display:block}
-html.yw #ywSnow{display:block}
-html.yw #hk,html.yw #hkVote,html.yw #hkTicket,html.yw .hk-peek{display:none!important}
-html.yw{--ice:#BFE6F5;--ice2:#7CC4E4;--plum:#5B2A6E;--deep:#1A0E2B;--gold:#F2B33D}
-html.yw nav.top{border-bottom:3px solid var(--ice2)}
-html.yw nav.top a.yw-l{color:var(--ice);opacity:1}
-html.yw section .wrap>h2::after{content:"";display:inline-block;width:.32em;height:.32em;margin-inline-start:.18em;vertical-align:.38em;background:var(--ice2);clip-path:polygon(50% 0,58% 38%,100% 50%,58% 62%,50% 100%,42% 62%,0 50%,42% 38%);animation:ywSpin 6s linear infinite}
-@keyframes ywSpin{to{transform:rotate(360deg)}}
-
-/* ---------- breaking-news ticker under the nav ---------- */
-.yw-tick{position:relative;z-index:29;background:var(--deep);color:#fff;align-items:stretch;height:38px;overflow:hidden;border-bottom:2px solid #000}
-.yw-tick b{flex:none;display:flex;align-items:center;background:#FD1D1D;color:#fff;font-family:var(--display);font-size:1.45rem;padding:0 .9rem;position:relative;z-index:1;animation:ywBlink 1.2s steps(2) infinite}
-.yw-tick b::after{content:"";position:absolute;inset:0 -14px 0 auto;width:14px;background:#FD1D1D;clip-path:polygon(0 0,100% 50%,0 100%)}
-@keyframes ywBlink{50%{background:#A8121B}}
-.yw-tick .trk{display:flex;align-items:center;gap:2.4rem;white-space:nowrap;padding-inline-start:2rem;font-family:var(--display);font-size:1.35rem;animation:ywTrk 26s linear infinite}
-.yw-tick .trk i{display:inline-block;width:10px;height:10px;background:var(--ice2);transform:rotate(45deg)}
-@keyframes ywTrk{from{transform:translateX(0)}to{transform:translateX(50%)}}
-
-/* ---------- the flash ---------- */
-html.yw #ywFlash:not([hidden]){display:block}
-html.yw body:has(#ywFlash:not([hidden])) #yw .giant div{animation-play-state:paused}
-#ywFlash{position:fixed;inset:0;z-index:10050;overflow:hidden;background:var(--deep);color:#fff;cursor:pointer;font-family:var(--display)}
-#ywFlash .f-bg{position:absolute;inset:-20%;background:repeating-linear-gradient(115deg,#1A0E2B 0 60px,#24123A 60px 120px);animation:ywBg 6s linear infinite}
-@keyframes ywBg{to{transform:translateX(-131px)}}
-#ywFlash .f-sun{display:none;position:absolute;left:50%;top:58%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;background:repeating-conic-gradient(rgba(124,196,228,.16) 0 7deg,transparent 7deg 15deg);opacity:0;animation:ywRot 30s linear infinite}
-#ywFlash.run .f-sun{animation:ywRot 30s linear infinite,ywIn .6s 1.5s both}
-@keyframes ywRot{to{transform:rotate(360deg)}}
-@keyframes ywIn{from{opacity:0}to{opacity:1}}
-/* the ice sheet that cracks and breaks */
-#ywFlash .f-ice{position:absolute;inset:0;z-index:5}
-#ywFlash .sh{position:absolute;inset:0;background:linear-gradient(160deg,#E4F5FC,#9FD3EA 60%,#7CC4E4);will-change:transform,opacity}
-#ywFlash .f-ice svg{position:absolute;inset:0;width:100%;height:100%;z-index:2}
-#ywFlash .f-ice svg path{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
-#ywFlash.run .f-ice svg path{animation:ywCrack .5s cubic-bezier(.2,.8,.3,1) forwards}
-@keyframes ywCrack{to{stroke-dashoffset:0}}
-#ywFlash .f-ice .ice-tx{position:absolute;inset:0;display:grid;place-items:center;z-index:1;color:#1A0E2B;font-size:clamp(3rem,12vw,7rem);line-height:.9;text-align:center}
-#ywFlash .f-ice .ice-tx small{display:block;font-size:.4em;color:#5B2A6E}
-/* the red bar */
-#ywFlash .f-bar{position:absolute;top:max(14px,env(safe-area-inset-top));right:0;z-index:8;display:flex;align-items:stretch;transform:translateX(110%);animation:ywBar .45s .15s cubic-bezier(.2,1.2,.4,1) forwards}
-@keyframes ywBar{to{transform:none}}
-#ywFlash .f-bar b{background:#FD1D1D;font-size:clamp(2.2rem,7vw,3.6rem);line-height:1;padding:.15em .5em .2em;animation:ywBlink 1.2s steps(2) infinite}
-#ywFlash .f-bar span{background:#000;font-size:clamp(1.1rem,3.6vw,1.7rem);display:flex;align-items:center;padding:0 .8em}
-#ywFlash .f-bar i{font-style:normal;background:#fff;color:#000;display:flex;align-items:center;padding:0 .6em;font-size:clamp(1rem,3vw,1.4rem)}
-#ywFlash .f-bar i::before{content:"";width:.5em;height:.5em;border-radius:50%;background:#FD1D1D;margin-left:.35em;animation:ywBlink 1s steps(2) infinite}
-/* headline */
-#ywFlash .f-h{position:absolute;z-index:4;top:calc(max(14px,env(safe-area-inset-top)) + 4.6rem);left:0;right:0;margin:0;text-align:center;line-height:.78;font-weight:700}
-#ywFlash .f-h .w1{display:block;font-size:clamp(4rem,17vw,10rem);color:var(--ice);opacity:0}
-#ywFlash .f-h .w2{display:block;font-size:clamp(5.5rem,27vw,16rem);color:#fff;text-shadow:6px 6px 0 #FD1D1D}
-#ywFlash .f-h .w2 span{display:inline-block;opacity:0}
-#ywFlash.run .f-h .w1{animation:ywDrop .5s 1.55s cubic-bezier(.2,1.4,.4,1) both}
-#ywFlash.run .f-h .w2 span{animation:ywStamp .42s cubic-bezier(.2,1.5,.4,1) both}
-@keyframes ywDrop{from{opacity:0;transform:translateY(-60px) scale(1.4)}to{opacity:1;transform:none}}
-@keyframes ywStamp{0%{opacity:0;transform:scale(3.2) rotate(-12deg)}100%{opacity:1;transform:none}}
-#ywFlash.shake{animation:ywShake .35s}
-@keyframes ywShake{20%{transform:translate(-8px,5px)}40%{transform:translate(7px,-6px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,4px)}}
-/* the yeti rises */
-#ywFlash .f-yeti{position:absolute;z-index:3;left:50%;bottom:112px;width:min(94vw,620px,calc((100svh - 340px)*1.22));transform:translate(-50%,120%)}
-#ywFlash.run .f-yeti{animation:ywRise .9s 1.7s cubic-bezier(.2,1.3,.35,1) forwards}
-@keyframes ywRise{to{transform:translate(-50%,0)}}
-#ywFlash .f-yeti img{display:block;width:100%;height:auto;animation:ywBreathe 2.6s 2.6s ease-in-out infinite}
-@keyframes ywBreathe{50%{transform:scale(1.035) rotate(-1deg)}}
-.yw-crown{position:absolute;left:66%;top:-9%;width:25%;transform:translate(-50%,-400%) rotate(-30deg);z-index:2}
-#ywFlash .yw-crown{opacity:0}
-#ywFlash.run .yw-crown{animation:ywCrown .7s 2.9s cubic-bezier(.3,1.6,.5,1) forwards}
-@keyframes ywCrown{from{opacity:1;transform:translate(-50%,-1400%) rotate(-30deg)}to{opacity:1;transform:translate(-50%,0) rotate(8deg)}}
-.yw-crown path{stroke:#000;stroke-width:5;stroke-linejoin:round}
-/* results */
-#ywFlash .f-res{position:absolute;z-index:6;left:50%;bottom:66px;width:min(94vw,560px);transform:translateX(-50%);display:grid;gap:5px}
-#ywFlash .f-res .r{display:grid;grid-template-columns:4.2em 1fr 3.4em;align-items:center;gap:.5em;background:rgba(0,0,0,.78);border:2px solid #2a2a2a;padding:3px 8px;font-size:clamp(1.15rem,4vw,1.55rem);opacity:0;transform:translateX(40px)}
-#ywFlash.run .f-res .r{animation:ywRow .4s cubic-bezier(.2,1.2,.4,1) forwards}
-#ywFlash.run .f-res .r:nth-child(1){animation-delay:3.5s}#ywFlash.run .f-res .r:nth-child(2){animation-delay:3.65s}#ywFlash.run .f-res .r:nth-child(3){animation-delay:3.8s}
-@keyframes ywRow{to{opacity:1;transform:none}}
-#ywFlash .f-res .bar{height:14px;background:#2a2a2a;position:relative}
-#ywFlash .f-res .bar i{position:absolute;inset:0 0 0 auto;width:0;background:#8b8b8b;transition:width 1.1s cubic-bezier(.2,.9,.3,1)}
-#ywFlash .f-res .r.win{border-color:var(--gold)}
-#ywFlash .f-res .r.win .bar i{background:var(--ice2)}
-#ywFlash .f-res .r.win b{color:var(--gold)}
-#ywFlash .f-res em{font-style:normal;text-align:left}
-/* bottom ticker + buttons */
-#ywFlash .f-tick{position:absolute;z-index:7;left:0;right:0;bottom:0;height:52px;background:#FD1D1D;display:flex;align-items:center;overflow:hidden;padding-bottom:env(safe-area-inset-bottom)}
-#ywFlash .f-tick .trk{display:flex;gap:2.2rem;white-space:nowrap;font-size:1.7rem;animation:ywTrk 18s linear infinite;padding-inline-start:1rem}
-#ywFlash .f-go{position:absolute;z-index:9;left:50%;bottom:64px;transform:translate(-50%,30px);opacity:0;pointer-events:none;font:inherit;font-size:1.7rem;background:var(--gold);color:#000;border:3px solid #000;padding:.15em 1.2em .25em;box-shadow:5px 5px 0 #000;cursor:pointer}
-#ywFlash.ready .f-res{bottom:128px}
-#ywFlash .f-yeti,#ywFlash .f-res{transition:bottom .4s}
-#ywFlash.ready .f-go{opacity:1;pointer-events:auto;transform:translate(-50%,0);transition:.35s cubic-bezier(.2,1.4,.4,1)}
-#ywFlash .f-x{position:absolute;z-index:9;left:12px;top:max(14px,env(safe-area-inset-top));font:inherit;font-size:1.2rem;background:rgba(0,0,0,.55);color:#fff;border:1px solid #555;padding:.1em .7em .2em;cursor:pointer}
-#ywFlash.out{animation:ywOut .55s cubic-bezier(.6,0,.8,.4) forwards}
-@keyframes ywOut{to{transform:translateY(-100%)}}
-@media (max-height:640px){#ywFlash .f-yeti{width:min(70vw,420px)}#ywFlash .f-h .w2{font-size:clamp(4rem,20vw,9rem)}}
-@media (min-width:900px) and (min-aspect-ratio:1/1){#ywFlash .f-h{top:22%;right:5vw;left:auto;width:42vw}#ywFlash .f-yeti{left:31%;bottom:90px;width:min(46vw,calc((100vh - 170px)*1.22))}#ywFlash .f-res,#ywFlash.ready .f-res{left:auto;right:6vw;transform:none;width:min(36vw,520px);bottom:22%}#ywFlash .f-go{left:auto;right:calc(6vw + min(18vw,260px));transform:translate(50%,30px)}#ywFlash.ready .f-go{transform:translate(50%,0);bottom:calc(22% - 70px)}}
-
-/* ---------- the stage ---------- */
-#yw{position:relative;overflow:hidden;background:var(--deep);color:#fff;padding:2.2rem 1.1rem 2.6rem;scroll-margin-top:52px;isolation:isolate}
-#yw .giant{position:absolute;inset:0;z-index:-1;display:flex;flex-direction:column;justify-content:space-around;pointer-events:none;overflow:hidden}
-#yw .giant div{display:flex;white-space:nowrap;font-family:var(--display);font-size:clamp(9rem,30vw,22rem);line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(124,196,228,.22);animation:ywTrk 40s linear infinite}
-#yw .giant div:nth-child(2){animation-direction:reverse;-webkit-text-stroke-color:rgba(242,179,61,.16)}
-#yw .giant span{padding:0 .25em}
-#yw .in{max-width:1150px;margin:0 auto;display:grid;gap:1rem 2.5rem;align-items:center}
-@media (min-width:900px){#yw .in{grid-template-columns:1fr 1.15fr}#yw{padding:3.5rem 2rem 3rem}}
-#yw .tag{display:inline-flex;gap:.5em;align-items:center;font-family:var(--display);font-size:1.4rem;background:var(--gold);color:#000;padding:.05rem .7rem .15rem}
-#yw h2.yw-h{font-family:var(--display);font-weight:700;margin:.4rem 0 .3rem;line-height:.78;font-size:clamp(6rem,26vw,13rem);color:#fff;text-shadow:5px 5px 0 var(--plum)}
-#yw h2.yw-h span{display:block;color:var(--ice)}
-#yw h2.yw-h::after{display:none}
-#yw p{font-size:1.12rem;line-height:1.6;max-width:34em;color:#E5DDF0;margin:.6rem 0 1rem}
-#yw .btns{display:flex;gap:.6rem;flex-wrap:wrap}
-#yw .btns button,#yw .btns a{font-family:var(--display);font-size:1.4rem;border:3px solid #000;padding:.1em 1em .2em;cursor:pointer;text-decoration:none;box-shadow:4px 4px 0 #000;transition:transform .12s}
-#yw .btns button:active,#yw .btns a:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
-#yw .b1{background:#FD1D1D;color:#fff}#yw .b2{background:var(--ice);color:#000}
-#yw .yhero{position:relative;max-width:560px;width:100%;margin:0 auto;perspective:900px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#yw .yhero .tilt{position:relative;transform-style:preserve-3d;transition:transform .15s ease-out}
-#yw .yhero img.y{display:block;width:100%;height:auto;animation:ywBreathe 3s ease-in-out infinite;filter:drop-shadow(10px 14px 0 rgba(0,0,0,.45))}
-#yw .yhero .yw-crown{transform:translate(-50%,0) rotate(8deg);animation:ywBob 2.2s ease-in-out infinite}
-@keyframes ywBob{50%{transform:translate(-50%,-10px) rotate(4deg)}}
-#yw .yhero .plq{position:absolute;bottom:4%;right:-2%;transform:rotate(-6deg);background:#000;border:3px solid var(--gold);color:var(--gold);font-family:var(--display);font-size:clamp(1.6rem,5vw,2.4rem);line-height:.9;padding:.2em .5em .3em;text-align:center}
-#yw .yhero .plq small{display:block;color:#fff;font-size:.55em}
-#yw .yhero.roar img.y{animation:ywRoar .5s}
-@keyframes ywRoar{30%{transform:scale(1.12) rotate(-3deg)}60%{transform:scale(.97) rotate(2deg)}}
-/* podium */
-#yw .pod{max-width:900px;margin:2.2rem auto 0;display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:end;gap:.6rem}
-#yw .pod h3{grid-column:1/-1;font-family:var(--display);font-size:2.1rem;margin:0 0 .4rem;text-align:center;color:var(--ice);font-weight:700}
-#yw .col{display:flex;flex-direction:column;align-items:center}
-#yw .col img{width:88%;height:auto;margin-bottom:-6px;position:relative;z-index:1;transform:translateY(30px);opacity:0;transition:transform .7s cubic-bezier(.2,1.4,.4,1),opacity .4s}
-#yw .col .blk{width:100%;height:0;background:#2a2a2a;border:3px solid #000;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:.3rem;font-family:var(--display);transition:height 1.2s cubic-bezier(.2,.9,.3,1)}
-#yw .col .blk b{font-size:clamp(2rem,7vw,3.4rem);line-height:1}
-#yw .col .blk small{font-size:1.15rem;color:#ccc}
-#yw .col.c1 .blk{background:linear-gradient(180deg,var(--ice2),var(--plum));border-color:var(--gold)}
-#yw .col.c1 .blk b{color:#fff;text-shadow:3px 3px 0 #000}
-#yw .col .pl{font-family:var(--display);font-size:1.3rem;margin-top:.25rem;color:#bbb}
-#yw .col.c1 .pl{color:var(--gold)}
-#yw .pod.on .col img{transform:none;opacity:1}
-#yw .pod.on .col.c1 img{transition-delay:.9s}
-#yw .note{text-align:center;color:#aa9fbd;font-size:.95rem;margin-top:.7rem}
-/* photos */
-#yw .ph{max-width:1150px;margin:2.4rem auto 0}
-#yw .ph h3{font-family:var(--display);font-size:2.1rem;margin:0 0 .6rem;color:#fff;font-weight:700}
-#yw .ph .strip{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,360px);gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem .2rem 1rem}
-#yw .ph button{scroll-snap-align:start;border:3px solid #000;background:#000;padding:0;cursor:zoom-in;box-shadow:6px 6px 0 var(--plum);transform:rotate(var(--r,0deg));transition:transform .2s}
-#yw .ph button:hover{transform:rotate(0) scale(1.02)}
-#yw .ph img{display:block;width:100%;height:240px;object-fit:cover}
-#yw .ph figcaption{font-family:var(--display);font-size:1.2rem;color:#fff;background:#000;padding:.15rem .5rem .25rem;text-align:right}
-/* viewer */
-html.yw #ywView:not([hidden]){display:grid}
-#ywView{position:fixed;inset:0;z-index:10040;background:rgba(10,5,18,.94);place-items:center;padding:1rem;cursor:zoom-out}
-#ywView img{max-width:100%;max-height:86vh;border:3px solid #000;animation:ywPop .3s cubic-bezier(.2,1.3,.4,1)}
-@keyframes ywPop{from{transform:scale(.8);opacity:0}}
-/* peeking yeti */
-.yw-peek{position:absolute;z-index:5;width:clamp(90px,22vw,150px);border:0;background:none;padding:0;cursor:pointer;transition:transform .6s cubic-bezier(.2,1.4,.4,1)}
-.yw-peek img{display:block;width:100%;height:auto}
-.yw-peek.l{left:0;transform:translateX(-100%) rotate(20deg)}.yw-peek.l.in{transform:translateX(-32%) rotate(14deg)}
-.yw-peek.r{right:0;transform:translateX(100%) rotate(-20deg) scaleX(-1)}.yw-peek.r.in{transform:translateX(32%) rotate(-14deg) scaleX(-1)}
-.yw-peek .bub{position:absolute;top:-8px;white-space:nowrap;font-family:var(--display);font-size:1.25rem;background:#fff;color:#000;border:2px solid #000;padding:0 .45em .1em;opacity:0;transition:opacity .2s}
-.yw-peek.l .bub{left:70%}.yw-peek.r .bub{right:70%;transform:scaleX(-1)}
-.yw-peek.in .bub{opacity:1;transition-delay:.5s}
-.yw-peek.hit img{animation:ywRoar .5s}
-/* snow */
-#ywSnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:28}
-#ywSnow.top{z-index:10060}
-@media (prefers-reduced-motion:reduce){#ywSnow,.yw-tick .trk,#yw .giant div{animation:none!important}#ywSnow{display:none!important}}
+/* ===== קרב השכבות: weekly points race between the layers ===== */
+.kv-strip{display:flex;align-items:center;justify-content:center;gap:.8rem;background:#000;color:#fff;border-bottom:2px solid #2a2a2a;padding:.45rem 2.6rem .45rem 1rem;text-decoration:none;font-family:var(--display);font-size:1.5rem;line-height:1.05;min-height:48px;position:relative;z-index:21}
+.kv-strip b{color:var(--yellow);font-weight:700}
+.kv-strip .go{border:2px solid var(--flag);padding:.12rem .6rem .02rem;white-space:nowrap}
+.kv-strip:hover .go{background:var(--flag)}
+.kv-flag{display:inline-block;flex-shrink:0;position:relative;background:var(--c);color:var(--k);font-family:var(--display);font-weight:700;line-height:1;white-space:nowrap;padding:.22em 1.1em .14em .5em;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,.55em 50%);padding-inline:.5em 1.1em}
+.kv-pole{display:inline-flex;align-items:flex-start;flex-shrink:0;border-right:5px solid var(--jute);padding:.1em 0 .5em}
+#krav{background:#0c0b0b;color:#fff}
+#krav h2{color:#fff}
+#krav .lede{color:#bdb6ae;margin-bottom:1.4rem}
+.kv-win{display:flex;align-items:center;gap:1.2rem;border:2px solid var(--yellow);background:#000;padding:1rem 1.2rem;margin:0 0 1.4rem;max-width:760px}
+.kv-win .kv-pole{font-size:2.6rem}
+.kv-win[hidden]{display:none}
+.kv-win p{margin:0;line-height:1.35;color:#f3eadf}
+.kv-win p b{display:block;font-family:var(--display);font-size:2rem;line-height:1;color:var(--yellow)}
+.kv-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.4rem;align-items:start}
+.kv-box{background:#000;border:2px solid #2a2a2a}
+.kv-box>.scarf{height:8px}
+.kv-in{padding:1rem 1.1rem 1.1rem}
+.kv-top{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:.7rem}
+.kv-top b{font-family:var(--display);font-size:1.9rem;line-height:1}
+.kv-top span{color:#bdb6ae;font-size:.95rem}
+.kv-rows{list-style:none;margin:0;padding:0}
+.kv-rows li{display:grid;grid-template-columns:1.5rem 7.4rem minmax(0,1fr) 3.4rem;align-items:center;gap:.5rem;height:44px;border-top:1px solid #1e1c1b}
+.kv-rows .r{font-family:var(--display);font-size:1.4rem;color:#8d867e}
+.kv-rows .n{font-family:var(--display);font-size:1.55rem;line-height:1;white-space:nowrap}
+.kv-rows .bar{height:20px;background:#1a1817}
+.kv-rows .bar i{display:block;height:100%;width:0;background:var(--c);border-left:4px solid #000;box-shadow:-5px 0 0 var(--c);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.kv-rows .bar i.z{box-shadow:none;border:0}
+.kv-rows .p{font-family:var(--display);font-size:1.6rem;line-height:1;text-align:left;font-variant-numeric:tabular-nums}
+.kv-rows li.lead .r,.kv-rows li.lead .p{color:var(--yellow)}
+.kv-rows li.me{background:#2a0d10}
+.kv-rows li.me .n::after{content:" · אתם";color:#bdb6ae;font-size:1.1rem}
+.kv-meta{margin:.8rem 0 0;color:#bdb6ae;font-size:.95rem;line-height:1.45}
+.kv-box h3{font-family:var(--display);font-size:1.9rem;line-height:1;margin:0 0 .5rem;color:#fff}
+.kv-box p{margin:0 0 .8rem;line-height:1.45;color:#f3eadf;font-size:1.02rem}
+.kv-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin-bottom:.8rem}
+.kv-pick button{font-family:var(--display);font-size:1.45rem;line-height:1;min-height:48px;padding:.2rem .3rem;background:#141212;color:#fff;border:2px solid #2a2a2a;border-right:7px solid var(--c);cursor:pointer}
+.kv-pick button:hover{border-color:var(--yellow)}
+.kv-pick button[aria-pressed=true]{background:var(--c);color:var(--k);border-color:var(--c)}
+.kv-pick button:last-child{grid-column:1/-1}
+.kv-btn{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:52px;font-family:var(--display);font-size:1.8rem;line-height:1;background:var(--flag);color:#fff;border:0;cursor:pointer;padding:.3rem .8rem;text-align:center;text-decoration:none}
+.kv-btn:disabled{background:#2a2726;color:#8d867e;cursor:default}
+.kv-btn.sec{background:none;border:2px solid #3a3532;margin-top:.5rem}
+.kv-btn.sec:hover{border-color:var(--yellow)}
+.kv-mine{display:flex;align-items:center;gap:.9rem;margin-bottom:.9rem}
+.kv-mine .kv-pole{font-size:1.9rem}
+.kv-mine div{font-family:var(--display);font-size:1.4rem;line-height:1.05;color:#bdb6ae}
+.kv-mine div b{display:block;font-size:2.3rem;color:var(--yellow)}
+.kv-todo{list-style:none;margin:0 0 .9rem;padding:0}
+.kv-todo li{display:flex;justify-content:space-between;gap:.6rem;border-top:1px solid #1e1c1b;padding:.35rem 0;font-size:1.02rem;line-height:1.4}
+.kv-todo li b{font-variant-numeric:tabular-nums;color:#bdb6ae;white-space:nowrap}
+.kv-todo li.full{color:#8d867e}.kv-todo li.full b{color:var(--yellow)}
+.kv-link{background:none;border:0;padding:.6rem 0 0;min-height:44px;color:#bdb6ae;text-decoration:underline;cursor:pointer;font-size:.98rem}
+.kv-res{margin:.7rem 0 0!important;font-family:var(--display);font-size:1.6rem;line-height:1.1;color:var(--yellow)!important}
+.kv-res button{font:inherit;color:#fff;background:var(--flag);border:0;padding:.35rem .8rem;min-height:44px;cursor:pointer}
+@media (max-width:860px){.kv-grid{grid-template-columns:minmax(0,1fr)}.kv-grid.new .kv-side{order:-1}}
+@media (max-width:700px){.kv-strip{font-size:1.3rem;gap:.55rem;padding:.35rem 1.1rem .35rem .7rem;justify-content:space-between}.kv-strip .tx{flex:1;min-width:0}.kv-win{gap:.9rem;padding:.8rem .9rem}.kv-win .kv-pole{font-size:1.9rem}.kv-in{padding:.85rem .8rem .9rem}.kv-rows li{grid-template-columns:1.2rem 6.7rem minmax(0,1fr) 2.7rem;gap:.4rem;height:40px}.kv-rows .n{font-size:1.45rem}}
 </style>
-
-<div id="ywFlash" hidden role="dialog" aria-label="מבזק: השער ניצח בחנוכיון 2026">
-  <div class="f-bg"></div><div class="f-sun"></div>
-  <div class="f-bar"><b>מבזק</b><span>חנוכיון 2026</span><i>שידור חי</i></div>
-  <h1 class="f-h"><span class="w1">השער</span><span class="w2" id="ywW2">ניצח!</span></h1>
-  <div class="f-yeti"><svg class="yw-crown" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 72L4 18L34 44L60 6L86 44L116 18L112 72Z" fill="#F2B33D"/><path d="M10 60H110" fill="none"/><circle cx="60" cy="50" r="7" fill="#7CC4E4" stroke="#000" stroke-width="4"/></svg><img src="assets/yw/yeti-day.webp" alt="השער של היטי" width="681" height="560"></div>
-  <div class="f-res" id="ywRes"></div>
-  <div class="f-ice" id="ywIce"><div class="ice-tx">רגע...<small>יש תוצאות</small></div></div>
-  <button class="f-go" type="button" id="ywGo">כניסה לאתר</button>
-  <button class="f-x" type="button" id="ywX">דילוג</button>
-  <div class="f-tick"><div class="trk" id="ywFT"></div></div>
-</div>
-
-<div class="yw-tick" id="ywTick" aria-label="מבזק"><b>מבזק</b><div class="trk" id="ywTT"></div></div>
-
-<section id="yw" aria-labelledby="ywH">
-  <div class="giant" aria-hidden="true"><div><span>היטי</span><span>היטי</span><span>היטי</span><span>היטי</span><span>היטי</span><span>היטי</span></div><div><span>השער</span><span>השער</span><span>השער</span><span>השער</span><span>השער</span><span>השער</span></div></div>
-  <div class="in">
-    <div>
-      <span class="tag">מקום 1 · חנוכיון 2026</span>
-      <h2 class="yw-h" id="ywH">השער<span>ניצח!</span></h2>
-      <p>היטי, השער של חנוכיון 2026, לקח את המקום הראשון בהצבעת הקהל. כל הכבוד לצוות השער, ולכל מי שבנה את הלדים והתורן. היה חנוכיון ענק.</p>
-      <div class="btns"><a class="b1" href="yeti/" onclick="try{gtag('event','yeti_open',{place:'stage',transport_type:'beacon'})}catch(e){}">לשחק: הקפיצה של היטי</a><button class="b2" type="button" id="ywAgain">לראות את המבזק שוב</button><a class="b2" href="#ywPod">התוצאות</a></div>
-    </div>
-    <div class="yhero" id="ywHero" title="לחצו על היטי">
-      <div class="tilt" id="ywTilt"><svg class="yw-crown" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 72L4 18L34 44L60 6L86 44L116 18L112 72Z" fill="#F2B33D"/><circle cx="60" cy="50" r="7" fill="#7CC4E4" stroke="#000" stroke-width="4"/></svg><img class="y" src="assets/yw/yeti-day.webp" alt="היטי, השער של חנוכיון 2026" width="681" height="560"><div class="plq">מקום 1<small>השער · היטי</small></div></div>
-    </div>
-  </div>
-  <div class="pod" id="ywPod">
-    <h3>הצבעת הקהל</h3>
-    <div class="col c2" data-p="32"><img src="assets/yw/nian.webp" alt="הניאן" loading="lazy"><div class="blk"><b>0%</b><small>לדים</small></div><span class="pl">מקום 2</span></div>
-    <div class="col c1" data-p="41"><img src="assets/yw/yeti-day.webp" alt="היטי" loading="lazy"><div class="blk"><b>0%</b><small>שער</small></div><span class="pl">מקום 1</span></div>
-    <div class="col c3" data-p="27"><img src="assets/yw/rhino.webp" alt="המתקרנף" loading="lazy"><div class="blk"><b>0%</b><small>תורן</small></div><span class="pl">מקום 3</span></div>
-  </div>
-  <div class="ph">
-    <h3>ככה זה נראה בחנוכיון</h3>
-    <div class="strip" id="ywStrip">
-      <button type="button" style="--r:-1.5deg" data-src="assets/yw/p-gate.webp"><img src="assets/yw/p-gate.webp" alt="השער של היטי בכניסה לשבט" loading="lazy"><figcaption>השער של היטי בכניסה</figcaption></button>
-      <button type="button" style="--r:1.2deg" data-src="assets/yw/p-night.webp"><img src="assets/yw/p-night.webp" alt="היטי בלילה" loading="lazy" style="object-position:50% 20%"><figcaption>היטי בלילה</figcaption></button>
-      <button type="button" style="--r:-1deg" data-src="assets/yw/p-all.webp"><img src="assets/yw/p-all.webp" alt="הלדים והתורן" loading="lazy"><figcaption>הלדים והתורן</figcaption></button>
-      <button type="button" style="--r:1.6deg" data-src="assets/yw/p-crowd.webp"><img src="assets/yw/p-crowd.webp" alt="השבט מלא אנשים בחנוכיון" loading="lazy"><figcaption>השבט מלא בחנוכיון</figcaption></button>
+<section id="krav" aria-labelledby="kvH">
+  <div class="wrap">
+    <h2 id="kvH">קרב השכבות</h2>
+    <p class="lede">בוחרים שכבה פעם אחת, וכל מה שעושים באתר מביא לה נקודות. ביום שישי ב־14:00 השבוע נסגר, והדגל של השכבה המנצחת עולה לראש האתר לשבוע שלם.</p>
+    <div class="kv-win" id="kvWin" hidden></div>
+    <div class="kv-grid" id="kvGrid">
+      <div class="kv-box"><div class="scarf"></div><div class="kv-in">
+        <div class="kv-top"><b>הטבלה השבועית</b><span id="kvLeft"></span></div>
+        <ol class="kv-rows" id="kvRows"></ol>
+        <p class="kv-meta" id="kvMeta" aria-live="polite">מתחברים לספירה…</p>
+      </div></div>
+      <div class="kv-box kv-side"><div class="scarf"></div><div class="kv-in" id="kvSide"></div></div>
     </div>
   </div>
 </section>
-<div id="ywView" hidden role="dialog" aria-label="תמונה"><img alt=""></div>
-<canvas id="ywSnow" aria-hidden="true"></canvas>
-
 <script>
+/* Each phone keeps one retained MQTT message per week: {l: layer, p: points, t: time}. No names are sent.
+   Test mode: ?kt=1 (separate topic and storage), &ktnow=<ISO time> moves the clock. */
 (()=>{
-  const q=new URLSearchParams(location.search),d=document,$i=id=>d.getElementById(id);
-  const START=Date.parse('2026-12-26T19:00:00+02:00'),END=Date.parse('2027-01-11T00:00:00+02:00');
-  const on=q.get('yw')==='1'||(q.get('yw')!=='0'&&Date.now()>=START&&Date.now()<END);
-  if(!on)return;
-  d.documentElement.classList.add('yw');
-  const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const meta=d.querySelector('meta[name="theme-color"]');if(meta)meta.content='#1A0E2B';
-  const RES=[['שער','yeti',41],['לדים','nian',32],['תורן','rhino',27]];
-  const snd=()=>typeof soundOn!=='undefined'&&soundOn;
+  const d=document,$i=id=>d.getElementById(id),q=new URLSearchParams(location.search),TEST=q.get('kt')==='1';
+  const shift=TEST&&q.get('ktnow')?Date.parse(q.get('ktnow'))-Date.now():0,now=()=>Date.now()+shift;
+  const PRE=TEST?'hanasi:kvtest':'hanasi:krav';
+  const ls={get(k,v){try{const x=localStorage.getItem(PRE+k);return x==null?v:JSON.parse(x)}catch(e){return v}},set(k,v){try{localStorage.setItem(PRE+k,JSON.stringify(v))}catch(e){}}};
+  const ev=(n,p)=>{try{window.gtag&&gtag('event',n,p||{})}catch(e){}};
 
-  /* ---------- place things ---------- */
-  const nav=d.querySelector('nav.top'),hero=$i('top'),yw=$i('yw'),tick=$i('ywTick');
-  nav.parentNode.insertBefore(tick,nav.nextSibling);
-  tick.parentNode.insertBefore(yw,tick.nextSibling);
-  const nl=$i('navLinks');if(nl){const a=d.createElement('a');a.className='l yw-l';a.href='#yw';a.textContent='השער ניצח';nl.insertBefore(a,nl.firstChild);const g=d.createElement('a');g.className='l yw-l';g.href='yeti/';g.textContent='הקפיצה של היטי';a.after(g)}
-  const mt=d.querySelector('.marquee.m-text .m-track');
-  if(mt){const W=['השער ניצח','היטי מקום 1','חנוכיון 2026','הנשיא נוגע בשמיים'];let i=0;mt.querySelectorAll('span:not(.dot)').forEach(s=>{s.textContent=W[i++%W.length]})}
-  const TW=['השער של היטי ניצח בחנוכיון 2026','חדש: הקפיצה של היטי, משחק','שער 41% · לדים 32% · תורן 27%','כל הכבוד לצוות השער','תודה לכל מי שבנה, הדליק והגיע','שבט הנשיא · הנשיא נוגע בשמיים'];
-  const trk=a=>{const h=a.map(t=>`<span>${t}</span><i></i>`).join('');return h+h};
-  $i('ywTT').innerHTML=trk(TW);$i('ywFT').innerHTML=trk(['השער ניצח!','היטי מקום 1','חנוכיון 2026','שבט הנשיא']);
+  /* ---------- time: a week ends on Friday 14:00, Israel time ---------- */
+  const WK=6048e5,BASE=Date.parse('2027-01-08T14:00:00Z');   // first closing, written as local wall time
+  const wall=t=>Date.parse(new Date(t).toLocaleString('sv',{timeZone:'Asia/Jerusalem'}).replace(' ','T')+'Z');
+  const weekOf=t=>Math.max(0,Math.floor((wall(t)-BASE)/WK)+1);
+  const endOf=i=>{const w=BASE+i*WK;let t=w-72e5;t+=w-wall(t);return t};
+  const dayOf=t=>new Date(wall(t)).toISOString().slice(0,10);
 
-  /* ---------- snow: one canvas for the whole site, plus bursts ---------- */
-  const cv=$i('ywSnow'),cx=cv.getContext('2d');let W=0,H=0,DPR=1;const fl=[],bu=[];
-  const size=()=>{DPR=Math.min(innerWidth<700?1.5:2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)};
-  size();addEventListener('resize',size);
-  const N=W<700?55:110;
-  for(let i=0;i<N;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.3+Math.random()*1.1,w:Math.random()*6.28});
-  function burst(x,y,n,big){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=(big?6:3)+Math.random()*(big?10:4);bu.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(big?4:2),r:big?2+Math.random()*5:1.5+Math.random()*2.5,l:1,c:Math.random()<.25?'#F2B33D':Math.random()<.5?'#BFE6F5':'#fff',sq:Math.random()<.4,rot:Math.random()*6})}}
-  let last=performance.now();
-  function frame(t){const dt=Math.min(3,(t-last)/16.7);last=t;
-    if(!d.hidden){cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.85)';
-      for(const f of fl){f.y+=f.s*dt;f.w+=.02*dt;f.x+=Math.sin(f.w)*.5*dt;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.28);cx.fill()}
-      for(let i=bu.length-1;i>=0;i--){const b=bu[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=.25*dt;b.vx*=.98;b.l-=.012*dt;b.rot+=.1*dt;if(b.l<=0){bu.splice(i,1);continue}
-        cx.globalAlpha=Math.min(1,b.l*1.5);cx.fillStyle=b.c;if(b.sq){cx.save();cx.translate(b.x,b.y);cx.rotate(b.rot);cx.fillRect(-b.r,-b.r*.5,b.r*2,b.r);cx.restore()}else{cx.beginPath();cx.arc(b.x,b.y,b.r,0,6.28);cx.fill()}}
-      cx.globalAlpha=1}
-    requestAnimationFrame(frame)}
-  if(!RM)requestAnimationFrame(frame);
-  // a little puff of snow wherever you tap
-  d.addEventListener('pointerdown',e=>{if(!RM&&e.pointerType!=='mouse'||e.target.closest&&e.target.closest('#yw,.yw-peek'))burst(e.clientX,e.clientY,10,false)},{passive:true});
+  /* ---------- the layers that are in the tribe now ---------- */
+  const COL=[['#FD1D1D','#fff'],['#F3E03B','#000'],['#5E9B2E','#fff'],['#2F6FB8','#fff'],['#E8821E','#000'],['#8A4BA0','#fff'],['#2E9A95','#000'],['#C79A63','#000'],['#E58CA8','#000'],['#F1EFEB','#000']];
+  const GR=['י״ב','י״א','י׳','ט׳','ח׳','ז׳','ו׳','ה׳','ד׳'];
+  const nw=new Date(wall(now())),S0=nw.getUTCMonth()>=8?nw.getUTCFullYear()+1:nw.getUTCFullYear();
+  const nameOf=k=>{if(k==='b')return 'בוגרים והורים';const l=LAYERS.find(x=>String(x[0])===k);if(l)return l[4]||l[1];const g=GR[+k-S0];return g?'כיתה '+g:'מחזור '+k};
+  const colOf=k=>k==='b'?COL[9]:COL[(((+k-2027)%9)+9)%9];
+  const KEYS=GR.map((g,i)=>String(S0+i)).concat('b');
+  const okKey=k=>k==='b'||/^20[2-5]\d$/.test(k);
+  const ofLayer=k=>k==='b'?'לבוגרים ולהורים':/^כיתה/.test(nameOf(k))?'ל'+nameOf(k):'לשכבת '+nameOf(k);
+  const isLayer=k=>k==='b'?'הבוגרים וההורים':/^כיתה/.test(nameOf(k))?nameOf(k):'שכבת '+nameOf(k);
+  const flag=k=>{const c=colOf(k);return `<span class="kv-pole"><span class="kv-flag" style="--c:${c[0]};--k:${c[1]}">${nameOf(k)}</span></span>`};
 
-  /* ---------- sound (only when the site's sound is on) ---------- */
-  let ac=null;const A=()=>ac=ac||new (window.AudioContext||window.webkitAudioContext)();
-  function tone(f,t0,dur,type,vol){const c=A(),o=c.createOscillator(),g=c.createGain();o.type=type||'square';o.frequency.value=f;g.gain.setValueAtTime(0,c.currentTime+t0);g.gain.linearRampToValueAtTime(vol||.12,c.currentTime+t0+.01);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t0+dur);o.connect(g).connect(c.destination);o.start(c.currentTime+t0);o.stop(c.currentTime+t0+dur+.05)}
-  function crash(t0){const c=A(),n=c.createBufferSource(),b=c.createBuffer(1,c.sampleRate*.7,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/x.length,2.5);n.buffer=b;const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=1800;const g=c.createGain();g.gain.value=.5;n.connect(f).connect(g).connect(c.destination);n.start(c.currentTime+t0)}
-  function sting(){if(!snd())return;try{[[523,0],[523,.14],[659,.28],[784,.42]].forEach(([f,t])=>tone(f,t,.18,'square',.08));crash(1.35);[[392,1.6],[523,1.75],[659,1.9],[1047,2.1]].forEach(([f,t])=>tone(f,t,f>1000?.9:.25,'sawtooth',.07))}catch(e){}}
-  function roar(){if(!snd())return;try{const c=A(),o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(140,c.currentTime);o.frequency.exponentialRampToValueAtTime(60,c.currentTime+.6);f.type='lowpass';f.frequency.value=700;g.gain.setValueAtTime(.25,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.7);o.connect(f).connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.75)}catch(e){}}
+  /* ---------- my own points ---------- */
+  const RULE={visit:{p:5,n:1,t:'כניסה לאתר'},q:{p:15,n:1,t:'השאלה היומית'},game:{p:10,n:6,t:'משחקים'},crate:{p:5,n:4,t:'ארגזים בלוקר'}};
+  const DAYMAX=100,WEEKMAX=800;   // 100 a day; a week can touch 8 calendar days
+  let st;
+  const load=()=>{st=ls.get('',null)||{};
+    if(!/^[0-9a-f]{16}$/.test(st.id||''))st.id=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('');
+    st.l=okKey(st.l||'')?st.l:'';st.w=st.w||{i:weekOf(now()),p:0,t:0,d:{}};
+    const i=weekOf(now());if(st.w.i!==i){st.prev=st.w.p&&st.l?{i:st.w.i,l:st.l,p:st.w.p,t:st.w.t}:null;st.w={i,p:0,t:0,d:{}}}};
+  const save=()=>ls.set('',st);
+  const today=()=>st.w.d[dayOf(now())]||{};
+  function add(kind,n=1,day=dayOf(now())){
+    load();const r=RULE[kind],D=st.w.d[day]=st.w.d[day]||{},k=Math.min(n,r.n-(D[kind]||0));
+    if(k<=0){save();return 0}
+    D[kind]=(D[kind]||0)+k;const got=k*r.p;st.w.p=Math.min(WEEKMAX,st.w.p+got);st.w.t=now();save();pushMine();paint();return got}
+  function takeCrates(){   // the locker page writes down when each crate was opened
+    let a=[];try{a=JSON.parse(localStorage.getItem('hanasi:kravCrates'))||[]}catch(e){}
+    if(!Array.isArray(a)||!a.length)return;try{localStorage.removeItem('hanasi:kravCrates')}catch(e){}
+    load();const by={};a.forEach(t=>{if(weekOf(t)===st.w.i){const k=dayOf(t);by[k]=(by[k]||0)+1}});
+    let s=0;for(const k in by)s+=add('crate',by[k],k);
+    if(s&&st.l)setTimeout(()=>toast(`+${s} ${ofLayer(st.l)} מהלוקר`),3200)}
 
-  /* ---------- the flash ---------- */
-  const F=$i('ywFlash'),ice=$i('ywIce');
-  $i('ywRes').innerHTML=RES.map(([n,k,p],i)=>`<div class="r${i?'':' win'}"><b>${n}</b><div class="bar"><i data-p="${p}"></i></div><em>${p}%</em></div>`).join('');
-  const w2=$i('ywW2');w2.innerHTML=[...w2.textContent].map((ch,i)=>`<span style="animation-delay:${(2.05+i*.11).toFixed(2)}s">${ch}</span>`).join('');
-  /* the ice sheet and the rays are drawn on two canvases: no huge animated layers (phones choke on those) */
-  const icv=d.createElement('canvas'),ix=icv.getContext('2d');icv.style.cssText='position:absolute;inset:0;width:100%;height:100%';
-  const bcv=d.createElement('canvas'),bx=bcv.getContext('2d');bcv.style.cssText='position:absolute;inset:0;width:100%;height:100%';
-  F.querySelector('.f-bg').replaceWith(bcv);F.querySelector('.f-sun').remove();
-  let pieces=[],cracks=[],iceT0=0,shT0=0,iceOn=false,iceRaf=0,IW=0,IH=0;
-  function buildIce(){
-    const r=Math.min(1.5,devicePixelRatio||1);IW=innerWidth;IH=innerHeight;
-    icv.width=IW*r;icv.height=IH*r;ix.setTransform(r,0,0,r,0,0);bcv.width=IW;bcv.height=IH;
-    const cxp=IW*(.48+Math.random()*.06),cyp=IH*(.44+Math.random()*.08),R=Math.hypot(IW,IH);
-    const edge=[];for(let i=0;i<14;i++){const a=i/14*6.283+Math.random()*.3;edge.push([cxp+Math.cos(a)*R,cyp+Math.sin(a)*R])}
-    pieces=edge.map((p,i)=>{const n=edge[(i+1)%edge.length],mx=(cxp+p[0]+n[0])/3,my=(cyp+p[1]+n[1])/3,a=Math.atan2(my-cyp,mx-cxp);
-      return {pts:[[cxp-mx,cyp-my],[p[0]-mx,p[1]-my],[n[0]-mx,n[1]-my]],mx,my,vx:Math.cos(a)*(9+Math.random()*7),vy:Math.sin(a)*(9+Math.random()*7)-3,vr:(Math.random()-.5)*.25}});
-    cracks=edge.map((p,i)=>({x0:cxp,y0:cyp,x1:(cxp+p[0])/2+(Math.random()*40-20),y1:(cyp+p[1])/2+(Math.random()*40-20),x2:p[0],y2:p[1],d:.7+i*.025}));
-    if(!ice.contains(icv))ice.insertBefore(icv,ice.firstChild);
-    ice.querySelector('.ice-tx').style.opacity=1;ice.style.display='';iceT0=0;shT0=0;
-    if(!iceOn){iceOn=true;iceRaf=requestAnimationFrame(iceLoop)}
-  }
-  function iceLoop(t){
-    if(!iceOn)return;
-    // background: deep plum, slow rotating rays
-    bx.fillStyle='#1A0E2B';bx.fillRect(0,0,IW,IH);
-    if(F.classList.contains('run')){const c=[IW/2,IH*.58],R=Math.hypot(IW,IH),rot=t/9000;bx.fillStyle='rgba(124,196,228,.13)';bx.beginPath();
-      for(let i=0;i<24;i++){const a=rot+i*Math.PI/12;bx.moveTo(c[0],c[1]);bx.lineTo(c[0]+Math.cos(a)*R,c[1]+Math.sin(a)*R);bx.lineTo(c[0]+Math.cos(a+.12)*R,c[1]+Math.sin(a+.12)*R)}bx.fill()}
-    // ice
-    ix.clearRect(0,0,IW,IH);
-    if(ice.style.display!=='none'){
-      const run=F.classList.contains('run');if(run&&!iceT0)iceT0=t;const el=run?(t-iceT0)/1000:0;
-      const g=ix.createLinearGradient(0,0,IW*.4,IH);g.addColorStop(0,'#E4F5FC');g.addColorStop(.6,'#9FD3EA');g.addColorStop(1,'#7CC4E4');
-      if(!shT0){ix.fillStyle=g;ix.fillRect(0,0,IW,IH);
-        ix.strokeStyle='#fff';ix.lineWidth=3;ix.lineCap='round';
-        for(const c of cracks){const k=Math.max(0,Math.min(1,(el-c.d)/.35));if(!k)continue;ix.beginPath();ix.moveTo(c.x0,c.y0);
-          if(k<.5){const q=k*2;ix.lineTo(c.x0+(c.x1-c.x0)*q,c.y0+(c.y1-c.y0)*q)}else{const q=(k-.5)*2;ix.lineTo(c.x1,c.y1);ix.lineTo(c.x1+(c.x2-c.x1)*q,c.y1+(c.y2-c.y1)*q)}ix.stroke()}}
-      else{const e=(t-shT0)/16.7;ix.fillStyle=g;
-        for(const p of pieces){const x=p.mx+p.vx*e,y=p.my+p.vy*e+.18*e*e,r=p.vr*e;ix.save();ix.globalAlpha=Math.max(0,1-e/70);ix.translate(x,y);ix.rotate(r);ix.beginPath();ix.moveTo(...p.pts[0]);ix.lineTo(...p.pts[1]);ix.lineTo(...p.pts[2]);ix.closePath();
-          ix.translate(-x,-y);ix.fill();ix.setTransform(ix.getTransform());ix.restore();}
-        ix.globalAlpha=1}
-    }
-    iceRaf=requestAnimationFrame(iceLoop);
-  }
-  let timers=[];const T=(f,ms)=>timers.push(setTimeout(f,ms));
-  function shatter(){
-    ice.querySelector('.ice-tx').style.opacity=0;shT0=performance.now();
-    F.classList.add('shake');setTimeout(()=>F.classList.remove('shake'),400);
-    burst(W/2,H*.45,RM?0:70,true);
-  }
-  const ready=()=>{
-    // wait for the yeti image and for the page to stop loading (max 3.5 s), then two calm frames
-    const img=F.querySelector('.f-yeti img');
-    const dec=img.decode?img.decode().catch(()=>{}):Promise.resolve();
-    const load=d.readyState==='complete'?Promise.resolve():new Promise(r=>addEventListener('load',r,{once:true}));
-    return Promise.race([Promise.all([dec,load]),new Promise(r=>setTimeout(r,3500))]).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,120)))));
-  };
-  let gen=0;
-  function openFlash(){
-    if(!F.hidden)return;
-    timers.forEach(clearTimeout);timers=[];const my=++gen;
-    F.hidden=false;F.className='';buildIce();d.body.style.overflow='hidden';cv.classList.add('top');
-    F.querySelectorAll('.f-res .bar i').forEach(i=>i.style.width='0');
-    ready().then(()=>{if(my!==gen||F.hidden||F.classList.contains('out'))return;run()});
-  }
-  function run(){
-    void F.offsetWidth;F.classList.add('run');sting();
-    T(shatter,1350);T(()=>ice.style.display='none',2600);
-    T(()=>{F.classList.add('shake');setTimeout(()=>F.classList.remove('shake'),400);burst(W/2,H*.3,40,true)},2050+5*110);
-    T(()=>{burst(W*.55,H*.35,50,true)},3200);
-    T(()=>F.querySelectorAll('.f-res .bar i').forEach(i=>i.style.width=i.dataset.p*100/41+'%'),3700);
-    T(()=>F.classList.add('ready'),4600);
-    T(()=>{for(let k=0;k<3;k++)setTimeout(()=>burst(Math.random()*W,Math.random()*H*.6,35,true),k*350)},4700);
-  }
-  function closeFlash(){if(F.hidden||F.classList.contains('out'))return;gen++;timers.forEach(clearTimeout);F.classList.add('out');cv.classList.remove('top');setTimeout(()=>{F.hidden=true;F.className='';d.body.style.overflow='';iceOn=false;cancelAnimationFrame(iceRaf)},560)}
-  $i('ywGo').onclick=e=>{e.stopPropagation();closeFlash()};
-  $i('ywX').onclick=e=>{e.stopPropagation();closeFlash()};
-  F.addEventListener('click',()=>{if(F.classList.contains('ready'))closeFlash()});
-  addEventListener('keydown',e=>{if(e.key==='Escape'){closeFlash();$i('ywView').hidden=true}});
-  $i('ywAgain').onclick=()=>{openFlash();try{gtag('event','yw_flash',{how:'again'})}catch(e){}};
-  let seen=false;try{seen=sessionStorage.getItem('ywSeen')==='1';sessionStorage.setItem('ywSeen','1');sessionStorage.setItem('introSeen','1')}catch(e){}
-  if((!seen||q.get('yw')==='1')&&!/^#(shesh|chess|poker)-\d{4}$/.test(location.hash)){
-    if(RM){/* calm version: straight to the result */openFlash();gen++;ice.style.display='none';F.classList.add('run','ready');F.querySelectorAll('.f-res .bar i').forEach(i=>i.style.width=i.dataset.p*100/41+'%')}else openFlash();
-    try{gtag('event','yw_flash',{how:'auto'})}catch(e){}
-  }
+  /* ---------- the shared count ---------- */
+  const NS=TEST?'nachanasi/krav/test1/':'nachanasi/krav/v1/';
+  const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+  const rec=new Map(),clients=[];let live=0,started=false;   // rec: "week/id" -> {l,p,t}
+  const parse=b=>{let o;try{o=JSON.parse(b)}catch(e){return null}
+    if(!o||typeof o!=='object'||!okKey(String(o.l))||!Number.isFinite(o.p)||!Number.isFinite(o.t)||o.t>now()+6e5)return null;
+    return {l:String(o.l),p:Math.max(0,Math.min(WEEKMAX,Math.floor(o.p))),t:o.t}};
+  const loadLib=()=>window.mqtt?Promise.resolve():new Promise((res,rej)=>{const u=['https://unpkg.com/mqtt@5.3.5/dist/mqtt.min.js','https://cdn.jsdelivr.net/npm/mqtt@5.3.5/dist/mqtt.min.js'];let i=0;const nx=()=>{if(i>=u.length)return rej();const s=d.createElement('script');s.src=u[i++];s.onload=res;s.onerror=nx;d.head.appendChild(s)};nx()});
+  const pub=(c,k,r)=>c.publish(NS+k,JSON.stringify(r),{qos:1,retain:true});
+  function mineRecs(){const a=[];if(st.l&&st.w.p)a.push([st.w.i+'/'+st.id,{l:st.l,p:st.w.p,t:st.w.t}]);if(st.prev&&st.prev.i===st.w.i-1)a.push([st.prev.i+'/'+st.id,{l:st.prev.l,p:st.prev.p,t:st.prev.t}]);return a}
+  function pushMine(){mineRecs().forEach(([k,r])=>{rec.set(k,r);clients.forEach(c=>{if(c.connected){c.has.set(k,r.t);pub(c,k,r)}})})}
+  function drop(){const k=st.w.i+'/'+st.id;rec.delete(k);clients.forEach(c=>{if(c.connected)c.publish(NS+k,'',{qos:1,retain:true})})}
+  /* public brokers sometimes lose retained messages, so every visitor refills what one broker is missing from the others */
+  function heal(c){let n=0;for(const [k,r] of rec){if(n>=60)break;if(!c.connected)return;const w=+k.split('/')[0];if(w<st.w.i-1||(c.has.get(k)||0)>=r.t)continue;c.has.set(k,r.t);pub(c,k,r);n++}}
+  function start(){if(started||!('WebSocket' in window))return;started=true;
+    loadLib().then(()=>BROKERS.forEach(u=>{try{
+      const c=mqtt.connect(u,{clientId:'kv_'+Math.random().toString(36).slice(2,12),clean:true,connectTimeout:9000,reconnectPeriod:8000,keepalive:50});c.has=new Map();clients.push(c);
+      c.on('connect',()=>{live++;c.subscribe([st.w.i,st.w.i-1].filter(i=>i>=0).map(i=>NS+i+'/+'),{qos:0});pushMine();paint();setTimeout(()=>{heal(c);keep()},7000)});
+      c.on('error',()=>{});
+      c.on('message',(topic,buf)=>{const k=topic.slice(NS.length);if(!/^\d+\/[0-9a-f]{16}$/.test(k))return;
+        const mine=k.endsWith('/'+st.id);if(!buf.length){if(!mine)rec.delete(k);soon();return}
+        const r=parse(buf.toString());if(!r)return;c.has.set(k,r.t);if(mine)return;const o=rec.get(k);if(!o||r.t>o.t){rec.set(k,r);soon()}})}catch(e){}}))
+    .catch(()=>{$i('kvMeta').textContent='אין חיבור לספירה כרגע. הנקודות שלכם נשמרות בטלפון ויישלחו בכניסה הבאה.'});
+    setTimeout(()=>{if(!live)$i('kvMeta').textContent='החיבור לספירה איטי. הנקודות שלכם נשמרות בטלפון.'},12000)}
+  let soonT=0;const soon=()=>{clearTimeout(soonT);soonT=setTimeout(()=>{paint();keep()},300)};
+  // keep a copy of the counted records, so a reload shows the board at once and can refill the brokers
+  const keep=()=>ls.set(':seen',[...rec].filter(([k])=>+k.split('/')[0]>=st.w.i-1).slice(0,600));
+  function totals(i){const t={},n={};for(const [k,r] of rec)if(k.startsWith(i+'/')&&r.p){t[r.l]=(t[r.l]||0)+r.p;n[r.l]=(n[r.l]||0)+1}return {t,n}}
 
-  /* ---------- the stage: tilt, roar, podium, photos ---------- */
-  const hb=$i('ywHero'),tl=$i('ywTilt');
-  if(!RM&&matchMedia('(pointer:fine)').matches){hb.addEventListener('pointermove',e=>{const r=hb.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tl.style.transform=`rotateY(${x*-18}deg) rotateX(${y*14}deg)`});hb.addEventListener('pointerleave',()=>tl.style.transform='')}
-  else if(!RM&&'DeviceOrientationEvent' in window){addEventListener('deviceorientation',e=>{if(e.gamma==null)return;tl.style.transform=`rotateY(${Math.max(-15,Math.min(15,-e.gamma*.5))}deg) rotateX(${Math.max(-10,Math.min(10,(e.beta-45)*.3))}deg)`},{passive:true})}
-  hb.addEventListener('click',e=>{hb.classList.remove('roar');void hb.offsetWidth;hb.classList.add('roar');roar();const r=hb.getBoundingClientRect();burst(r.left+r.width*.55,r.top+r.height*.35,45,true)});
-  const pod=$i('ywPod');
-  const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.disconnect();pod.classList.add('on');
-    pod.querySelectorAll('.col').forEach((c,i)=>{const p=+c.dataset.p,blk=c.querySelector('.blk'),b=blk.querySelector('b'),delay=c.classList.contains('c1')?700:i*150;
-      setTimeout(()=>{blk.style.height=(p*(innerWidth<700?3.6:5))+'px';const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(p*(1-Math.pow(1-k,3)))+'%';if(k<1)requestAnimationFrame(st);else if(c.classList.contains('c1')){const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top,70,true);roar()}};requestAnimationFrame(st)},delay)})}),{rootMargin:'0px 0px -25% 0px'});
-  io.observe(pod);
-  const view=$i('ywView');
-  $i('ywStrip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view.querySelector('img').src=b.dataset.src;view.querySelector('img').alt=b.querySelector('img').alt;view.hidden=false});
-  view.onclick=()=>view.hidden=true;
+  /* ---------- drawing ---------- */
+  const strip=d.createElement('a');strip.className='kv-strip';strip.href='#krav';d.querySelector('nav.top').after(strip);
+  const games=$i('games');games.before($i('krav'));
+  const nl=$i('navLinks');if(nl){const a=d.createElement('a');a.className='l';a.href='#krav';a.textContent='קרב השכבות';nl.insertBefore(a,nl.children[1]||null);a.addEventListener('click',()=>nl.classList.remove('open'))}
+  function left(){const m=Math.max(0,endOf(st.w.i)-now()),D=Math.floor(m/864e5),h=Math.floor(m/36e5)%24,mi=Math.floor(m/6e4)%60;
+    return D>1?`עוד ${D} ימים ו־${h} שעות`:D===1?`עוד יום ו־${h} שעות`:h?`עוד ${h}:${String(mi).padStart(2,'0')} שעות`:`עוד ${mi} דקות`}
+  let picking='',changing=false;const rows={};
+  function winner(){if(st.w.i<1)return null;const {t}=totals(st.w.i-1),mx=Math.max(0,...Object.values(t)),sum=Object.values(t).reduce((a,b)=>a+b,0);
+    let c=ls.get(':win',null);if(c&&c.i!==st.w.i-1)c=null;
+    if(mx&&(!c||sum>=c.sum)){c={i:st.w.i-1,sum,p:mx,k:Object.keys(t).filter(k=>t[k]===mx)};ls.set(':win',c)}return c}
+  function paint(){
+    const {t,n}=totals(st.w.i),mx=Math.max(1,...Object.values(t)),keys=KEYS.concat(Object.keys(t).filter(k=>!KEYS.includes(k)));
+    const ord=keys.slice().sort((a,b)=>(t[b]||0)-(t[a]||0)||keys.indexOf(a)-keys.indexOf(b)),top=t[ord[0]]||0;
+    ord.forEach(k=>{let li=rows[k];if(!li){li=rows[k]=d.createElement('li');li.style.setProperty('--c',colOf(k)[0]);li.innerHTML=`<span class="r"></span><span class="n">${nameOf(k)}</span><span class="bar"><i class="z"></i></span><span class="p"></span>`}
+      const p=t[k]||0;li.querySelector('.r').textContent=p?ord.findIndex(x=>(t[x]||0)===p)+1:'–';li.querySelector('.p').textContent=p.toLocaleString('he-IL');
+      const b=li.querySelector('i');b.classList.toggle('z',!p);li.classList.toggle('lead',!!p&&p===top);li.classList.toggle('me',k===st.l);
+      requestAnimationFrame(()=>{b.style.width=p?Math.max(4,p/mx*94)+'%':'0'})});
+    const ol=$i('kvRows');if([...ol.children].some((x,i)=>x!==rows[ord[i]])||ol.children.length!==ord.length)ol.append(...ord.map(k=>rows[k]));
+    $i('kvLeft').textContent=left()+' לסגירה';
+    const ppl=Object.values(n).reduce((a,b)=>a+b,0);
+    if(live||rec.size)$i('kvMeta').textContent=ppl?(ppl===1?'משתתף אחד השבוע':ppl+' משתתפים השבוע')+' · עד 100 נקודות ביום לכל אחד':'עוד אין נקודות השבוע. מי השכבה הראשונה?';
+    const w=winner(),wb=$i('kvWin');wb.hidden=!w;
+    if(w){const nm=w.k.map(isLayer).join(' ו');wb.innerHTML=w.k.map(flag).join('')+`<p><b>${nm} ${w.k.length>1?'חולקות את המקום הראשון':'במקום הראשון'}</b>${w.p.toLocaleString('he-IL')} נקודות בשבוע שעבר. הדגל נשאר למעלה עד יום שישי.</p>`;
+      strip.innerHTML=flag(w.k[0])+`<span class="tx"><b>${nm}</b> ${w.k.length>1?'ניצחו השבוע':'במקום הראשון'}</span><span class="go">לקרב</span>`}
+    else{const ld=top?ord.filter(k=>t[k]===top):[];
+      strip.innerHTML=(ld.length===1?flag(ld[0]):'')+`<span class="tx"><b>קרב השכבות</b> ${ld.length===1?'· '+isLayer(ld[0])+' מובילה':ld.length>1?'· תיקו בראש!':'התחיל'}</span><span class="go">${st.l?'לטבלה':'לבחור שכבה'}</span>`;
+      if(ld[0]==='b'&&ld.length===1)strip.querySelector('.tx').innerHTML='<b>קרב השכבות</b> · הבוגרים וההורים מובילים'}
+    side()}
+  function side(){const el=$i('kvSide'),pick=!st.l||changing;$i('kvGrid').classList.toggle('new',pick);
+    if(pick){el.innerHTML=`<h3>${changing?'לאיזו שכבה לעבור?':'מה השכבה שלכם?'}</h3><p>${changing?(st.w.p?`הנקודות שצברתם השבוע (${st.w.p}) לא יעברו איתכם, וההתחלה היא מאפס.`:'אפשר לעבור עכשיו, עוד אין לכם נקודות השבוע.'):st.w.p?`כבר צברתם ${st.w.p} נקודות. הן מחכות שתבחרו.`:'בחירה אחת, ומשם הכול נספר לבד.'}</p>
+      <div class="kv-pick">${KEYS.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===picking}" style="--c:${colOf(k)[0]};--k:${colOf(k)[1]}">${nameOf(k)}</button>`).join('')}</div>
+      <button class="kv-btn" type="button" id="kvOk" ${picking?'':'disabled'}>${picking?'אישור: '+nameOf(picking):'בחרו שכבה'}</button>${changing?'<button class="kv-btn sec" type="button" id="kvNo">ביטול</button>':''}`;
+      el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;picking=picking===k?'':k;side();const f=el.querySelector(`[data-k="${k}"]`);f&&f.focus({preventScroll:true})});
+      $i('kvOk').onclick=()=>{load();const from=st.l;if(from===picking){changing=false;picking='';paint();return}
+        if(from){drop();st.w.p=0;st.w.t=now()}   // today's caps stay used, so switching cannot farm points
+        st.l=picking;st.w.t=now();save();picking='';changing=false;start();pushMine();paint();sound('good');toast(`נרשמתם ${ofLayer(st.l)}!`);ev(from?'krav_change':'krav_join',{layer:nameOf(st.l)})};
+      if(changing)$i('kvNo').onclick=()=>{changing=false;picking='';side()};return}
+    const D=today(),sum=Math.min(DAYMAX,Object.keys(RULE).reduce((a,k)=>a+(D[k]||0)*RULE[k].p,0));
+    el.innerHTML=`<div class="kv-mine">${flag(st.l)}<div><b>${st.w.p}</b>הבאתם השבוע</div></div>
+      <h3>היום: ${sum} מתוך ${DAYMAX}</h3><ul class="kv-todo">${Object.keys(RULE).map(k=>{const r=RULE[k],c=D[k]||0;return `<li class="${c>=r.n?'full':''}"><span>${r.t} · ${r.p} נקודות${r.n>1?' כל אחד':''}</span><b>${c}/${r.n}</b></li>`}).join('')}</ul>
+      <a class="kv-btn" href="#games">להביא נקודות</a><button class="kv-btn sec" type="button" id="kvSh">לקרוא לשכבה בוואטסאפ</button><button class="kv-link" type="button" id="kvCh">טעיתם? להחליף שכבה</button>`;
+    $i('kvCh').onclick=()=>{changing=true;picking='';side()};
+    $i('kvSh').onclick=()=>{const {t}=totals(st.w.i),v=t[st.l]||0,mx=Math.max(0,...Object.values(t)),gap=mx-v;
+      const m=`קרב השכבות באתר השבט! ${ofLayer(st.l)} יש ${v} נקודות${gap?`, חסרות עוד ${gap} למקום הראשון`:v?' ואנחנו במקום הראשון':''}. נסגר ביום שישי ב־14:00, בואו להביא נקודות:\nhttps://asseoy.github.io/NAC-TRIBE/#krav`;
+      ev('krav_share',{layer:nameOf(st.l)});window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank','noopener')}}
 
-  /* ---------- yeti peeks from the side of sections ---------- */
-  const PK=[['about','l','ניצחתי!'],['games','r','מי המנצח?'],['timeline','l','השער!!'],['camp','r','41%'],['trad','l','היטי היטי']];
-  PK.forEach(([id,side,txt])=>{const s=$i(id);if(!s)return;if(getComputedStyle(s).position==='static')s.style.position='relative';s.style.overflowX='clip';
-    const b=d.createElement('button');b.type='button';b.className='yw-peek '+side;b.style.top=(18+Math.random()*30)+'%';b.setAttribute('aria-label','היטי');
-    b.innerHTML=`<span class="bub">${txt}</span><img src="assets/yw/yeti-day.webp" alt="" loading="lazy">`;s.appendChild(b);
-    b.onclick=()=>{b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');roar();const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/3,40,true)};
-    new IntersectionObserver(es=>es.forEach(en=>b.classList.toggle('in',en.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'}).observe(s)});
+  /* ---------- what brings points: the site already reports these moments to the statistics, we listen to the same calls ---------- */
+  let lastFin=0,inGame=false;
+  function finished(){if(Date.now()-lastFin<12000)return;lastFin=Date.now();inGame=false;const g=add('game');if(!g)return;
+    const r=d.querySelector('#stage .result');
+    if(r&&!r.querySelector('.kv-res')){const p=d.createElement('p');p.className='kv-res';
+      if(st.l)p.textContent=`+${g} ${ofLayer(st.l)}`;else{p.innerHTML='<button type="button">לבחור שכבה ולהביא לה את הנקודות</button>';p.firstChild.onclick=()=>{$i('arenaClose').click();setTimeout(()=>$i('krav').scrollIntoView(),400)}}
+      r.appendChild(p)}
+    else if(st.l)setTimeout(()=>toast(`+${g} ${ofLayer(st.l)}`),2400)}
+  const g0=window.gtag;window.gtag=function(a,n,p){
+    try{if(a==='event'){if(n==='game_open')inGame=true;else if(n==='game_finish')setTimeout(finished,0);
+      else if(n==='game_close'){if(inGame&&p&&p.seconds>=90)setTimeout(finished,0);inGame=false}   // games without a result screen, like poker
+      else if(n==='daily_question_answer'){const g=add('q');if(g&&st.l)setTimeout(()=>toast(`+${g} ${ofLayer(st.l)}`),2600)}}}catch(e){}
+    if(g0)return g0.apply(this,arguments)};
+
+  load();save();
+  ls.get(':seen',[]).forEach(x=>{if(Array.isArray(x)&&/^\d+\/[0-9a-f]{16}$/.test(x[0])&&!x[0].endsWith('/'+st.id)){const r=parse(JSON.stringify(x[1]));if(r)rec.set(x[0],r)}});
+  mineRecs().forEach(([k,r])=>rec.set(k,r));
+  add('visit');takeCrates();paint();
+  addEventListener('pageshow',e=>{if(e.persisted){load();add('visit');takeCrates();paint()}});
+  addEventListener('storage',e=>{if(e.key===PRE){load();mineRecs().forEach(([k,r])=>rec.set(k,r));paint()}});
+  let wk=st.w.i;setInterval(()=>{if(d.hidden)return;load();if(st.w.i!==wk){wk=st.w.i;save();clients.forEach(c=>c.connected&&c.subscribe(NS+wk+'/+',{qos:0}));add('visit');pushMine();paint()}else $i('kvLeft').textContent=left()+' לסגירה'},30000);
+  // the connection waits until the page itself is ready
+  const later=()=>setTimeout(start,2500);d.readyState==='complete'?later():addEventListener('load',later);
+  new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();start();ev('krav_view')}},{rootMargin:'200px 0px'}).observe($i('krav'));
+  if(location.hash==='#krav')addEventListener('load',()=>setTimeout(()=>$i('krav').scrollIntoView(),300));
+  if(TEST)window.__kv={rec,clients,add,totals,weekOf,endOf,get st(){return st}};
 })();
 </script>
-<!-- YETI-WIN-2026 END -->
+<!-- KRAV-SHCHAVOT END -->
 
 </body>
 </html>
